@@ -1,0 +1,42 @@
+{
+  "source": {
+    "kind": "invented",
+    "assumptions": "all quantities, policy and unit value invented"
+  },
+  "metrics": {
+    "cost_scope": "holding_only",
+    "currency": "USD",
+    "unit_value": 10.0,
+    "cost_config": {
+      "holding": {
+        "annual_holding_rate": 0.2,
+        "days_per_year": 365
+      },
+      "fixed_order_cost": 0.0
+    },
+    "n_calendar_days": 5,
+    "n_open_days": 5,
+    "n_demand_days": 5,
+    "first_day": 5,
+    "last_day": 9,
+    "total_demand": 19,
+    "total_fulfilled": 18,
+    "total_lost_sales": 1,
+    "unit_fill_rate": 0.9473684210526315,
+    "target_fill_rate": 0.95,
+    "target_met": false,
+    "stockout_days": 1,
+    "stockout_day_rate": 0.2,
+    "stockout_demand_day_rate": 0.2,
+    "closing_stock_unit_days": 13,
+    "mean_closing_stock": 2.6,
+    "n_orders": 3,
+    "total_ordered": 20,
+    "ending_stock": 3,
+    "ending_on_order": 6,
+    "daily_unit_holding_cost": 0.005479452054794521,
+    "holding_cost": 0.07123287671232878,
+    "ordering_cost": 0.0,
+    "total_cost": 0.07123287671232878
+  }
+}

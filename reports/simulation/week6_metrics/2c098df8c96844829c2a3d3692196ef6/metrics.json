@@ -1,0 +1,44 @@
+{
+  "source": {
+    "kind": "saved_week5_m5_demo",
+    "run_id": "d38860b57d5740e3b2ad561ed53dd68f",
+    "series_id": "FOODS_2_148_WI_1_evaluation",
+    "price_origin_day": 1605
+  },
+  "metrics": {
+    "cost_scope": "holding_only",
+    "currency": "USD",
+    "unit_value": 2.68,
+    "cost_config": {
+      "holding": {
+        "annual_holding_rate": 0.2,
+        "days_per_year": 365
+      },
+      "fixed_order_cost": 0.0
+    },
+    "n_calendar_days": 28,
+    "n_open_days": 28,
+    "n_demand_days": 14,
+    "first_day": 1606,
+    "last_day": 1633,
+    "total_demand": 19,
+    "total_fulfilled": 19,
+    "total_lost_sales": 0,
+    "unit_fill_rate": 1.0,
+    "target_fill_rate": 0.95,
+    "target_met": true,
+    "stockout_days": 0,
+    "stockout_day_rate": 0.0,
+    "stockout_demand_day_rate": 0.0,
+    "closing_stock_unit_days": 59,
+    "mean_closing_stock": 2.107142857142857,
+    "n_orders": 14,
+    "total_ordered": 19,
+    "ending_stock": 1,
+    "ending_on_order": 3,
+    "daily_unit_holding_cost": 0.0014684931506849315,
+    "holding_cost": 0.08664109589041095,
+    "ordering_cost": 0.0,
+    "total_cost": 0.08664109589041095
+  }
+}

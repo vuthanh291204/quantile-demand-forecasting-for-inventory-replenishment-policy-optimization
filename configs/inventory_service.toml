@@ -6,5 +6,5 @@ metric = "unit_fill_rate"
 primary_target = 0.95
 sensitivity_targets = [0.90, 0.95, 0.98]
 
-# This file fixes the intended targets. Metric calculation and policy selection
-# will be implemented in later week 6 items; no target is claimed achieved here.
+# Metrics read these targets in src/simulation/metrics.py. Policy selection
+# on validation follows in week 6 item 7; no target is claimed achieved here.

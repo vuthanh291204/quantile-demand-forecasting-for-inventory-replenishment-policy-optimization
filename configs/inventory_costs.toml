@@ -5,6 +5,11 @@
 annual_holding_rate = 0.20  # Decimal fraction: 0.20 means 20% per year.
 days_per_year = 365        # Fixed calendar-day convention, including leap years.
 
+[ordering]
+# Zero means omitted from the base cost model, not measured free ordering.
+# A positive scenario value is charged per positive SKU-location order.
+fixed_cost_per_order = 0.0  # USD/order; no M5 estimate is available.
+
 # Valuation rule implemented in src/simulation/holding_cost.py:
 # use M5 sell_price at the origin day and freeze it for the evaluation period.
 # Retail price is a proxy for unit value; M5 provides no procurement cost.

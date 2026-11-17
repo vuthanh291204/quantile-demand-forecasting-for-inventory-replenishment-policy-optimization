@@ -1,4 +1,4 @@
-# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 6, mục 5)
+# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 6, mục 6)
 
 Cách đọc các nhãn trong file này:
 - [Đã kiểm chứng]: đã chạy code trên dữ liệu và thấy đúng (ghi rõ ở notebook nào).
@@ -120,7 +120,7 @@ Giá
 
 ## 7. Tham số vận hành (chi phí lưu kho, thời gian chờ hàng, ...)
 
-Các tham số này không có trong dữ liệu M5. Mỗi lựa chọn cần ghi rõ là giả định và kèm nguồn hoặc lý do chọn. Trạng thái cập nhật đến Tuần 6, mục 5 như sau.
+Các tham số này không có trong dữ liệu M5. Mỗi lựa chọn cần ghi rõ là giả định và kèm nguồn hoặc lý do chọn. Trạng thái cập nhật đến Tuần 6, mục 6 như sau.
 - Chi phí lưu kho: cấu hình khởi đầu 20% giá trị hàng mỗi năm là **giả
   định minh họa**, đã xác nhận mục 1 tuần 6. Nguồn công thức, cách dùng
   giá bán M5 đại diện giá trị hàng và quy đổi ngày ở mục 32.
@@ -952,3 +952,47 @@ trạng thái kiểm tra ở [tài liệu tuần 5](week5_simulation.md).
   Mục 5 chốt triển khai đúng quy tắc, chưa chốt tham số đạt 95%.
 
 [Hướng dẫn mục 5 và lệnh đối chiếu](week6_costs_and_policies.md)
+
+## 37. Hàm đo chi phí và mức đáp ứng (Tuần 6, mục 6)
+
+- [Chi phí] Lưu kho bằng tổng tồn cuối ngày nhân hệ số ngày, gồm cả
+  ngày đóng cửa, không tính hàng đang về. Phí đặt tùy chọn bằng số lần
+  có đơn đặt dương trong kỳ nhân phí cố định mỗi lần. Đơn về sau kỳ vẫn chịu
+  phí nếu đặt trong kỳ; nhận đơn đã đặt trước kỳ không tạo phí đặt mới.
+- [Giả định phạm vi] Thêm fixed_cost_per_order = 0 USD vào cấu hình.
+  Giá trị này nghĩa là chưa mô hình hóa phí đặt trong trường hợp cơ sở,
+  không phải đo được đặt miễn phí. Tổng mô hình chỉ gồm lưu kho và khoản
+  đặt đang bật; nhãn holding_only hoặc holding_plus_ordering ghi rõ.
+  Không bao gồm mua hàng, lợi nhuận hoặc tiền phạt thiếu hàng.
+- [Nguồn khái niệm] Phí cố định mỗi lần đặt tham khảo
+  [Oracle, General Planning, Cost](https://docs.oracle.com/cd/E26401_01/doc.122/e48820/T291651T427992.htm),
+  đọc ngày 17/11/2026. Nếu bật phí dương, một lần là một SKU–cửa hàng
+  đặt trong một ngày; chưa gộp nhiều SKU thành đơn mua nhà cung cấp.
+- [Mẫu số] Unit fill rate là tổng fulfilled/tổng demand, mẫu số 0 thì
+  không xác định, lưu null; trạng thái đạt mục tiêu cũng null. Không
+  làm tròn trước khi so với mục tiêu. Chi phí và số đếm vẫn báo đầy đủ.
+- [Định nghĩa ngày thiếu của đồ án] Stockout day là ngày có lost_sales
+  > 0, chia số ngày mở cửa. Không coi đóng kho với tồn 0 hoặc bán vừa
+  hết đủ nhu cầu là ngày thiếu. Báo thêm tỷ lệ trên ngày nhu cầu dương;
+  mẫu số của tỷ lệ nào bằng 0 thì tỷ lệ đó null.
+- [Kiểm tra nhật ký] Một chuỗi, ngày liền mạch, bảo toàn hàng/tồn/
+  pipeline/đáp ứng, ngày đóng cửa không có nhu cầu hoặc đặt mới. Nếu
+  chưa có cờ đóng cửa thì nhật ký được hiểu là tất cả ngày mở cửa;
+  adapter M5 phải cung cấp cờ theo lịch.
+- [Giới hạn độ nhạy] Nếu chỉ giữ hàng với tỷ lệ chung dương, cùng giá
+  và nhật ký, nhân tỷ lệ nhân mọi chi phí như nhau và không đổi thứ hạng.
+  Cần nêu giới hạn này ở tuần 9; kịch bản phí đặt dương hoặc trọng số
+  khác theo sản phẩm, L và mục tiêu cần ghi riêng là giả định đã chốt.
+- [Đã xác nhận bằng output người thực hiện] Ví dụ tự đặt có 13 đơn vị-ngày,
+  giá trị 10 USD, tỷ lệ 20%, D=365, cho chi phí 26/365 USD, fill rate
+  18/19, không đạt 95%, một ngày thiếu trên năm ngày mở cửa. Nhật ký
+  M5 tuần 5 có 59 đơn vị-ngày, giá 2,68 USD, cho 0,086641095890 USD;
+  đáp ứng 19/19, 0 ngày thiếu trên 28 ngày mở cửa, đạt ngưỡng của demo.
+- [Kiểm thử] 41 tests mới đạt, toàn repo 345 tests đạt, Ruff đạt; còn
+  hai cảnh báo MLflow và quyền cache pytest trong sandbox đã có từ trước.
+  Mục 7 sẽ dùng hàm đo này để hiệu chỉnh, chưa chốt tham số từ các demo.
+- [Đã đối chiếu] Người thực hiện gửi hai ví dụ khớp, `41 passed in 0.28s`
+  và `345 passed, 1 warning in 24.12s`. Hai bộ CSV/JSON người thực hiện
+  khớp tham chiếu. Mục 6 hoàn tất phần hàm đo, chuyển sang hiệu chỉnh.
+
+[Hướng dẫn mục 6 và lệnh đối chiếu](week6_costs_and_policies.md)

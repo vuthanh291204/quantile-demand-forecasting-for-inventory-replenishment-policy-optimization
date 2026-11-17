@@ -25,7 +25,9 @@ tiếng Anh và sang mục tiếp theo.
 - [x] 5. Cách 3: đặt hàng dựa trên dự báo theo khoảng.
   Người thực hiện gửi demo khớp, run M5 hoàn tất và 304 tests đạt;
   đã xác nhận phần triển khai, chưa hiệu chỉnh mức đáp ứng.
-- [ ] 6. Hàm tính tổng chi phí, chi phí lưu kho, tỷ lệ hết hàng và mức đáp ứng.
+- [x] 6. Hàm tính tổng chi phí, chi phí lưu kho, tỷ lệ hết hàng và mức đáp ứng.
+  Người thực hiện gửi hai ví dụ khớp, 41 tests mới và 345 tests toàn
+  repo đạt; đã đối chiếu CSV/JSON, hoàn tất phần hàm đo.
 - [ ] 7. Chạy trên nhiều sản phẩm và hiệu chỉnh tham số bằng validation.
 - [ ] 8. Kiểm tra quan hệ giữa mức đáp ứng và chi phí.
 - [ ] 9. Lưu bảng chi phí sơ bộ.
@@ -744,3 +746,188 @@ khớp run cục bộ sau sửa crossing. Nguồn người thực hiện đượ
 Mục 5 đã xác nhận phần triển khai. Mục 6 bổ sung hàm đo, rồi mục 7–9
 phải thực hiện hiệu chỉnh validation như đã ghi ở đầu tài liệu; các
 tham số hiện tại chưa được coi là đã tốt.
+
+Mục 5 đã commit `f19e01a`, `Add cumulative quantile inventory policy and
+preserve forecast diagnostics`.
+
+## Mục 6 — Chi phí và các chỉ số đáp ứng từ nhật ký
+
+### Phạm vi của tổng chi phí
+
+[evaluate_inventory](../src/simulation/metrics.py) nhận nhật ký một chuỗi,
+giá trị một đơn vị cố định trong kỳ, cấu hình chi phí và mục tiêu đáp
+ứng. Hàm trả nhật ký kèm chi phí từng ngày và một bản tổng hợp.
+
+```text
+h_ngay = giá_trị_đơn_vị * tỷ_lệ_năm / số_ngày_quy_đổi_năm
+chi_phí_lưu_kho = tổng tồn cuối từng ngày * h_ngay
+chi_phí_đặt = số ngày có lượng đặt > 0 * phí_cố_định_mỗi_lần_đặt
+tổng_chi_phí_mô_hình = chi_phí_lưu_kho + chi_phí_đặt
+```
+
+Nhật ký ngày dùng tồn cuối ngày như quy ước mục 1, tính cả ngày đóng
+cửa khi còn hàng. Hàng đang về không chịu phí lưu kho. Phí đặt, nếu có,
+tính khi đặt trong kỳ, kể cả đơn về sau cuối kỳ; đơn đặt trước kỳ rồi
+nhận trong kỳ không bị tính thêm phí đặt. Không làm tròn tiền từng
+ngày trước khi tính tổng. Tổng hợp dùng tổng đơn vị-ngày và số lần đặt
+để các nhật ký có cùng hai lượng này cho cùng chi phí.
+
+Oracle mô tả order cost là chi phí cố định của một lần đặt, không phụ
+thuộc lượng đặt. [Oracle Inventory User's Guide, General Planning, Cost](https://docs.oracle.com/cd/E26401_01/doc.122/e48820/T291651T427992.htm)
+(đọc ngày 17/11/2026). Nguồn hỗ trợ dạng mô hình, không cung cấp phí
+đặt hàng thật của Walmart.
+
+[Cấu hình chi phí](../configs/inventory_costs.toml) thêm
+`ordering.fixed_cost_per_order = 0.0` USD. **Giả định phạm vi:** giá trị
+0 nghĩa là chưa đưa khoản này vào trường hợp cơ sở, không phải đã đo
+được đặt hàng miễn phí. Khi bằng 0, kết quả mang nhãn
+`cost_scope = holding_only`; khi đặt một giá trị dương giả định cho
+kịch bản, nhãn là `holding_plus_ordering`.
+
+Một lần đặt ở đây là một lượng đặt dương của **một sản phẩm tại một
+cửa hàng trong một ngày**. Nếu tính phí dương theo cách này, đó là giả
+định tính theo dòng hàng; chưa mô hình hóa gộp nhiều sản phẩm trong cùng
+một đơn mua nhà cung cấp. Không tự coi phí này là số liệu M5.
+
+Tổng chi phí là tổng của các thành phần mô hình đang xét. Chưa gồm tiền
+mua hàng, doanh thu/lợi nhuận bán mất hoặc mô hình hạn sử dụng riêng.
+Không gán tiền phạt thiếu hàng: thay bằng ràng buộc mức đáp ứng đã chốt.
+Các lượng bán mất vẫn được báo bên cạnh chi phí.
+
+### Hạn chế cần nhớ khi phân tích độ nhạy chi phí
+
+Nếu chỉ có lưu kho, giá và nhật ký giữ nguyên, đổi tỷ lệ năm chung từ
+20% sang 40% làm mọi chi phí tăng gấp đôi. Với hệ số dương, thứ hạng và
+cấu hình chi phí nhỏ nhất trong cùng tập ứng viên không đổi. Vì vậy
+chỉ quét tỷ lệ lưu kho chung trong mô hình `holding_only` chưa phải
+bằng chứng mạnh về độ bền của thứ hạng.
+
+Khi đến tuần 9, cần nêu rõ tính chất này; có thể khảo sát phí đặt hàng
+giả định dương để tạo đánh đổi giữa giữ hàng và đặt nhiều lần, cùng
+kịch bản L và mục tiêu đáp ứng. Nếu dùng trọng số chi phí khác nhau theo
+nhóm sản phẩm, cũng phải chốt đó là giả định. Không thay hệ số sau khi
+xem kết quả chỉ nhằm làm phương pháp mới thắng.
+
+### Tỷ lệ theo lượng và tỷ lệ theo ngày
+
+Mức đáp ứng theo lượng vẫn theo mục 2 và khái niệm unit fill rate của
+[Rossetti, mục 1.6.2.2](https://rossetti.github.io/RossettiInventoryBook/01-Chapter1.html#fill-rates).
+
+```text
+unit_fill_rate = tổng fulfilled / tổng demand
+target_met = unit_fill_rate >= target_fill_rate, kiểm tra trước làm tròn
+```
+
+Nếu cả kỳ không có nhu cầu, `unit_fill_rate` và `target_met` không xác
+định: lưu JSON `null`, không tự cho 100% hoặc đánh dấu đạt. Chi phí và
+các số đếm vẫn được giữ để báo cáo.
+
+Trong đồ án, cụm "tỷ lệ hết hàng" của kế hoạch được cụ thể hóa thành
+**tỷ lệ ngày có thiếu hàng thực sự**, tên trường `stockout_day_rate`:
+
+```text
+stockout_days = số ngày có lost_sales > 0
+stockout_day_rate = stockout_days / số ngày mở cửa
+```
+
+Đây là **định nghĩa đo của đồ án**, không phải xác suất kho trống tại
+một thời điểm hoặc cycle service level. Ngày bán vừa hết nhưng đáp ứng
+đủ không tính là ngày thiếu; ngày không ai mua cũng không tính là thiếu
+chỉ vì tồn bằng 0. Ngày mở cửa có nhu cầu 0 vẫn nằm trong mẫu số ngày.
+
+Báo thêm `stockout_demand_day_rate`, cùng tử số nhưng chỉ chia cho số
+ngày có nhu cầu dương, để người đọc thấy khác biệt mẫu số. Nếu không có
+ngày mở cửa thì tỷ lệ theo ngày mở cửa là null; nếu không có ngày nhu
+cầu dương thì tỷ lệ điều kiện này là null. Ngày đóng cửa phải có nhu
+cầu 0 và không đặt mới; vẫn nhận hàng và chịu phí lưu kho.
+
+Ví dụ một ngày thiếu trên năm ngày mở cửa cho tỷ lệ ngày thiếu 20%.
+Nếu chỉ bán mất một đơn vị trong tổng nhu cầu 19, mức đáp ứng theo
+lượng lại là `18/19`, khoảng 94,74%; không lấy `1 - 20% = 80%` thay cho
+unit fill rate.
+
+### Kiểm tra nhật ký trước khi tính
+
+Hàm kiểm tra đủ cột simulator, lượng nguyên không âm, duy nhất và liền
+mạch theo ngày; chỉ một chuỗi. Nếu có ngày thực tế thì phải nối tiếp.
+Nếu không có `is_closed`, người gọi đang cung cấp nhật ký coi tất cả
+ngày là mở cửa; bộ nối dữ liệu M5 phải bổ sung cờ lịch chính xác.
+
+Kiểm tra bảo toàn gồm hàng có sẵn, đáp ứng/bán mất, tồn chuyển ngày,
+hàng đang về và vị thế sau đặt. Nhờ vậy không tính chi phí từ một CSV
+bị thiếu dòng hoặc bị sửa mất cân bằng mà không báo lỗi. Sắp theo ngày
+trên bản sao; không sửa bảng gốc. Chấm lại nhật ký đã thêm cột chi phí
+sẽ tính lại các cột đó, không cộng chồng chi phí.
+
+### Ví dụ tính tay và kết quả M5 đã có
+
+Ví dụ **giả lập** dùng lại s = 6, S = 12, nhu cầu `[3,4,2,7,3]`, tồn
+đầu 7, L = 2. Giá trị 10 USD/đơn vị cũng tự đặt. Cấu hình mặc định là
+20%/năm, 365 ngày, phí đặt chưa đưa vào.
+
+Tồn cuối `[4,0,6,0,3]` có tổng 13 đơn vị-ngày. Một đơn vị-ngày nghĩa
+là giữ một đơn vị hàng trong một ngày theo quy ước đo tồn. Hệ số ngày
+là `10 * 0,20 / 365 = 2/365` USD, nên chi phí bằng `26/365` USD.
+
+```text
+Demand=19, fulfilled=18, lost sales=1
+Unit fill rate=0.947368421053; target=95.00%; target met=False
+Stockout days=1/5 open days; stockout day rate=0.200000000000
+Closing-stock unit-days=13; orders=3
+Holding cost=0.071232876712 USD; ordering cost=0; total cost=0.071232876712 USD
+Ending stock=3; ending on order=6
+```
+
+Test có thêm **ví dụ phí giả định 0,50 USD/lần đặt**: ba lần đặt tốn
+1,50 USD, tổng bằng `1,50 + 26/365`, khoảng 1,571232876712 USD. Giá trị
+0,50 này chỉ dùng tính tay trong test, không phải cấu hình cơ sở đã chọn.
+
+Chế độ `--m5-demo` đọc lại nhật ký tuần 5 do người thực hiện đã xác nhận,
+không học lại mô hình hoặc chạy lại chính sách. Chuỗi demo có giá tại
+d_1605 là 2,68 USD, giữ cố định cho d_1606–d_1633. Chi phí là kết quả
+theo giả định giá bán đại diện giá trị hàng và tỷ lệ 20%/năm:
+
+```text
+Demand=19, fulfilled=19, lost sales=0
+Unit fill rate=1.000000000000; target=95.00%; target met=True
+Stockout days=0/28 open days; stockout day rate=0.000000000000
+Closing-stock unit-days=59; orders=14
+Holding cost=0.086641095890 USD; ordering cost=0; total cost=0.086641095890 USD
+Ending stock=1; ending on order=3
+```
+
+Chi phí nhỏ vì đây là phí lưu kho của một sản phẩm trong 28 ngày với
+tồn ít và hệ số quy đổi từ tỷ lệ năm. Đây không phải tổng chi phí cửa
+hàng hoặc bằng chứng ba cách đặt đã được so sánh công bằng. Demo tuần
+5 có mức đặt tới riêng; chỉ dùng nhật ký đó để kiểm tra hàm đo.
+
+### Lệnh chạy, lưu kết quả và điểm dừng
+
+Tại gốc repo, với `.venv` đã kích hoạt:
+
+```powershell
+python -m src.simulation.metrics
+python -m src.simulation.metrics --m5-demo
+python -m pytest tests/test_inventory_metrics.py -q
+python -m pytest
+```
+
+Mỗi lần chạy ghi một thư mục mới dưới `reports/simulation/week6_metrics/`,
+có `daily_costs.csv` và `metrics.json`. JSON ghi nguồn, đơn vị, phạm vi
+chi phí, các tham số hiệu lực, mẫu số, kết quả và trạng thái đạt mục tiêu.
+`load_service_config` đọc mục tiêu/lưới từ cấu hình mục 2; mục 7 có thể
+dùng cùng hàm đo cho từng mục tiêu, không phải sửa lại công thức.
+
+[41 tests mới](../tests/test_inventory_metrics.py) đạt cục bộ: tính tay,
+phí đặt khác 0, phí của đơn về sau cuối kỳ, ngày đóng cửa, mẫu số ngày,
+nhu cầu bằng 0, ngưỡng 95%, cấu hình sai, CSV mất cân bằng và xuất JSON
+với tỷ lệ không xác định. Toàn repo đạt `345 passed, 2 warnings in 49.91s`;
+Ruff đạt. Hai cảnh báo vẫn là MLflow và quyền cache pytest của sandbox.
+
+Người thực hiện đã gửi output khớp hai ví dụ, `41 passed in 0.28s` và
+`345 passed, 1 warning in 24.12s`. Thư mục người thực hiện là
+`bacac25fc85340c895b8cd99bc5ba3b3` (giả lập) và
+`2c098df8c96844829c2a3d3692196ef6` (M5). CSV và JSON đều khớp tham chiếu.
+Mục 6 đã hoàn tất phần hàm đo; mục 7 chốt lưới ứng viên, trạng thái đầu
+và thực hiện hiệu chỉnh validation. Chưa dùng số demo làm tham số tốt
+nhất cho toàn tập con.

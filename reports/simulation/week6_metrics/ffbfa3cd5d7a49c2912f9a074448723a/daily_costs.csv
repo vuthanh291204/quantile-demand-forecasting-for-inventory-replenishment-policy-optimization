@@ -1,0 +1,6 @@
+day,opening_stock,received,available_stock,demand,fulfilled,lost_sales,closing_stock,order_placed,on_order,inventory_position,is_closed,is_stockout,holding_cost,ordering_cost,total_cost
+5,7,0,7,3,3,0,4,8,8,12,False,False,0.021917808219178082,0.0,0.021917808219178082
+6,4,0,4,4,4,0,0,0,8,8,False,False,0.0,0.0,0.0
+7,0,8,8,2,2,0,6,6,6,12,False,False,0.03287671232876713,0.0,0.03287671232876713
+8,6,0,6,7,6,1,0,6,12,12,False,True,0.0,0.0,0.0
+9,0,6,6,3,3,0,3,0,6,9,False,False,0.016438356164383564,0.0,0.016438356164383564
