@@ -32,7 +32,9 @@ tiếng Anh và sang mục tiếp theo.
   Run người thực hiện `6be854e71682474087dd3a4cb24f825b` khớp toàn bộ bảng
   và nhật ký tham chiếu; 48 tests liên quan, 360 tests toàn repo đạt.
   Đã xác nhận 36 cấu hình mỗi cách trên 297 chuỗi; chi tiết ở tài liệu mục 7.
-- [ ] 8. Kiểm tra quan hệ giữa mức đáp ứng và chi phí.
+- [x] 8. Kiểm tra quan hệ giữa mức đáp ứng và chi phí.
+  Run người thực hiện `5802ea6a56ff4eecbd0e2cae9226889b` khớp toàn bộ
+  tham chiếu, không có vi phạm; 20 tests mới và 380 tests toàn repo đạt.
 - [ ] 9. Lưu bảng chi phí sơ bộ.
 
 Lưu ý khi đến mục 8: hạ **ràng buộc mức đáp ứng** mở rộng tập lựa chọn,
@@ -953,5 +955,84 @@ lại và khớp simulator gốc. Toàn repo đạt 360 tests.
 Đây là bước chọn cấu hình thật bằng chi phí và mức đáp ứng; không coi
 tham số demo là đã tốt. Cùng đạt ngưỡng chưa bảo đảm mức thực tế bằng
 nhau, và chi phí sơ bộ của cách phân vị trên nhóm cùng khả thi chưa
-thấp hơn hai cách còn lại. Chờ output người thực hiện trước khi chốt
-mục 7 và sang các kiểm tra/diễn giải tiếp theo.
+thấp hơn hai cách còn lại. Output người thực hiện đã khớp và mục 7 đã
+commit `8e55529`, `Calibrate inventory policies on validation with replay
+verification`.
+
+## Mục 8 — Quan hệ giữa ràng buộc đáp ứng và chi phí
+
+Code [service_sanity.py](../src/simulation/service_sanity.py) dùng lại
+**cùng 32.076 kết quả ứng viên** của mục 7, chọn cấu hình rẻ nhất cho
+từng chuỗi/cách ở 90%, 95%, 98%. Không học lại, không đổi trạng thái đầu,
+giá, chi phí, nhu cầu hay lưới; không dùng test.
+
+Khi nâng yêu cầu từ 90% lên 95%, mọi cấu hình đủ điều kiện mới cũng đã
+đủ điều kiện cũ, nhưng một số cấu hình cũ bị loại. Vì ít lựa chọn hơn,
+chi phí nhỏ nhất không thể thấp hơn. Nhìn ngược lại, **hạ yêu cầu thì chi
+phí nhỏ nhất giảm hoặc giữ nguyên**. Bước mục tiêu rời rạc có thể chọn lại
+cùng cấu hình hoặc cấu hình khác cùng chi phí; không đòi giảm nghiêm ngặt.
+Đây là kiểm tra tính hợp lý của chọn cấu hình trong lưới, không phải
+khẳng định tồn kho của mọi cấu hình tùy ý đều biến đổi theo mục tiêu.
+
+Đọc đúng các trường hợp:
+
+- Cả hai mục tiêu có ứng viên đạt: kiểm tra chi phí thấp nhất ở mục
+  tiêu thấp không vượt mục tiêu cao, so bằng số chưa làm tròn.
+- Mục tiêu cao không còn ứng viên đạt: giữ `no_feasible_candidate`;
+  không thay chi phí thiếu bằng 0 và không đưa vào bất đẳng thức chi phí.
+- Không có nhu cầu: giữ `no_demand`, mức đáp ứng và trạng thái đạt là
+  null. Vẫn lưu chi phí ứng viên rẻ nhất để truy vết, nhưng không xem là
+  một ca kiểm tra quan hệ chi phí–đáp ứng.
+- Mỗi lựa chọn được đối chiếu độc lập với phép tìm min và quy tắc phá
+  hòa, số ứng viên khả thi phải đúng. Lựa chọn tại 95% phải khớp toàn bộ
+  bảng đã xác nhận ở mục 7, không chỉ cùng chi phí trung bình.
+
+Nguồn được ghim vào run người thực hiện `6be854e71682474087dd3a4cb24f825b`.
+Kiểm tra đầy đủ khóa, lưới, đủ mọi chuỗi cho mỗi cấu hình, nhất quán nhu
+cầu/trạng thái đầu/giá, tỷ lệ chưa làm tròn và công thức chi phí nguồn;
+ghi SHA-256 các file nguồn để truy vết. Không tự lấy run mới nhất.
+
+Chạy từ thư mục repo với `.venv` đang kích hoạt:
+
+```powershell
+python -m src.simulation.service_sanity
+python -m pytest tests/test_service_sanity.py -q
+python -m pytest
+```
+
+Có thể chỉ rõ cùng nguồn bằng `--source-run 6be854e71682474087dd3a4cb24f825b`.
+Mỗi lần tạo thư mục mới trong `reports/simulation/week6_service_sanity/`,
+gồm `selected_by_target.csv` (2.673 dòng), `adjacent_target_checks.csv`
+(1.782 dòng), `feasibility_counts.csv` và `run_info.json`. MLflow ghi run
+mới cùng mã nguồn mục 7, checksum, code, cấu hình và cờ test chưa chạy.
+Không chạy lại simulator ở mục này; các đường đi được chọn ở 95% đã
+đối chiếu ở mục 7, phép tính theo lô của mọi ứng viên đã được kiểm thử.
+
+Kết quả cục bộ run `ed746ccca8654e1abd7990837ed99f64` FINISHED:
+
+- 1.782 cặp mục tiêu liền kề = 297 chuỗi × 3 cách × 2 khoảng mục tiêu.
+- 1.669 cặp có ứng viên đạt cả hai phía: 1.445 tăng chi phí khi nâng
+  mục tiêu, 224 giữ nguyên, **0 vi phạm**.
+- 18 cặp mất tính khả thi khi nâng mục tiêu; 59 cặp chưa có ứng viên
+  đạt ở cả hai phía; 36 cặp không có nhu cầu. Các nhóm này không tính
+  là bất đẳng thức chi phí đã kiểm chứng.
+- Số chuỗi có ứng viên đạt ở 90% / 95% / 98%: cố định 272 / 270 / 265;
+  lịch sử 284 / 279 / 274; phân vị 291 / 291 / 290. Mỗi cách luôn giữ
+  sáu chuỗi không nhu cầu. Không tự mở rộng lưới để xóa ca không đạt.
+- Bảng 95% khớp nguyên bảng nguồn. Kiểm tra độc lập các CSV đã lưu đạt.
+
+20 tests mới gồm đường chi phí tăng, giữ nguyên, mất khả thi, không nhu
+cầu; cố tình chọn cấu hình sai/tạo chi phí giảm để bảo đảm audit bắt được;
+kiểm tra tỷ lệ hiển thị 95,00% nhưng chưa đủ 95%, nguồn thiếu dòng hoặc
+đổi chi phí, quy tắc phá hòa và vòng lưu/đọc CSV. Ruff đạt. Toàn repo
+`380 passed, 2 warnings in 34.50s`; hai cảnh báo là deprecation MLflow
+và quyền ghi cache pytest trong sandbox, như các mục trước.
+
+Người thực hiện gửi run `5802ea6a56ff4eecbd0e2cae9226889b` FINISHED,
+mọi bảng và metadata khớp tham chiếu (chỉ khác mã run). Kiểm thử:
+`20 passed in 3.78s`, `380 passed, 1 warning in 28.00s`. Mục 8 đã
+xác nhận, chuyển mục 9. Kết quả này chỉ là validation trong cùng lưới,
+cùng giả định lưu kho 20%/năm,
+L = 3 ngày, định giá bằng giá bán tại d_1605 và chưa tính phí đặt. Nó
+không xác nhận so sánh ở mức đáp ứng **thực tế bằng nhau**, không thay
+phần đánh giá test hoặc độ nhạy chi phí/thời gian chờ của các tuần sau.

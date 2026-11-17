@@ -1,4 +1,4 @@
-# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 6, mục 7)
+# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 6, mục 8)
 
 Cách đọc các nhãn trong file này:
 - [Đã kiểm chứng]: đã chạy code trên dữ liệu và thấy đúng (ghi rõ ở notebook nào).
@@ -1042,3 +1042,35 @@ trạng thái kiểm tra ở [tài liệu tuần 5](week5_simulation.md).
   deprecation MLflow. Mục 7 hoàn tất, giữ nguyên lưới và giả định đã ghi.
 
 [Giao thức, kết quả và cách chạy mục 7](week6_calibration.md)
+
+## 39. Kiểm tra mục tiêu đáp ứng và chi phí (Tuần 6, mục 8)
+
+- [Giao thức] Tái chọn trên cùng 32.076 kết quả validation của run đã
+  xác nhận `6be854e71682474087dd3a4cb24f825b`, cho mục tiêu 90%/95%/98%
+  đã chốt ở mục 2. Không học lại, mô phỏng lại hay đổi lưới, nhu cầu,
+  trạng thái đầu, chi phí hoặc L. Không dùng dữ liệu test ở bước này.
+- [Quan hệ cần kiểm tra] Tập ứng viên đạt mục tiêu cao là tập con của
+  tập đạt mục tiêu thấp, nên chi phí nhỏ nhất chỉ tăng hoặc giữ nguyên
+  khi nâng yêu cầu. Chi phí có thể giữ nguyên do cùng cấu hình được
+  chọn hoặc các cấu hình bằng chi phí; không buộc giảm nghiêm ngặt.
+- [Mẫu số] Chỉ so chi phí khi cả hai mục tiêu có ứng viên đạt. Không
+  khả thi có chi phí null; không nhu cầu có mức đáp ứng và trạng thái
+  đạt null, không tính là ca kiểm chứng bất đẳng thức chi phí. Không
+  biến các trường hợp này thành chi phí 0 hoặc mức đáp ứng 100%.
+- [Kiểm tra] Min và quy tắc phá hòa kiểm tra độc lập với hàm chọn.
+  Tỷ lệ dùng số chưa làm tròn. Bảng 95% phải khớp toàn bộ nguồn mục 7.
+  File nguồn được kiểm tra cấu trúc/nhất quán và ghi SHA-256 để truy vết.
+- [Đã chạy cục bộ, chờ xác nhận] Run `ed746ccca8654e1abd7990837ed99f64`
+  FINISHED: 1.782 cặp, gồm 1.669 cặp có chi phí so được, 18 mất khả thi,
+  59 cùng không khả thi, 36 không nhu cầu. Chi phí tăng 1.445 cặp,
+  giữ nguyên 224 cặp, 0 vi phạm; bảng 95% khớp. 20 tests mới và Ruff đạt.
+  Toàn repo 380 tests đạt (34,50 giây), hai cảnh báo cũ MLflow/cache pytest.
+- [Giới hạn] Kiểm tra sự nhất quán khi chọn trong lưới, không chứng minh
+  hiệu chỉnh xác suất dự báo hoặc kết luận ở cùng mức đáp ứng thực tế.
+  Giữ toàn bộ giả định chi phí/trạng thái đầu đã ghi ở mục 7.
+- [Đã xác nhận] Run người thực hiện `5802ea6a56ff4eecbd0e2cae9226889b`
+  khớp toàn bộ bảng và metadata tham chiếu, 0 vi phạm. Kiểm thử 20 tests
+  mới đạt (3,78 giây), toàn repo 380 passed (28,00 giây), một cảnh báo
+  deprecation MLflow. Mục 8 hoàn tất, không đổi lưới hoặc giả định.
+
+[Hướng dẫn mục 8 và lệnh đối chiếu](week6_costs_and_policies.md)
