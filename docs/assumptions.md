@@ -1,4 +1,4 @@
-# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 6, mục 6)
+# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 6, mục 7)
 
 Cách đọc các nhãn trong file này:
 - [Đã kiểm chứng]: đã chạy code trên dữ liệu và thấy đúng (ghi rõ ở notebook nào).
@@ -120,7 +120,7 @@ Giá
 
 ## 7. Tham số vận hành (chi phí lưu kho, thời gian chờ hàng, ...)
 
-Các tham số này không có trong dữ liệu M5. Mỗi lựa chọn cần ghi rõ là giả định và kèm nguồn hoặc lý do chọn. Trạng thái cập nhật đến Tuần 6, mục 6 như sau.
+Các tham số này không có trong dữ liệu M5. Mỗi lựa chọn cần ghi rõ là giả định và kèm nguồn hoặc lý do chọn. Trạng thái cập nhật đến Tuần 6, mục 7 như sau.
 - Chi phí lưu kho: cấu hình khởi đầu 20% giá trị hàng mỗi năm là **giả
   định minh họa**, đã xác nhận mục 1 tuần 6. Nguồn công thức, cách dùng
   giá bán M5 đại diện giá trị hàng và quy đổi ngày ở mục 32.
@@ -996,3 +996,49 @@ trạng thái kiểm tra ở [tài liệu tuần 5](week5_simulation.md).
   khớp tham chiếu. Mục 6 hoàn tất phần hàm đo, chuyển sang hiệu chỉnh.
 
 [Hướng dẫn mục 6 và lệnh đối chiếu](week6_costs_and_policies.md)
+
+## 38. Hiệu chỉnh chính sách bằng validation (Tuần 6, mục 7)
+
+- [Giao thức tự chọn, chốt trước khi chạy] Toàn bộ 297 chuỗi, 168 ngày
+  validation, L = 3, tỷ lệ lưu kho 20%, phí đặt chưa đưa vào. Giá cố định
+  tại d_1605, mục tiêu 95%. Không đánh giá hoặc chọn tham số bằng test.
+- [Trạng thái đầu giả định] Cùng tồn đầu cho mỗi chuỗi ở mọi cấu hình:
+  ceil(mean_daily_train56 * (L+7) + 2 * std_L_train56), không có đơn đầu
+  kỳ. Mọi lượng tính từ train; giữ tồn và pipeline liên tục cả 168 ngày.
+- [Lưới] Cố định và lịch sử: W = 28/56/112, k = 0/1/2/4, số ngày bù
+  1/3/7, mỗi cách 36 tổ hợp. Cách cố định chốt r và Q từ train; cách
+  lịch sử cập nhật thống kê mỗi ngày. Phân vị: tau = 0,50/0,90/0,95,
+  số ngày bù 1/3/7, hệ số ngưỡng 0,50/1/1,50/2, tổng 36. Hệ số ngưỡng
+  không được diễn giải thành thay đổi mức xác suất của phân vị.
+- [Dự báo] Học tổng cho 3/4/6/10 ngày, ba mức phân vị, cùng cấu hình
+  mô hình đã chốt; học lại 28 ngày/lần. Dự báo/ngưỡng dùng thông tin
+  tới ngày quyết định theo giả định quan sát đầy đủ nhu cầu đã có.
+- [Lựa chọn] Chi phí nhỏ nhất trong các ứng viên đạt; phá hòa bằng mức
+  đáp ứng thấp hơn vẫn đạt, ít đơn hơn, rồi mã. Không có ứng viên đạt
+  giữ no_feasible_candidate, không có nhu cầu giữ no_demand và chi phí
+  của ứng viên rẻ nhất, nhưng không tính là đạt. Không tự nới lưới sau
+  kết quả. Đây chỉ là tối ưu trong phạm vi lưới, không phải toàn cục.
+- [Kiểm tra] Phép tính theo lô so với simulator gốc bằng tests; mọi
+  cấu hình được lưu chạy lại với simulator gốc và hàm đo. Đầu vào dự
+  báo theo lô được đối chiếu với cách tạo từng mốc cũ và kiểm tra không
+  bị ảnh hưởng bởi quan sát tương lai. Cache kiểm tra dữ liệu/code/
+  tham số/phiên bản thư viện và checksum, không mặc định tái dùng.
+- [Đã chạy cục bộ] Run `68854edd7dbf47369ec6095d15b041af`
+  và lần cache `4945f6a2f95b4e43b40085fd7983886f` có cùng bảng ứng viên,
+  lựa chọn và nhật ký. Nguồn dự báo `5dd90c9771d04ec29807af99957d1e57`.
+  Có 32.076 lượt, 891 dòng trạng thái, 858 đường đi được đối chiếu khớp.
+  Số chuỗi có ứng viên đạt: 270/279/291; sáu chuỗi không có nhu cầu.
+- [Giới hạn diễn giải] Nhóm cùng khả thi có 270 chuỗi; mức đáp ứng
+  thực tế giữa các cách còn khác, chênh trong mỗi chuỗi trung bình
+  khoảng 1,53 điểm phần trăm. Chi phí trung bình cả kỳ trên nhóm chung
+  khoảng 2,374788 / 2,448050 / 2,600599 USD, chưa cho ưu thế chi phí
+  phân vị. Không coi kết quả validation đã dùng chọn là kết quả test.
+- [Chẩn đoán dự báo] Chỉ chấm các tổng kết thúc trong validation;
+  6.831 dự báo vượt ranh giới không dùng nhãn test để chấm. Các tổng
+  chồng lấn không độc lập; sửa crossing chưa bảo đảm hiệu chỉnh xác suất.
+- [Đã xác nhận] Run người thực hiện `6be854e71682474087dd3a4cb24f825b`
+  FINISHED, mọi bảng và nhật ký khớp tham chiếu. Kiểm thử liên quan 48
+  passed (9,58 giây); toàn repo 360 passed (27,93 giây), một cảnh báo
+  deprecation MLflow. Mục 7 hoàn tất, giữ nguyên lưới và giả định đã ghi.
+
+[Giao thức, kết quả và cách chạy mục 7](week6_calibration.md)

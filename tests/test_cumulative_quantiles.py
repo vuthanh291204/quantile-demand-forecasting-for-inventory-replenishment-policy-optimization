@@ -8,13 +8,15 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from src.data.direct_features import direct_feature_columns
+import src.forecast.cumulative_quantiles as cumulative_module
+from src.data.direct_features import build_direct_forecast_table, direct_feature_columns
 from src.data.features import CATEGORICAL_FEATURES, FeatureConfig
 from src.data.split import SplitConfig
 from src.forecast.cumulative_quantiles import (
     CumulativeQuantileBundle,
     build_cumulative_training_table,
     fit_cumulative_quantiles,
+    predict_cumulative_batch,
     predict_cumulative_quantiles,
     run_first_decision,
 )
@@ -141,6 +143,52 @@ def test_cumulative_quantile_repair_keeps_raw_values_and_marks_crossing(cumulati
     assert forecasts["q50_sum"].eq(0).all()
     assert forecasts["q90_sum"].eq(2).all()
     assert forecasts["q95_sum"].eq(6).all()
+
+
+def test_batch_origin_features_match_independent_original_builder(cumulative_data, monkeypatch):
+    features = FeatureConfig()
+    bundle = CumulativeQuantileBundle({}, {}, features, (2, 7), 60)
+    monkeypatch.setattr(cumulative_module, "_predict_table", lambda bundle, table: table)
+    actual = predict_cumulative_batch(bundle, cumulative_data, [60, 61, 62])
+    expected = pd.concat([
+        build_direct_forecast_table(cumulative_data, day, 7, features) for day in (60, 61, 62)
+    ])
+    expected = expected.loc[expected["horizon"].isin([2, 7])]
+    expected = expected.sort_values(["id", "origin_day", "horizon"]).reset_index(drop=True)
+    pd.testing.assert_frame_equal(actual.reset_index(drop=True), expected)
+    changed = cumulative_data.copy()
+    later = changed["d"].str.slice(2).astype(int).gt(60)
+    changed.loc[later, "sales"] = 999999
+    changed.loc[later, "sell_price"] = 9999
+    mutated = predict_cumulative_batch(bundle, changed, [60, 61, 62])
+    pd.testing.assert_frame_equal(actual.loc[actual["origin_day"].eq(60)],
+                                  mutated.loc[mutated["origin_day"].eq(60)])
+
+
+def test_validation_cache_reuses_predictions_without_training(cumulative_data, tmp_path, monkeypatch):
+    import src.forecast.inventory_validation as validation_module
+
+    path = tmp_path / "input.parquet"
+    cumulative_data.to_parquet(path, index=False)
+    tracking = TrackingConfig("synthetic-inventory-validation", tmp_path / "tracking")
+    previous_uri = mlflow.get_tracking_uri()
+    try:
+        args = (cumulative_data, path, SplitConfig(1, 60, 88, 116, 28), small_settings(),
+                FeatureConfig(), (2, 7), 14, tracking, tmp_path / "cache")
+        first, info = validation_module.get_validation_forecasts(*args)
+
+        def unexpected_fit(*args, **kwargs):
+            raise AssertionError("Cache hit must not train models")
+
+        monkeypatch.setattr(validation_module, "fit_cumulative_quantiles", unexpected_fit)
+        again, cached = validation_module.get_validation_forecasts(*args)
+        pd.testing.assert_frame_equal(first, again)
+        assert info["forecast_run_id"] == cached["forecast_run_id"]
+        assert len(first) == 2 * 28 * 2
+        assert first.loc[first["origin_day"].le(74), "fit_end_day"].eq(60).all()
+        assert first.loc[first["origin_day"].gt(74), "fit_end_day"].eq(74).all()
+    finally:
+        mlflow.set_tracking_uri(previous_uri)
 
 
 @pytest.mark.parametrize("periods", [(), (0,), (True,), (2.5,), (7, 2), (2, 2)])

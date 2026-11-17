@@ -1,0 +1,44 @@
+{
+  "status": "complete",
+  "run_id": "6be854e71682474087dd3a4cb24f825b",
+  "policies": {
+    "fixed": {
+      "n_series": 297,
+      "n_selected": 270,
+      "n_no_feasible": 21,
+      "n_no_demand": 6,
+      "common_feasible_mean_cost": 2.374787701674277,
+      "common_feasible_mean_fill_rate": 0.9676987346127602
+    },
+    "historical": {
+      "n_series": 297,
+      "n_selected": 279,
+      "n_no_feasible": 12,
+      "n_no_demand": 6,
+      "common_feasible_mean_cost": 2.448050248604769,
+      "common_feasible_mean_fill_rate": 0.9652191757391274
+    },
+    "quantile": {
+      "n_series": 297,
+      "n_selected": 291,
+      "n_no_feasible": 0,
+      "n_no_demand": 6,
+      "common_feasible_mean_cost": 2.6005989649923897,
+      "common_feasible_mean_fill_rate": 0.966338516581098
+    }
+  },
+  "common_feasible_series": 270,
+  "comparison_scope": "same_target_not_necessarily_same_achieved_fill_rate",
+  "mean_attained_fill_spread": 0.015340025045131862,
+  "max_attained_fill_spread": 0.04878048780487809,
+  "n_series": 297,
+  "validation_days": 168,
+  "candidate_configurations": 108,
+  "candidate_series_runs": 32076,
+  "canonical_traces_verified": 858,
+  "primary_target": 0.95,
+  "forecast_run_id": "5dd90c9771d04ec29807af99957d1e57",
+  "forecast_cache_key": "69c0131fe9fb19f21293b8a12e177ba60554ff39c86b67f93ea2e5c17e1d787e",
+  "forecast_rows": 199584,
+  "test_evaluated": false
+}

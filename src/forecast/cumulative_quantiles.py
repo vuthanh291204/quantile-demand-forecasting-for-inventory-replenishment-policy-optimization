@@ -12,12 +12,14 @@ import numpy as np
 import pandas as pd
 
 from src.data.direct_features import (
+    _expand,
+    _origin_snapshots,
     _through_day,
     build_direct_forecast_table,
     build_direct_training_table,
     direct_feature_columns,
 )
-from src.data.features import FeatureConfig
+from src.data.features import FeatureConfig, prepare_forecast_frame
 from src.forecast.quantile_model import fit_quantiles, predict_quantiles
 from src.tracking import configure_tracking
 
@@ -94,6 +96,34 @@ def predict_cumulative_quantiles(bundle, long, origin_day):
         long, origin_day, max(bundle.period_days), bundle.feature_config,
     )
     future = future.loc[future["horizon"].isin(bundle.period_days)]
+    return _predict_table(bundle, future)
+
+
+def predict_cumulative_batch(bundle, long, origin_days):
+    """Predict several causal origins in one pass, with fixed fitted weights.
+
+    The maximum origin redacts later observations first. Snapshots at each
+    earlier origin use only its causal lags/rolls and its observed price;
+    only known calendar fields are taken from target dates. Category levels
+    always come from the fitted model, never from the prediction block.
+    """
+    origins = list(origin_days)
+    if (not origins or origins != sorted(set(origins))
+            or any(type(d) is not int or d < bundle.fit_end_day for d in origins)):
+        raise ValueError("Prediction origins must be unique increasing integers >= fitting cutoff")
+    redacted = prepare_forecast_frame(long, max(origins), max(bundle.period_days))
+    snapshots, calendar = _origin_snapshots(redacted, bundle.feature_config)
+    snapshots = snapshots.loc[snapshots["origin_day"].isin(origins)]
+    expected = pd.MultiIndex.from_product([redacted["id"].unique(), origins])
+    actual = pd.MultiIndex.from_frame(snapshots[["id", "origin_day"]])
+    if actual.has_duplicates or not actual.sort_values().equals(expected.sort_values()):
+        raise ValueError("Every series needs sufficient history at every prediction origin")
+    future = _expand(snapshots, calendar, max(bundle.period_days), bundle.feature_config, False)
+    future = future.loc[future["horizon"].isin(bundle.period_days)]
+    return _predict_table(bundle, future)
+
+
+def _predict_table(bundle, future):
     result = predict_quantiles(
         bundle.models, future, bundle.feature_config, bundle.category_levels,
     )

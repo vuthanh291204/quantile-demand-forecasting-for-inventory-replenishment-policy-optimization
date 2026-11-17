@@ -29,6 +29,7 @@ class QuantilePolicyConfig:
     lead_time_days: int
     order_cover_days: int
     quantile: float
+    threshold_scale: float = 1.0
 
     def __post_init__(self):
         _integer(self.lead_time_days, "lead_time_days", minimum=1)
@@ -36,6 +37,10 @@ class QuantilePolicyConfig:
         q = self.quantile
         if isinstance(q, bool) or not isinstance(q, Real) or not math.isfinite(q) or not 0 < q < 1:
             raise ValueError("quantile must be finite and strictly between zero and one")
+        scale = self.threshold_scale
+        if (isinstance(scale, bool) or not isinstance(scale, Real)
+                or not math.isfinite(scale) or scale <= 0):
+            raise ValueError("threshold_scale must be finite and positive")
 
     @property
     def period_days(self):
@@ -81,14 +86,16 @@ def make_quantile_ss_policy(forecasts, *, series_id, config, closed_order_days=(
             raise ValueError("Need both periods from the same fitted model at every origin")
         lookup = block.set_index("period_days")[value_col]
         short, longer = (float(lookup.loc[p]) for p in config.period_days)
-        s = math.ceil(short)
-        S = max(s + 1, math.ceil(longer))
+        s = math.ceil(short * config.threshold_scale)
+        S = max(s + 1, math.ceil(longer * config.threshold_scale))
         by_day[int(day)] = SSPolicy(s, S)
         records.append({
             "id": series_id, "origin_day": int(day), "fit_end_day": int(block["fit_end_day"].iloc[0]),
-            "quantile": config.quantile, "short_sum_quantile": short,
+            "quantile": config.quantile, "threshold_scale": config.threshold_scale,
+            "short_sum_quantile": short,
             "long_sum_quantile": longer, "reorder_point": s, "order_up_to": S,
-            "horizon_crossing": longer < short, "minimum_gap_applied": math.ceil(longer) < s + 1,
+            "horizon_crossing": longer < short,
+            "minimum_gap_applied": math.ceil(longer * config.threshold_scale) < s + 1,
         })
 
     def policy(state):

@@ -28,7 +28,10 @@ tiếng Anh và sang mục tiếp theo.
 - [x] 6. Hàm tính tổng chi phí, chi phí lưu kho, tỷ lệ hết hàng và mức đáp ứng.
   Người thực hiện gửi hai ví dụ khớp, 41 tests mới và 345 tests toàn
   repo đạt; đã đối chiếu CSV/JSON, hoàn tất phần hàm đo.
-- [ ] 7. Chạy trên nhiều sản phẩm và hiệu chỉnh tham số bằng validation.
+- [x] 7. Chạy trên nhiều sản phẩm và hiệu chỉnh tham số bằng validation.
+  Run người thực hiện `6be854e71682474087dd3a4cb24f825b` khớp toàn bộ bảng
+  và nhật ký tham chiếu; 48 tests liên quan, 360 tests toàn repo đạt.
+  Đã xác nhận 36 cấu hình mỗi cách trên 297 chuỗi; chi tiết ở tài liệu mục 7.
 - [ ] 8. Kiểm tra quan hệ giữa mức đáp ứng và chi phí.
 - [ ] 9. Lưu bảng chi phí sơ bộ.
 
@@ -931,3 +934,24 @@ Người thực hiện đã gửi output khớp hai ví dụ, `41 passed in 0.28
 Mục 6 đã hoàn tất phần hàm đo; mục 7 chốt lưới ứng viên, trạng thái đầu
 và thực hiện hiệu chỉnh validation. Chưa dùng số demo làm tham số tốt
 nhất cho toàn tập con.
+
+Mục 6 đã commit `25db9c7`, `Add inventory cost and service metrics with
+explicit cost scope`.
+
+## Mục 7 — Hiệu chỉnh trên nhiều sản phẩm
+
+Giao thức, lưới ứng viên, trạng thái đầu chung, cơ chế cache, kết quả
+cục bộ và lệnh chạy được ghi riêng ở
+[week6_calibration.md](week6_calibration.md) để dễ đọc.
+
+Đã chạy cả 297 chuỗi trên 168 ngày validation, không chấm test. Có
+32.076 lượt cấu hình–chuỗi. Số chuỗi có cấu hình đạt ít nhất 95% trong
+lưới là 270/279/291 theo cách cố định/lịch sử/phân vị; sáu chuỗi không
+có nhu cầu được giữ trạng thái riêng. 858 đường đi được lưu đã chạy
+lại và khớp simulator gốc. Toàn repo đạt 360 tests.
+
+Đây là bước chọn cấu hình thật bằng chi phí và mức đáp ứng; không coi
+tham số demo là đã tốt. Cùng đạt ngưỡng chưa bảo đảm mức thực tế bằng
+nhau, và chi phí sơ bộ của cách phân vị trên nhóm cùng khả thi chưa
+thấp hơn hai cách còn lại. Chờ output người thực hiện trước khi chốt
+mục 7 và sang các kiểm tra/diễn giải tiếp theo.

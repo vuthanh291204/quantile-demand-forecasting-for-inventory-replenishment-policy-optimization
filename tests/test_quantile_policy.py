@@ -76,6 +76,16 @@ def test_missing_origin_is_not_filled_from_future_and_closed_days_skip_orders(cu
         closed(InventoryState(6, 3, 0, (), ()))
 
 
+def test_threshold_scale_changes_control_levels_without_relabeling_raw_quantiles(cumulative_forecasts):
+    policy, levels = make_example(cumulative_forecasts, config=QuantilePolicyConfig(2, 3, 0.95, 0.5))
+    assert levels["short_sum_quantile"].eq(6).all()
+    assert levels["long_sum_quantile"].eq(12).all()
+    assert levels["reorder_point"].eq(3).all() and levels["order_up_to"].eq(6).all()
+    assert policy(InventoryState(5, 2, 4, (), ())) == 0
+    with pytest.raises(ValueError, match="threshold_scale"):
+        QuantilePolicyConfig(2, 3, 0.95, 0)
+
+
 @pytest.mark.parametrize(
     "problem",
     ["daily_target", "missing_period", "duplicate", "future_fit", "mixed_fits",
