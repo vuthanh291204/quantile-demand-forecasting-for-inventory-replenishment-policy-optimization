@@ -19,10 +19,12 @@ tiếng Anh và sang mục tiếp theo.
 - [x] 3. Cách 1: điểm đặt hàng cố định.
   Người thực hiện gửi demo khớp đáp án, 23 tests mới và 233 tests toàn
   repo đạt; đã xác nhận mục 3.
-- [ ] 4. Cách 2: (s,S), tồn kho an toàn từ thống kê lịch sử.
+- [x] 4. Cách 2: (s,S), tồn kho an toàn từ thống kê lịch sử.
+  Người thực hiện gửi hai demo khớp tham chiếu, 38 tests mới và 271 tests
+  toàn repo đạt; đã xác nhận phần triển khai mục 4.
 - [ ] 5. Cách 3: đặt hàng dựa trên dự báo theo khoảng.
 - [ ] 6. Hàm tính tổng chi phí, chi phí lưu kho, tỷ lệ hết hàng và mức đáp ứng.
-- [ ] 7. Chạy trên nhiều sản phẩm.
+- [ ] 7. Chạy trên nhiều sản phẩm và hiệu chỉnh tham số bằng validation.
 - [ ] 8. Kiểm tra quan hệ giữa mức đáp ứng và chi phí.
 - [ ] 9. Lưu bảng chi phí sơ bộ.
 
@@ -30,6 +32,27 @@ Lưu ý khi đến mục 8: hạ **ràng buộc mức đáp ứng** mở rộng 
 nên chi phí tối ưu trên cùng tập ứng viên có thể giảm hoặc giữ nguyên.
 Một lần mô phỏng bất kỳ không bảo đảm chi phí giảm nghiêm ngặt. Sẽ kiểm
 tra theo cách chọn chính sách thực tế, không sửa số liệu để ép xu hướng.
+
+### Khi nào mới hiệu chỉnh và kết luận tham số đã tốt?
+
+Việc xác nhận mục 3–5 chỉ chốt rằng code thực hiện đúng quy tắc đã ghi,
+được kiểm tra bằng tính tay và tests; chưa xác nhận tham số tối ưu hoặc
+đạt 95% trên M5. Các cấu hình khởi đầu vẫn có nhãn giả định/chưa hiệu chỉnh.
+
+Ngay trong tuần 6, sau khi có đủ ba chính sách và hàm đo ở mục 6, mục
+7–9 phải thử tập ứng viên tham số trên validation, đo chi phí cùng mức
+đáp ứng, chọn cấu hình đạt mục tiêu với chi phí thấp nhất trong phạm vi
+đã thử và lưu cả trường hợp không đạt. Cần chốt lưới ứng viên, cách xử
+lý trạng thái đầu và quy tắc lựa chọn trước khi chạy so sánh. Không coi
+tuần 6 hoàn tất chỉ vì tests của các chính sách đều đạt.
+
+Tham số cần hiệu chỉnh gồm r,Q của cách 1; độ dài lịch sử, hệ số dự phòng,
+khoảng bù của cách 2; các tham số điều khiển cách 3. Tỷ lệ lưu kho 20%
+và thời gian chờ là giả định vận hành, không học được từ doanh số M5;
+không đổi chúng chỉ để làm một phương pháp thắng. Tuần 9 khảo sát các
+kịch bản vận hành này. Tuần 8 mở rộng/kiểm tra so sánh với dự báo và mức
+đáp ứng đạt thực tế gần nhau. Cấu hình chọn trên validation được giữ
+khi đánh giá test; đạt mục tiêu trên validation chưa bảo đảm đạt trên test.
 
 ## Mục 1 — Giá trị hàng và chi phí lưu kho
 
@@ -374,3 +397,174 @@ Người thực hiện đã gửi output demo khớp toàn bộ nhật ký và t
 `23 passed in 0.06s` và `233 passed, 1 warning in 28.09s`. Cảnh báo còn
 lại là deprecation SQLAlchemy trong MLflow. Người thực hiện xác nhận
 "ok nhé"; mục 3 đã đối chiếu đạt.
+
+Mục 3 đã commit `c031816`, `Add daily fixed reorder point policy and
+hand-checked demo`.
+
+## Mục 4 — Cách 2: (s,S) theo thống kê lịch sử
+
+### Hai ngưỡng có vai trò khác nhau
+
+**s** là ngưỡng kích hoạt đặt hàng; **S** là mức vị thế muốn đạt sau
+khi đặt. Xét một lần cuối mỗi ngày mở cửa:
+
+```text
+IP = tồn có sẵn + hàng đang về, trước đơn mới hôm nay
+nếu IP <= s:  đặt S - IP
+nếu IP > s:   đặt 0
+```
+
+Ngày đóng cửa dừng đặt mới, vẫn nhận hàng đến hạn. Code yêu cầu s >= 0
+và S > s, theo đơn vị nguyên. Ví dụ s = 6, S = 12: vị thế 4 thì đặt 8,
+vị thế 6 thì đặt 6, vị thế 7 thì không đặt. Lượng đặt thay đổi, khác
+cách (r,Q) luôn đặt Q khi chạm ngưỡng.
+
+Quy tắc đặt tới mức trên khi chạm mức dưới có trong
+[Oracle Replenishment Planning, Min-Max Planning](https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25c/faurp/examples-of-replenishment-orders-for-different-policy-types.html).
+Khái niệm tồn an toàn là phần ngưỡng đặt vượt nhu cầu kỳ vọng trong
+thời gian chờ được trình bày bởi
+[Paul A. Jensen, Stochastic Inventory System](https://utw11041.utweb.utexas.edu/ORMM/omie/computation/unit/invent_add/stochastic.html).
+Đọc các nguồn ngày 17/11/2026. Các nguồn hỗ trợ khái niệm và quy tắc;
+cách ước lượng s,S dưới đây là **quy tắc thử nghiệm của đồ án**, chưa
+phải công thức tối ưu đã được chứng minh cho kho lost sales này.
+
+### Lấy phần dự phòng từ dao động của lịch sử
+
+Tại một mốc đã biết, lấy W ngày lịch gần nhất của chính chuỗi, kết thúc
+ở mốc đó. Không dùng ngày sau mốc. L là thời gian chờ giả định. Tạo tổng
+nhu cầu của từng đoạn L ngày liên tiếp trong W ngày này.
+
+Ví dụ **tự đặt**: lịch sử `[1, 1, 3, 3]`, L = 2. Ba tổng hai ngày là
+`[2, 4, 6]`, trung bình bằng 4, độ lệch chuẩn mẫu bằng 2. Độ lệch chuẩn
+cho biết các tổng lịch sử dao động quanh trung bình mạnh đến mức nào.
+
+Quy tắc khởi đầu:
+
+```text
+mu_L    = trung bình các tổng L ngày trong lịch sử
+sigma_L = độ lệch chuẩn mẫu của các tổng đó (ddof = 1)
+du_phong_truoc_lam_tron = k * sigma_L
+s = ceil(mu_L + k * sigma_L)
+
+gap = max(1, ceil(trung bình nhu cầu ngày * order_cover_days))
+S = s + gap
+```
+
+`ceil` làm tròn lên để đặt theo đơn vị nguyên. Chỉ làm tròn sau khi
+cộng trung bình và phần dự phòng; không làm tròn riêng từng thành phần.
+Do làm tròn, chênh lệch thực tế `s - mu_L` có thể lớn hơn `k * sigma_L`.
+`gap` chỉ là khoảng cách S - s, không phải tồn kho trung bình đo được.
+
+**Lựa chọn khởi đầu** trong
+[inventory_historical.toml](../configs/inventory_historical.toml):
+
+- W = 56 ngày, tức tám tuần lịch để bắt đầu ước lượng.
+- k = 1, hệ số nhân độ dao động; có thể thay khi hiệu chỉnh.
+- `order_cover_days = 7`: lấy một tuần nhu cầu trung bình làm khoảng
+  cách ban đầu giữa hai ngưỡng.
+- Khoảng cách tối thiểu là 1 đơn vị, kể cả khi toàn bộ lịch sử gần đây
+  bằng 0, để giữ S > s. Đây là quy ước tự chọn, không phải nhu cầu dự báo
+  dương đã quan sát. Chi phí của lượng này vẫn phải được tính khi đánh giá.
+
+Các mức 56/1/7 là **giả định thí nghiệm chưa tối ưu**, không lấy từ
+tham số vận hành thật của Walmart. k không phải tỷ lệ đáp ứng, cũng
+không được tự gán bằng phân vị chuẩn ứng với 95%. Công thức này không
+bảo đảm unit fill rate 95%; phải chạy mô phỏng và hiệu chỉnh trên
+validation theo mục 2.
+
+Ước lượng trực tiếp từ tổng L ngày tránh phải suy độ lệch chuẩn tổng
+bằng công thức `sigma_ngay * sqrt(L)` với giả định các ngày độc lập.
+Tuy nhiên, các đoạn lịch sử chồng lấn nên không phải các mẫu độc lập.
+Ở bước này chỉ dùng thống kê mô tả, không suy ra khoảng tin cậy hoặc
+xác suất bảo đảm từ số đoạn. Cũng chưa xử lý riêng mùa vụ theo thứ;
+giả định mức nhu cầu gần đây còn hữu ích cho kỳ sắp tới cần được kiểm tra.
+
+### Ngày lịch, mốc dữ liệu và cập nhật tham số
+
+[fit_historical_ss](../src/simulation/historical_policy.py) kiểm tra đủ
+mỗi ngày trong cửa sổ lịch sử, không trùng ngày, ngày nối tiếp, lượng
+nguyên không âm và chuỗi đã bắt đầu bán trước hoặc tại đầu cửa sổ.
+Cần W >= L + 1 để có ít nhất hai tổng L ngày cho độ lệch chuẩn mẫu.
+
+Ngày đóng cửa trong lịch sử được đặt nhu cầu 0 và giữ lại trong trục
+ngày lịch; không xóa ngày đó khỏi các đoạn L ngày. Trung bình nhu cầu
+ngày ở công thức gap cũng tính trên trục lịch này, khác trung bình
+ngày mở cửa dùng riêng trong demo tuần 5. Quy tắc này phù hợp với L tính
+theo ngày lịch và được lưu trong mô tả thực nghiệm.
+
+Hàm chỉ ước lượng từ dữ liệu đến `origin_day`; giá trị trả về gồm một
+[SSPolicy](../src/simulation/policies.py) bất biến và các thống kê để
+đối chiếu. Ngưỡng giữ nguyên cho tới khi người gọi fit lại. Đổi L cần
+ước lượng lại vì các tổng L ngày thay đổi. Khi ghép chạy nhiều sản phẩm,
+lịch cập nhật sẽ được ghép với các mốc dự báo 28 ngày; không làm mới tồn
+và các đơn đang về mỗi khi tính lại ngưỡng. Mục 4 chưa triển khai runner
+toàn kỳ hoặc chọn tham số bằng validation.
+
+### Hai lần chạy để đối chiếu
+
+Lần đầu dùng **dữ liệu hoàn toàn giả lập**. Lịch sử d_1–d_4 là
+`[1,1,3,3]`, L = 2, k = 1, số ngày bù = 3. Trung bình ngày 2, trung
+bình tổng L ngày 4, độ lệch chuẩn mẫu 2, nên s = 6, gap = 6, S = 12.
+
+Mô phỏng d_5–d_9 với nhu cầu `[3,4,2,7,3]`, tồn đầu 7 và không có đơn
+đầu kỳ. Các số này là minh họa, không dùng cấu hình 56/1/7 của M5.
+
+1. d_5 bán 3, còn 4; đặt `12 - 4 = 8`, về d_7.
+2. d_6 bán 4, còn 0; có 8 đang về, vị thế 8 > s nên không đặt.
+3. d_7 nhận 8, bán 2, còn 6; chạm s, đặt 6 về d_9.
+4. d_8 có 6, nhu cầu 7: bán mất 1. Vị thế bằng 6 đang về, chạm s,
+   đặt thêm 6 về d_10. Có hàng đang về vẫn có thể đặt nếu vị thế <= s.
+5. d_9 nhận 6, bán 3, còn 3; đang chờ 6 nên vị thế 9 > s, không đặt.
+
+```text
+s=6, S=12, gap=6
+Demand=19, fulfilled=18, lost sales=1, ending stock=3
+Orders by day: [8, 0, 6, 6, 0]
+Pending orders (arrival day -> quantity): {10: 6}
+```
+
+Bảo toàn hàng: `7 + 14 nhận - 18 đáp ứng = 3 còn`; tổng đặt 20 trừ
+14 đã nhận còn 6 đang về. Mức đáp ứng `18/19` xấp xỉ 94,74%, **chưa đạt
+95%**. Không dùng ví dụ này để khẳng định tốt hơn cách 1; các ngưỡng và
+lượng đặt đang là số minh họa, chưa so chi phí ở cùng mức đáp ứng.
+
+Lần thứ hai chỉ **tính ngưỡng bằng train M5**, không mô phỏng đánh giá:
+chuỗi `FOODS_2_148_WI_1_evaluation`, mốc d_1605, L = 3 và cấu hình
+56/1/7. Cửa sổ d_1550–d_1605 có 0 ngày đóng cửa và 54 tổng ba ngày.
+
+```text
+Daily mean=0.964286; lead windows=54
+Lead-sum mean=2.851852, std=2.301824, safety stock before rounding=2.301824
+s=6, S=13, gap=7
+```
+
+Các thống kê trên đọc từ M5, các ngưỡng suy ra theo công thức và tham số
+giả định. Lệnh không chấm validation/test, không hiệu chỉnh để đạt 95%
+và không kết luận chi phí. Có thể đổi tham số bằng `--config` ở chế độ
+`--m5`; ví dụ giả lập mặc định luôn giữ cấu hình riêng để đối chiếu tính tay.
+
+Tại gốc repo, với `.venv` đã kích hoạt:
+
+```powershell
+python -m src.simulation.historical_policy
+python -m src.simulation.historical_policy --m5
+python -m pytest tests/test_historical_policy.py -q
+python -m pytest
+```
+
+[38 tests mới](../tests/test_historical_policy.py) kiểm tra thống kê và
+nhật ký tính tay, dấu <=, đặt đúng S - IP, hàng đang về, đóng cửa, làm
+tròn, lịch sử toàn 0 sau khi đã bán, đầu vào sai, cửa sổ thiếu dữ liệu
+và việc thay doanh số/ngày tương lai hoặc chuỗi khác không đổi ngưỡng.
+Đã kiểm tra lại 23 tests của cách 1 sau khi dùng chung bước kiểm tra
+danh sách ngày đóng cửa. Toàn repo đạt `271 passed, 2 warnings in 43.19s`;
+Ruff đạt trên chính sách, module lịch sử và tests mới. Hai cảnh báo vẫn
+là deprecation SQLAlchemy trong MLflow và quyền ghi cache pytest của
+tài khoản sandbox đã có từ trước.
+
+Người thực hiện đã gửi hai lần chạy khớp thống kê và lượng tham chiếu,
+`38 passed in 0.27s` và `271 passed, 1 warning in 20.69s`. Cảnh báo còn
+lại là deprecation SQLAlchemy trong MLflow. Người thực hiện xác nhận
+"ok thì tiếp nhé" và yêu cầu làm rõ bước hiệu chỉnh; lịch hiệu chỉnh đã
+được ghi ở đầu tài liệu. Mục 4 hoàn tất phần triển khai và kiểm tra;
+cấu hình 56/1/7 tiếp tục là khởi đầu chưa hiệu chỉnh.

@@ -1,4 +1,4 @@
-# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 6, mục 3)
+# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 6, mục 4)
 
 Cách đọc các nhãn trong file này:
 - [Đã kiểm chứng]: đã chạy code trên dữ liệu và thấy đúng (ghi rõ ở notebook nào).
@@ -120,7 +120,7 @@ Giá
 
 ## 7. Tham số vận hành (chi phí lưu kho, thời gian chờ hàng, ...)
 
-Các tham số này không có trong dữ liệu M5. Mỗi lựa chọn cần ghi rõ là giả định và kèm nguồn hoặc lý do chọn. Trạng thái cập nhật đến Tuần 6, mục 3 như sau.
+Các tham số này không có trong dữ liệu M5. Mỗi lựa chọn cần ghi rõ là giả định và kèm nguồn hoặc lý do chọn. Trạng thái cập nhật đến Tuần 6, mục 4 như sau.
 - Chi phí lưu kho: cấu hình khởi đầu 20% giá trị hàng mỗi năm là **giả
   định minh họa**, đã xác nhận mục 1 tuần 6. Nguồn công thức, cách dùng
   giá bán M5 đại diện giá trị hàng và quy đổi ngày ở mục 32.
@@ -859,3 +859,51 @@ trạng thái kiểm tra ở [tài liệu tuần 5](week5_simulation.md).
   "ok nhé". Cảnh báo còn lại là deprecation SQLAlchemy trong MLflow.
 
 [Hướng dẫn mục 3 và lệnh đối chiếu](week6_costs_and_policies.md)
+
+## 35. Chính sách (s,S) từ thống kê lịch sử (Tuần 6, mục 4)
+
+- [Quy tắc đặt] Cuối ngày mở cửa, nếu vị thế trước đặt <= s thì đặt
+  S - vị thế, còn lại đặt 0; S > s >= 0, đơn vị nguyên. Dừng đặt khi
+  đóng cửa, vẫn nhận đơn và đếm ngày. [Nguồn khái niệm min-max: Oracle](https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25c/faurp/examples-of-replenishment-orders-for-different-policy-types.html)
+  (đọc ngày 17/11/2026).
+- [Ước lượng thử nghiệm] Lấy W ngày lịch gần nhất kết thúc tại mốc, tính
+  trung bình mu_L và độ lệch chuẩn mẫu sigma_L của các tổng L ngày chồng
+  lấn. `s = ceil(mu_L + k * sigma_L)`. Khoảng cách
+  `gap = max(1, ceil(mean_daily * order_cover_days))`; `S = s + gap`.
+  Đây là quy tắc chọn tham số của đồ án, chưa chứng minh tối ưu hoặc
+  bảo đảm mức đáp ứng. k không được diễn giải thành unit fill rate.
+- [Giả định khởi đầu] W = 56, k = 1, số ngày bù = 7, lưu tại
+  `configs/inventory_historical.toml`. Số ngày bù và khoảng cách tối thiểu
+  1 là tự chọn; kể cả lịch sử gần đây toàn 0 thì khoảng cách vẫn là 1.
+  Không coi đó là nhu cầu dương đã được quan sát.
+- [Giới hạn thống kê] Ước lượng trực tiếp tổng L ngày, không dùng công
+  thức cộng độ lệch chuẩn với giả định ngày độc lập. Các tổng chồng lấn
+  vẫn tương quan; không xem chúng là mẫu độc lập để suy ra độ chắc chắn.
+  Dự phòng trước làm tròn là k * sigma_L; làm tròn lên có thể tăng thêm
+  chênh lệch ngưỡng so với mu_L.
+- [Dữ liệu] Chỉ đọc đến `origin_day`, chỉ một chuỗi, đủ ngày lịch, chuỗi
+  đã bán từ trước hoặc tại đầu cửa sổ. Ngày đóng cửa trong lịch sử có
+  nhu cầu 0 và giữ lại khi tính tổng L ngày lẫn trung bình ngày.
+- [Cập nhật] Chính sách bất biến giữa các lần fit. Lịch fit theo mốc dự
+  báo sẽ được ghép khi chạy nhiều chuỗi, giữ trạng thái kho qua các mốc.
+  Đổi L phải tính lại thống kê. Chưa hiệu chỉnh tham số bằng validation.
+- [Đã xác nhận bằng output người thực hiện] Ví dụ lịch sử `[1,1,3,3]`, L = 2,
+  k = 1, số ngày bù = 3 cho s = 6, S = 12. Nhu cầu d_5–d_9 là
+  `[3,4,2,7,3]`, tồn đầu 7, không có đơn đầu kỳ: đặt `[8,0,6,6,0]`,
+  đáp ứng 18/19, bán mất 1, tồn cuối 3, còn đơn 6 đơn vị về d_10.
+- [Đã đo trên train M5] Chuỗi demo, d_1550–d_1605, L = 3: trung bình
+  ngày 0,964286, 54 tổng ba ngày có trung bình 2,851852 và độ lệch chuẩn
+  mẫu 2,301824. Cấu hình khởi đầu cho s = 6, S = 13. Đây là bước tính
+  ngưỡng trên train; chưa là kết quả mô phỏng đáp ứng hoặc chi phí.
+- [Kiểm thử cục bộ] 38 tests mới và 23 tests cách 1 đạt. Toàn repo đạt
+  271 tests, Ruff đạt; còn hai cảnh báo MLflow và quyền cache pytest
+  của tài khoản sandbox đã có từ trước.
+- [Đã đối chiếu] Người thực hiện gửi hai demo khớp tham chiếu,
+  `38 passed in 0.27s`, `271 passed, 1 warning in 20.69s` và xác nhận
+  chuyển tiếp. Mục 4 chốt code đúng theo quy tắc, chưa chốt tham số tốt.
+- [Lịch hiệu chỉnh] Hiệu chỉnh tham số chính sách bằng validation ở
+  mục 7–9 tuần 6 sau khi có đủ ba cách và hàm đo. Giữ tham số khi đánh
+  giá test. Không coi tỷ lệ chi phí lưu kho hoặc L là thông tin học được
+  từ doanh số; khảo sát các giả định này trong phân tích độ nhạy tuần 9.
+
+[Hướng dẫn mục 4, nguồn tham khảo và lệnh đối chiếu](week6_costs_and_policies.md)
