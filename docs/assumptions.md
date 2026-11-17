@@ -1,4 +1,4 @@
-# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 6, mục 4)
+# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 6, mục 5)
 
 Cách đọc các nhãn trong file này:
 - [Đã kiểm chứng]: đã chạy code trên dữ liệu và thấy đúng (ghi rõ ở notebook nào).
@@ -120,7 +120,7 @@ Giá
 
 ## 7. Tham số vận hành (chi phí lưu kho, thời gian chờ hàng, ...)
 
-Các tham số này không có trong dữ liệu M5. Mỗi lựa chọn cần ghi rõ là giả định và kèm nguồn hoặc lý do chọn. Trạng thái cập nhật đến Tuần 6, mục 4 như sau.
+Các tham số này không có trong dữ liệu M5. Mỗi lựa chọn cần ghi rõ là giả định và kèm nguồn hoặc lý do chọn. Trạng thái cập nhật đến Tuần 6, mục 5 như sau.
 - Chi phí lưu kho: cấu hình khởi đầu 20% giá trị hàng mỗi năm là **giả
   định minh họa**, đã xác nhận mục 1 tuần 6. Nguồn công thức, cách dùng
   giá bán M5 đại diện giá trị hàng và quy đổi ngày ở mục 32.
@@ -884,8 +884,9 @@ trạng thái kiểm tra ở [tài liệu tuần 5](week5_simulation.md).
 - [Dữ liệu] Chỉ đọc đến `origin_day`, chỉ một chuỗi, đủ ngày lịch, chuỗi
   đã bán từ trước hoặc tại đầu cửa sổ. Ngày đóng cửa trong lịch sử có
   nhu cầu 0 và giữ lại khi tính tổng L ngày lẫn trung bình ngày.
-- [Cập nhật] Chính sách bất biến giữa các lần fit. Lịch fit theo mốc dự
-  báo sẽ được ghép khi chạy nhiều chuỗi, giữ trạng thái kho qua các mốc.
+- [Cập nhật] Chính sách bất biến giữa các lần fit. Khi ghép chạy nhiều
+  chuỗi, thống kê lịch sử và đầu vào dự báo cùng cập nhật theo ngày;
+  học lại mô hình dự báo theo các mốc 28 ngày. Giữ trạng thái kho qua các mốc.
   Đổi L phải tính lại thống kê. Chưa hiệu chỉnh tham số bằng validation.
 - [Đã xác nhận bằng output người thực hiện] Ví dụ lịch sử `[1,1,3,3]`, L = 2,
   k = 1, số ngày bù = 3 cho s = 6, S = 12. Nhu cầu d_5–d_9 là
@@ -907,3 +908,47 @@ trạng thái kiểm tra ở [tài liệu tuần 5](week5_simulation.md).
   từ doanh số; khảo sát các giả định này trong phân tích độ nhạy tuần 9.
 
 [Hướng dẫn mục 4, nguồn tham khảo và lệnh đối chiếu](week6_costs_and_policies.md)
+
+## 36. Đặt theo phân vị tổng nhu cầu (Tuần 6, mục 5)
+
+- [Đích học mới] LightGBM học trực tiếp tổng nhu cầu o+1..o+h, với nhãn
+  kết thúc trước hoặc tại mốc fit. Không cộng các phân vị từng ngày từ
+  tuần 4 thành phân vị của tổng. Ngày đóng cửa góp 0, giữ lịch.
+- [Giả định khởi đầu] L = 3, số ngày bù = 7, mức chọn 0,95; học các mức
+  0,50/0,90/0,95 và hai độ dài 3/10 ngày. Cấu hình 500 cây, seed 29 là
+  khởi đầu chưa tối ưu cho đích tổng. Lưu `configs/inventory_quantile.toml`.
+- [Quy tắc điều khiển thử nghiệm] `s_t = ceil(Q_tau(t,L))`,
+  `S_t = max(s_t + 1, ceil(Q_tau(t,L+cover)))`. Vị thế <= s_t thì đặt
+  S_t - vị thế, ngày đóng cửa không đặt. Quy tắc chưa bảo đảm unit fill
+  rate hoặc tối ưu chi phí; cần hiệu chỉnh validation.
+- [Quy tắc thời gian] Ngày quyết định t dùng dự báo có origin đúng t,
+  mốc fit <= t; thiếu dự báo báo lỗi, không lấy ngày tương lai. Đầu vào
+  mỗi ngày dùng nhu cầu đã biết theo giả định quan sát đầy đủ ở tuần 5.
+  Khi chạy nhiều chuỗi, thống kê cách 2 cập nhật cùng lịch thông tin;
+  học lại mô hình dự kiến mỗi 28 ngày, giữ tồn và pipeline qua các mốc.
+- [Hậu xử lý mới] Chỉ với mô hình tổng: đặt số âm về 0, sắp thứ tự các
+  phân vị trên lưới đang học, giữ cột raw và cờ quantile_rearranged.
+  [Tham khảo ý tưởng xử lý crossing bằng rearrangement](https://arxiv.org/abs/0704.3649).
+  Không coi bước này là bảo đảm độ phủ hoặc mức đáp ứng. Không sửa lại
+  kết quả dự báo từng ngày tuần 4. Điều chỉnh độ dài dài hơn và khoảng
+  cách S > s được ghi bằng horizon_crossing và minimum_gap_applied.
+- [Đã chạy cục bộ, chờ xác nhận] Run `8b45a29fb4a04e17837cdcf78858e62b`
+  học 27.962 dòng đến d_1605, dự báo 594 dòng/297 chuỗi tại cuối d_1606,
+  hai độ dài 3/10. Có 100 dòng crossing trước sửa và 0 sau sửa, giữ raw.
+  Chuỗi demo có phân vị sau xử lý 7,123869 và 16,516254, suy ra s = 8,
+  S = 17. Đây mới là preview ngưỡng, chưa mô phỏng đánh giá toàn kỳ.
+- [Phạm vi kiểm chứng] Nhãn tổng, mốc fit/nguồn dự báo, bước ghép chính
+  sách và lưu mô hình được kiểm tra. Độ phủ/pinball của mô hình tổng và
+  tham số vận hành cần đánh giá ngoài mẫu; không tái dùng điểm tuần 4.
+  Khi chấm dự báo tổng để hiệu chỉnh trên validation, chỉ dùng các tổng
+  kết thúc trong validation, không dùng nhãn test ở đoạn vượt ranh giới.
+- [Kiểm thử cục bộ] 33 tests mới và toàn repo 304 tests đạt, Ruff đạt.
+  CSV sau xử lý có 594 dòng/14 cột, không trùng khóa; đã đối chiếu cờ
+  sửa 100 dòng và 0 crossing sau sửa với metadata của run.
+- [Đã xác nhận] Người thực hiện gửi hai demo khớp, `33 passed, 1 warning
+  in 9.28s`, `304 passed, 1 warning in 23.71s` và xác nhận chuyển tiếp.
+  Run `9a25efd955564d1e84fe93fc31e68918` của người thực hiện FINISHED;
+  CSV dự báo, CSV ngưỡng preview và metadata khớp nguồn cục bộ đã kiểm tra.
+  Mục 5 chốt triển khai đúng quy tắc, chưa chốt tham số đạt 95%.
+
+[Hướng dẫn mục 5 và lệnh đối chiếu](week6_costs_and_policies.md)

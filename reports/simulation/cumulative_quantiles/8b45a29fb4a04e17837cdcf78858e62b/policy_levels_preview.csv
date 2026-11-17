@@ -1,0 +1,2 @@
+id,origin_day,fit_end_day,quantile,short_sum_quantile,long_sum_quantile,reorder_point,order_up_to,horizon_crossing,minimum_gap_applied
+FOODS_2_148_WI_1_evaluation,1606,1605,0.95,7.123868632887641,16.51625357957829,8,17,False,False

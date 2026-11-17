@@ -22,7 +22,9 @@ tiếng Anh và sang mục tiếp theo.
 - [x] 4. Cách 2: (s,S), tồn kho an toàn từ thống kê lịch sử.
   Người thực hiện gửi hai demo khớp tham chiếu, 38 tests mới và 271 tests
   toàn repo đạt; đã xác nhận phần triển khai mục 4.
-- [ ] 5. Cách 3: đặt hàng dựa trên dự báo theo khoảng.
+- [x] 5. Cách 3: đặt hàng dựa trên dự báo theo khoảng.
+  Người thực hiện gửi demo khớp, run M5 hoàn tất và 304 tests đạt;
+  đã xác nhận phần triển khai, chưa hiệu chỉnh mức đáp ứng.
 - [ ] 6. Hàm tính tổng chi phí, chi phí lưu kho, tỷ lệ hết hàng và mức đáp ứng.
 - [ ] 7. Chạy trên nhiều sản phẩm và hiệu chỉnh tham số bằng validation.
 - [ ] 8. Kiểm tra quan hệ giữa mức đáp ứng và chi phí.
@@ -496,8 +498,10 @@ Hàm chỉ ước lượng từ dữ liệu đến `origin_day`; giá trị tr�
 [SSPolicy](../src/simulation/policies.py) bất biến và các thống kê để
 đối chiếu. Ngưỡng giữ nguyên cho tới khi người gọi fit lại. Đổi L cần
 ước lượng lại vì các tổng L ngày thay đổi. Khi ghép chạy nhiều sản phẩm,
-lịch cập nhật sẽ được ghép với các mốc dự báo 28 ngày; không làm mới tồn
-và các đơn đang về mỗi khi tính lại ngưỡng. Mục 4 chưa triển khai runner
+cần phân biệt lịch học lại mô hình 28 ngày và cập nhật thông tin mỗi ngày:
+thống kê cách 2 và đầu vào dự báo cách 3 sẽ cùng được cập nhật bằng nhu
+cầu đã biết đến ngày quyết định. Không làm mới tồn và các đơn đang về
+mỗi khi tính lại ngưỡng. Mục 4 chưa triển khai runner
 toàn kỳ hoặc chọn tham số bằng validation.
 
 ### Hai lần chạy để đối chiếu
@@ -568,3 +572,175 @@ lại là deprecation SQLAlchemy trong MLflow. Người thực hiện xác nhậ
 "ok thì tiếp nhé" và yêu cầu làm rõ bước hiệu chỉnh; lịch hiệu chỉnh đã
 được ghi ở đầu tài liệu. Mục 4 hoàn tất phần triển khai và kiểm tra;
 cấu hình 56/1/7 tiếp tục là khởi đầu chưa hiệu chỉnh.
+
+Mục 4 đã commit `c8f5519`, `Add historical s-S inventory policy and
+clarify validation calibration`.
+
+## Mục 5 — Cách 3: đặt theo phân vị tổng nhu cầu
+
+### Vì sao cần thêm mô hình cho tổng nhu cầu?
+
+Kết quả tuần 4 là phân vị từng ngày. Phân vị của tổng nhiều ngày không
+mặc định bằng tổng các phân vị từng ngày. Ví dụ **hoàn toàn giả định**:
+hai khả năng `(ngày 1, ngày 2)` là `(0,1)` và `(1,0)`, mỗi khả năng xác
+suất 50%. q95 mỗi ngày đều bằng 1, tổng hai q95 bằng 2; nhưng tổng nhu
+cầu luôn bằng 1 nên q95 của tổng bằng 1.
+
+Vì vậy mục 5 thêm đích học **tổng nhu cầu**. Mỗi dòng train có mốc o,
+độ dài h và nhãn bằng tổng nhu cầu từ o+1 đến o+h. Nhãn phải kết thúc
+trước hoặc tại mốc fit. Ngày đóng cửa góp 0 nhưng vẫn giữ ngày lịch.
+Đặc trưng chỉ dùng lịch sử tại o và lịch/giá theo quy ước đã có; không
+đưa tổng nhu cầu tương lai vào đặc trưng.
+
+[LightGBM hỗ trợ objective quantile và tham số alpha](https://lightgbm.readthedocs.io/en/stable/Parameters.html).
+Đồ án tái sử dụng 23 đặc trưng và hàm fit tuần 4, học các mức 0,50/0,90/0,95
+cho **nhãn mới**. Mô hình gộp các độ dài h thành một đầu vào horizon.
+Trong cấu hình khởi đầu, chỉ học h = 3 và h = 10. Đây là thí nghiệm mới,
+lưu riêng trong MLflow, không coi điểm coverage của mô hình từng ngày
+tuần 4 là điểm của mô hình tổng. Các đặc trưng lịch đích hiện mô tả ngày
+cuối đoạn, chưa bổ sung thống kê sự kiện cho cả đoạn; đó là giới hạn
+của cấu hình khởi đầu này.
+
+### Quy tắc đặt và thông tin dùng mỗi ngày
+
+[Cấu hình](../configs/inventory_quantile.toml) có L = 3, số ngày bù = 7,
+phân vị chọn tau = 0,95. Đây là **giả định/chọn lựa thí nghiệm**, chưa
+được chọn bằng kết quả chi phí hoặc mức đáp ứng trên validation.
+
+Tại cuối ngày t, gọi dự báo của tổng nhu cầu h ngày tiếp theo là Q(t,h):
+
+```text
+s_t = ceil(Q(t, L))
+S_t = max(s_t + 1, ceil(Q(t, L + số_ngày_bù)))
+
+nếu vị thế trước đặt <= s_t: đặt S_t - vị thế
+còn lại:                    đặt 0
+```
+
+Dùng cùng mức phân vị cho cả hai độ dài. Đây là quy tắc điều khiển thử
+nghiệm dùng phân vị của tổng, chưa chứng minh tối ưu cho kho lost sales.
+Thời điểm nhận vẫn là đầu t+L theo tuần 5. Phân vị 95% không đồng nghĩa
+unit fill rate 95%; còn phải hiệu chỉnh, đo chi phí và kiểm tra mức thực
+tế. Số ngày bù hoặc L đổi thì phải có dự báo đúng các độ dài tương ứng,
+không dùng tùy tiện tệp đã học chỉ cho 3/10 ngày.
+
+[make_quantile_ss_policy](../src/simulation/quantile_policy.py) yêu cầu:
+
+- Dự báo mang nhãn `target = cumulative_demand`, có độ dài và mốc fit;
+  tệp dự báo từng ngày của tuần 4 không được dùng thay thế.
+- Quyết định ngày t chỉ dùng dự báo có `origin_day = t`, mốc fit <= t.
+  Thiếu ngày hoặc thiếu một độ dài thì báo lỗi, không bù từ ngày tương lai.
+- Có xét hàng đang về. Ngày đóng cửa dừng đặt nhưng vẫn nhận hàng.
+- Nếu mô hình cho phân vị của đoạn dài thấp hơn đoạn ngắn, lưu cờ
+  `horizon_crossing`. Việc tăng S tới ít nhất s+1 được ghi bằng cờ
+  `minimum_gap_applied`; không che giấu bước điều chỉnh này.
+
+Ngưỡng có thể đổi theo ngày. Trong bước chạy toàn kỳ, dự kiến học lại
+mô hình mỗi 28 ngày, nhưng đầu vào dự báo ngày t được cập nhật tới t.
+Thống kê lịch sử của cách 2 cũng cập nhật tới t để hai cách cùng có
+thông tin quá khứ. Cách 1 giữ r,Q cố định theo định nghĩa. Các giá trị
+tham số điều khiển được chọn bằng validation rồi khóa cho test.
+
+Theo giả định quan sát đã chốt ở tuần 5, sau mỗi ngày được biết đầy đủ
+nhu cầu đầu vào gốc, kể cả phần kho giả lập không đáp ứng được. Dự báo
+không dùng lượng `fulfilled` bị thiếu như thể đó là toàn bộ nhu cầu.
+Đây là giới hạn quan sát của thực nghiệm, cần giữ khi diễn giải ứng dụng.
+
+### Xử lý phân vị sai thứ tự và lưu giá trị gốc
+
+Các mô hình phân vị học riêng có thể cho q50 > q90 hoặc q90 > q95.
+Lần kiểm tra đầu của mô hình tổng ghi nhận 100/594 dòng như vậy. Mục 5
+áp dụng quy tắc trên lưới phân vị đang học: đặt dự báo âm về 0 rồi sắp
+các giá trị theo thứ tự tăng dần. Giữ `q50_sum_raw`, `q90_sum_raw`,
+`q95_sum_raw` và cờ `quantile_rearranged` để đối chiếu trước/sau.
+
+Ý tưởng sắp lại để xử lý crossing được nghiên cứu trong
+[Chernozhukov, Fernández-Val và Galichon, Quantile and Probability Curves Without Crossing](https://arxiv.org/abs/0704.3649).
+Ở đây là quy tắc sắp trên ba mức rời rạc của đồ án; không suy ra bảo
+đảm cải thiện chi phí hoặc đạt coverage từ định lý cho cả đường phân vị.
+Các kết quả dự báo từng ngày đã chốt ở tuần 4 không bị tính lại bằng
+quy tắc mới. Việc kiểm tra độ phủ và pinball của mô hình tổng vẫn phải
+làm trên dự báo ngoài mẫu của chính mô hình tổng khi chạy thực nghiệm.
+
+### Ví dụ giả lập để kiểm tra ghép chính sách
+
+Giả định ở mỗi ngày d_5–d_9 có q95 của tổng hai ngày tiếp theo bằng 6,
+của tổng năm ngày bằng 12. Các số này **tự đặt**, không lấy từ M5 và
+không phải kết quả học mô hình. Dùng L = 2, số ngày bù = 3, tồn đầu 7,
+nhu cầu `[3,4,2,7,3]`, không có đơn đầu kỳ. Mỗi ngày đều có s = 6, S = 12.
+
+```text
+Demand=19, fulfilled=18, lost sales=1, ending stock=3
+Orders by day: [8, 0, 6, 6, 0]
+Pending orders (arrival day -> quantity): {10: 6}
+```
+
+Kết quả giống ví dụ mục 4 vì cố ý chọn cùng ngưỡng để kiểm tra phần
+ghép. Chưa có bằng chứng lợi thế giữa hai cách từ ví dụ này.
+
+### Lần chạy M5 đầu tiên và phạm vi xác nhận
+
+Lệnh `--m5` học qua d_1605, dự báo **tại cuối d_1606**, khi đã biết nhu
+cầu của ngày d_1606 để xét đơn cuối ngày. Nhãn train vẫn chỉ đến d_1605;
+doanh số và giá sau d_1606 bị xóa trước khi tạo đầu vào dự báo, lịch
+được giả định biết trước. Không chấm điểm hoặc chọn tham số từ test.
+
+Lần cục bộ sau bước sửa crossing là
+`8b45a29fb4a04e17837cdcf78858e62b`, experiment
+`week6-cumulative-demand-quantiles`, trạng thái `FINISHED`:
+
+- 27.962 dòng train, 56 mốc lịch sử, ngày nhãn xa nhất d_1605.
+- Ba mô hình phân vị, cấu hình 500 cây cho mỗi mô hình, seed 29.
+- 594 dòng dự báo cho 297 chuỗi tại mốc d_1606, hai độ dài 3/10 ngày.
+- Crossing giữa các mức phân vị: 100 dòng trước sắp, 0 sau sắp; giá trị
+  gốc còn trong CSV. Đây là tính nhất quán theo cấu trúc, chưa là hiệu chỉnh
+  xác suất hoặc mức đáp ứng kho.
+- Chuỗi demo `FOODS_2_148_WI_1_evaluation`: sau xử lý, phân vị tổng ba
+  ngày bằng 7,123869; tổng mười ngày bằng 16,516254; s = 8, S = 17.
+  Đây là **số mô hình dự báo** và ngưỡng suy ra, chưa phải nhu cầu tương
+  lai quan sát hoặc mức kho đã đạt 95%.
+
+Mỗi lần chạy sinh mã và thư mục mới dưới
+`reports/simulation/cumulative_quantiles/`, gồm `forecasts_cumulative.csv`,
+`run_info.json`, `policy_levels_preview.csv`. Dự báo, cấu hình, code và
+mô hình được lưu trong MLflow; file preview ngưỡng nằm ở thư mục kết quả.
+Chế độ này mới xem ngưỡng tại ngày đầu cho chuỗi demo, chưa chạy kho M5
+toàn kỳ. Lần cục bộ trước khi sửa crossing được giữ để đối chiếu, không
+dùng làm đầu vào chính sách của phiên bản này.
+
+### Lệnh chạy và tiêu chí hoàn tất
+
+Tại gốc repo, với `.venv` đã kích hoạt:
+
+```powershell
+python -m src.simulation.quantile_policy
+python -m src.simulation.quantile_policy --m5
+python -m pytest tests/test_cumulative_quantiles.py tests/test_quantile_policy.py -q
+python -m pytest
+```
+
+Lệnh M5 có huấn luyện ba mô hình; hãy chờ dòng `status: FINISHED` và
+phần preview. Run ID/thư mục khác ví dụ là bình thường. Nếu chỉ sửa
+công thức chính sách sau này, có thể dùng các dự báo đã lưu; không cần
+học lại cho mọi thử nghiệm điều khiển dùng cùng các mức/độ dài.
+
+[Tests nhãn tổng và lưu mô hình](../tests/test_cumulative_quantiles.py)
+và [tests chính sách](../tests/test_quantile_policy.py) kiểm tra tổng
+nhu cầu tính tay, ngày đóng cửa, ngăn nhãn tương lai vào đầu vào, nguồn
+dự báo đúng ngày, mốc fit, xử lý crossing có lưu bản gốc và đơn đặt.
+Có 33 tests mới đạt; toàn repo đạt `304 passed, 2 warnings in 27.45s`,
+Ruff đạt trên hai module và hai file test mới. Hai cảnh báo vẫn là
+deprecation SQLAlchemy trong MLflow và quyền cache pytest trong sandbox.
+CSV của run cục bộ sau xử lý có 594 dòng, 14 cột, không trùng khóa;
+đã đọc lại để xác nhận cờ sửa trên 100 dòng và không còn crossing.
+
+Người thực hiện đã gửi hai demo khớp tham chiếu, `33 passed, 1 warning
+in 9.28s` và `304 passed, 1 warning in 23.71s`, xác nhận chuyển tiếp.
+Run M5 của người thực hiện là `9a25efd955564d1e84fe93fc31e68918`, trạng
+thái FINISHED. Hai CSV dự báo/preview và JSON của run này đã đối chiếu
+khớp run cục bộ sau sửa crossing. Nguồn người thực hiện được giữ tại
+`reports/simulation/cumulative_quantiles/9a25efd955564d1e84fe93fc31e68918/`.
+
+Mục 5 đã xác nhận phần triển khai. Mục 6 bổ sung hàm đo, rồi mục 7–9
+phải thực hiện hiệu chỉnh validation như đã ghi ở đầu tài liệu; các
+tham số hiện tại chưa được coi là đã tốt.
