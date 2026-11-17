@@ -1,4 +1,4 @@
-# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 6, mục 2)
+# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 6, mục 3)
 
 Cách đọc các nhãn trong file này:
 - [Đã kiểm chứng]: đã chạy code trên dữ liệu và thấy đúng (ghi rõ ở notebook nào).
@@ -120,7 +120,7 @@ Giá
 
 ## 7. Tham số vận hành (chi phí lưu kho, thời gian chờ hàng, ...)
 
-Các tham số này không có trong dữ liệu M5. Mỗi lựa chọn cần ghi rõ là giả định và kèm nguồn hoặc lý do chọn. Trạng thái cập nhật đến Tuần 6, mục 2 như sau.
+Các tham số này không có trong dữ liệu M5. Mỗi lựa chọn cần ghi rõ là giả định và kèm nguồn hoặc lý do chọn. Trạng thái cập nhật đến Tuần 6, mục 3 như sau.
 - Chi phí lưu kho: cấu hình khởi đầu 20% giá trị hàng mỗi năm là **giả
   định minh họa**, đã xác nhận mục 1 tuần 6. Nguồn công thức, cách dùng
   giá bán M5 đại diện giá trị hàng và quy đổi ngày ở mục 32.
@@ -830,3 +830,32 @@ trạng thái kiểm tra ở [tài liệu tuần 5](week5_simulation.md).
 - [Giả định mô hình chi phí] Dùng ràng buộc đáp ứng thay việc đoán tiền
   phạt thiếu hàng; vẫn báo lượng bán mất. Thành phần chi phí được bao
   gồm và hàm tổng hợp thuộc mục 6.
+
+## 34. Điểm đặt hàng cố định, xét cuối ngày (Tuần 6, mục 3)
+
+- [Nguồn khái niệm] Kết hợp điểm đặt hàng với lượng đặt cố định; xét vị
+  thế gồm hàng có sẵn và hàng đang về. [Oracle, Policy Assignment Sets](https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25c/faurp/policy-assignment-sets.html)
+  (đọc ngày 17/11/2026).
+- [Quy ước đồ án] Biến thể (r,Q) xét một lần cuối mỗi ngày mở cửa, đặt
+  đúng Q nếu vị thế trước đặt <= r, còn lại đặt 0. Mỗi ngày chỉ một lô,
+  kể cả khi sau đặt vị thế vẫn chưa vượt r. Không gọi đây là mô hình
+  xét liên tục từng giao dịch. r,Q là các số nguyên, r >= 0 và Q >= 1.
+- [Quy tắc tham số] r,Q giữ cố định trong một lần chạy mỗi chuỗi, không
+  cập nhật từ lịch sử trong kỳ. Các mục tiếp theo sẽ chọn tham số riêng
+  theo chuỗi bằng validation; không chọn bằng test.
+- [Ngày đóng cửa] Nhận danh sách chỉ số ngày tuyệt đối để dừng đặt mới.
+  Bộ nối M5 vẫn đặt nhu cầu về 0, simulator vẫn nhận hàng và đếm ngày
+  lịch theo quy ước tuần 5. Một ngày nhu cầu 0 không tự coi là đóng cửa.
+- [Giả định ví dụ] Nhu cầu `[3, 4, 2, 7, 3]`, tồn đầu 7, L = 2, r = 4,
+  Q = 6 và không có đơn đầu kỳ là số tự đặt để tính tay. Chưa hiệu chỉnh
+  tham số hoặc trạng thái đầu để so sánh chính sách trên M5.
+- [Đã xác nhận bằng output người thực hiện] Demo cho lượng đặt `[6, 0, 6, 0, 6]`,
+  tổng nhu cầu 19, đáp ứng 16, bán mất 3, tồn cuối 3 và 6 đơn vị đang
+  về vào ngày 7. Có 23 ca test mới đạt, Ruff đạt trên code và test mới.
+  Toàn repo đạt 233 tests; còn hai cảnh báo MLflow và quyền ghi cache
+  pytest của tài khoản sandbox đã có từ trước.
+- [Đã đối chiếu] Người thực hiện gửi demo khớp nhật ký tính tay,
+  `23 passed in 0.06s` và `233 passed, 1 warning in 28.09s`, xác nhận
+  "ok nhé". Cảnh báo còn lại là deprecation SQLAlchemy trong MLflow.
+
+[Hướng dẫn mục 3 và lệnh đối chiếu](week6_costs_and_policies.md)

@@ -16,7 +16,9 @@ tiếng Anh và sang mục tiếp theo.
 - [x] 2. Cố định mức đáp ứng mục tiêu thay vì đoán chi phí thiếu hàng.
   Người thực hiện gửi cấu hình đúng và xác nhận mục tiêu chính 95%,
   lưới độ nhạy 90%, 95%, 98% theo lượng hàng.
-- [ ] 3. Cách 1: điểm đặt hàng cố định.
+- [x] 3. Cách 1: điểm đặt hàng cố định.
+  Người thực hiện gửi demo khớp đáp án, 23 tests mới và 233 tests toàn
+  repo đạt; đã xác nhận mục 3.
 - [ ] 4. Cách 2: (s,S), tồn kho an toàn từ thống kê lịch sử.
 - [ ] 5. Cách 3: đặt hàng dựa trên dự báo theo khoảng.
 - [ ] 6. Hàm tính tổng chi phí, chi phí lưu kho, tỷ lệ hết hàng và mức đáp ứng.
@@ -247,3 +249,128 @@ theo; chưa thêm một hàm đo chỉ số khác với mục 6. Đã kiểm tra
 Output khớp cấu hình; người thực hiện xác nhận và yêu cầu chuyển tiếp.
 Mục 2 hoàn tất. Đây là mức mục tiêu đã chốt cho thực nghiệm, chưa phải
 mức đạt được từ mô phỏng.
+
+Mục 2 đã commit `18257a7`, `Define unit fill rate targets and service
+evaluation rules`.
+
+## Mục 3 — Cách 1: điểm đặt hàng cố định
+
+### Khi nào đặt và đặt bao nhiêu?
+
+Dùng hai tham số giữ cố định trong một lần chạy cho một chuỗi:
+
+- `reorder_point`, ký hiệu **r**: ngưỡng xét đặt, theo đơn vị hàng.
+- `order_quantity`, ký hiệu **Q**: số đơn vị đặt mỗi lần.
+
+Ý tưởng điểm đặt hàng kết hợp lượng đặt cố định được mô tả trong
+[Oracle Replenishment Planning, Policy Assignment Sets, dòng ROP and order quantity](https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25c/faurp/policy-assignment-sets.html)
+(đọc ngày 17/11/2026). Nguồn dùng vị thế tồn kho gồm hàng có sẵn và hàng
+đang về để xét chạm ngưỡng; lượng đặt là lượng cố định đã khai báo.
+
+**Quy ước triển khai của đồ án:** xét một lần vào cuối mỗi ngày mở cửa,
+sau nhận và bán theo bộ mô phỏng tuần 5. Đây là biến thể **xét hằng
+ngày** của cách (r,Q), không mô phỏng xét liên tục sau từng lượt mua.
+
+```text
+vị thế trước đặt = tồn cuối ngày + hàng đang về trước đơn mới
+
+nếu hôm nay đóng cửa:         đặt 0
+nếu vị thế trước đặt <= r:    đặt Q
+nếu vị thế trước đặt > r:     đặt 0
+```
+
+Ngay cả khi vị thế thấp hơn r nhiều, một lần xét vẫn chỉ đặt một lô Q.
+Không lặp đặt nhiều lô cho tới khi vị thế vượt r trong cùng ngày. Khi
+thử tham số ở các mục sau, cần giữ quy tắc này và ghi rõ nếu Q quá nhỏ
+khiến chính sách không đáp ứng mục tiêu. `r` được phép bằng 0, `Q` phải
+là số nguyên dương; cả hai đều tính bằng đơn vị hàng.
+
+Ví dụ **giả định r = 4, Q = 6**: vị thế bằng 4 hoặc 3 đều đặt 6. Vị thế
+bằng 5 thì không đặt. Đây khác demo tuần 5 đặt bù lên một mức cố định:
+demo đó với mức đặt tới 4 và vị thế 3 chỉ đặt 1; cách (r,Q) đặt cả lô 6.
+Ngưỡng r quyết định lúc đặt, không phải lượng hàng cần có sau khi đặt.
+
+Nếu kho không còn hàng nhưng đang chờ 6 đơn vị về, vị thế bằng 6. Với
+r = 4 sẽ không đặt thêm. Nhờ vậy không bỏ qua các đơn đã đặt. Hàng đang
+về chưa bán được hôm nay, nên quy tắc này vẫn có thể gặp thiếu hàng;
+chất lượng của r,Q cần được đo bằng mô phỏng, không suy ra từ công thức.
+
+### Code và quy tắc ngày đóng cửa
+
+[FixedReorderPolicy](../src/simulation/policies.py) là một đối tượng
+gọi được bằng `policy(state)`, dùng trực tiếp với giao diện tuần 5:
+
+```python
+from src.simulation.inventory import simulate_inventory
+from src.simulation.policies import FixedReorderPolicy
+
+policy = FixedReorderPolicy(reorder_point=4, order_quantity=6)
+result = simulate_inventory(
+    [3, 4, 2, 7, 3], initial_stock=7, lead_time_days=2, policy=policy,
+)
+```
+
+Chính sách giữ r,Q bất biến, không tự cập nhật từ `demand_history` và
+không đọc dữ liệu tương lai. Có thể dùng lại cùng đối tượng qua các lần
+mô phỏng vì nó không giữ trạng thái đặt hàng của lần chạy trước.
+
+Tham số `closed_days` nhận các chỉ số ngày tuyệt đối của simulator, ví
+dụ `frozenset({1792})` ứng với 25/12/2015 trong M5. Chính sách trả 0
+vào ngày này; lớp nối dữ liệu vẫn phải đặt nhu cầu ngày đóng cửa về 0
+theo tuần 5. Simulator tiếp tục nhận đơn đến hạn và đếm ngày lịch.
+Không tự suy ra cửa hàng đóng cửa từ việc nhu cầu của một ngày bằng 0.
+
+### Ví dụ năm ngày có đáp án tính tay
+
+**Toàn bộ các số ở ví dụ này là tự đặt**, không phải kết quả từ M5:
+nhu cầu `[3, 4, 2, 7, 3]`, tồn ban đầu 7, L = 2 ngày, r = 4, Q = 6,
+không có đơn đang về lúc đầu, không có ngày đóng cửa.
+
+1. Ngày 1 bán 3 từ 7, còn 4. Vị thế 4 chạm r nên đặt 6, đến ngày 3.
+2. Ngày 2 bán 4, còn 0; đang chờ 6 nên vị thế 6 > r, không đặt.
+3. Ngày 3 nhận 6, bán 2, còn 4; đặt 6, đến ngày 5.
+4. Ngày 4 có 4 nhưng nhu cầu 7: đáp ứng 4, bán mất 3. Vị thế gồm 6
+   đang về nên không đặt thêm.
+5. Ngày 5 nhận 6, bán 3, còn 3. Đặt 6, đến ngày 7, sau cuối ví dụ.
+
+Kết quả cần khớp:
+
+```text
+Demand=19, fulfilled=16, lost sales=3, ending stock=3
+Orders by day: [6, 0, 6, 0, 6]
+Pending orders (arrival day -> quantity): {7: 6}
+```
+
+Kiểm tra bảo toàn hàng: `7 ban đầu + 12 nhận trong kỳ - 16 bán = 3 tồn
+cuối`; 18 đã đặt trừ 12 đã nhận còn 6 đang về. Mức đáp ứng của ví dụ là
+`16 / 19`, khoảng 84,21%, chưa đạt mục tiêu chính 95%. Mục đích là kiểm
+tra nhánh đặt/không đặt và thiếu hàng bằng số tính tay; r,Q chưa được
+hiệu chỉnh để đạt mục tiêu và chưa dùng để kết luận so sánh chi phí.
+
+### Lệnh chạy và kiểm thử
+
+Tại gốc repo, với `.venv` đã kích hoạt:
+
+```powershell
+python -m src.simulation.fixed_reorder_demo
+python -m pytest tests/test_fixed_reorder_policy.py -q
+python -m pytest
+```
+
+[Module demo](../src/simulation/fixed_reorder_demo.py) in toàn bộ nhật ký
+và tổng lượng trên. [23 tests mới](../tests/test_fixed_reorder_policy.py)
+đạt cục bộ: đối chiếu nhật ký tính tay, dấu <= ở ngưỡng, hàng đang về,
+một lô mỗi ngày, ngày đóng cửa, ngưỡng 0, tham số không hợp lệ và việc
+dùng lại chính sách. Ruff đạt trên module chính sách, demo và test mới.
+Toàn repo đạt `233 passed, 2 warnings in 66.92s` trong lần kiểm tra cục
+bộ. Hai cảnh báo vẫn là deprecation SQLAlchemy trong MLflow và quyền ghi
+cache pytest của tài khoản sandbox, đã ghi từ trước.
+
+Khi đến bước chạy nhiều sản phẩm, r,Q sẽ được chọn riêng cho từng chuỗi
+theo cùng quy tắc validation, rồi giữ cố định trong kỳ; không áp nguyên
+r = 4, Q = 6 cho cả tập con. Cấu hình trạng thái đầu dùng để so sánh
+cũng cần được chốt chung giữa các cách, thay vì lấy tồn 7 của ví dụ này.
+Người thực hiện đã gửi output demo khớp toàn bộ nhật ký và tổng lượng,
+`23 passed in 0.06s` và `233 passed, 1 warning in 28.09s`. Cảnh báo còn
+lại là deprecation SQLAlchemy trong MLflow. Người thực hiện xác nhận
+"ok nhé"; mục 3 đã đối chiếu đạt.
