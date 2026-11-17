@@ -1,4 +1,4 @@
-# Giả định và quyết định — Đồ án 3 (chốt Tuần 5)
+# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 6, mục 1)
 
 Cách đọc các nhãn trong file này:
 - [Đã kiểm chứng]: đã chạy code trên dữ liệu và thấy đúng (ghi rõ ở notebook nào).
@@ -120,8 +120,10 @@ Giá
 
 ## 7. Tham số vận hành (chi phí lưu kho, thời gian chờ hàng, ...)
 
-Các tham số này không có trong dữ liệu M5. Mỗi lựa chọn cần ghi rõ là giả định và kèm nguồn hoặc lý do chọn. Trạng thái cập nhật ở Tuần 5 như sau.
-- Chi phí lưu kho: tỉ lệ phần trăm giá trị hàng mỗi năm (Tuần 6). Nguồn: chưa có.
+Các tham số này không có trong dữ liệu M5. Mỗi lựa chọn cần ghi rõ là giả định và kèm nguồn hoặc lý do chọn. Trạng thái cập nhật đến Tuần 6, mục 1 như sau.
+- Chi phí lưu kho: cấu hình khởi đầu 20% giá trị hàng mỗi năm là **giả
+  định minh họa**, đã xác nhận mục 1 tuần 6. Nguồn công thức, cách dùng
+  giá bán M5 đại diện giá trị hàng và quy đổi ngày ở mục 32.
 - Thời gian chờ hàng: dự kiến thử vài mức như 3, 7, 14 ngày (Tuần 9).
 - Mức đáp ứng đơn mục tiêu: dự kiến thử vài mức như 90%, 95%, 98% (Tuần 6).
 - Hàng thiếu dùng **lost sales**, đã được người thực hiện chọn ngày 17/11/2026.
@@ -765,3 +767,38 @@ trạng thái kiểm tra ở [tài liệu tuần 5](week5_simulation.md).
   các cách đặt hàng được thực hiện trong các bước tiếp theo.
 
 [Báo cáo tuần 5](../reports/week5_simulation.md)
+
+## 32. Chi phí lưu kho theo tỷ lệ giá trị hàng (Tuần 6, mục 1)
+
+- [Nguồn công thức] Oracle Replenishment Planning tính annual carrying
+  cost bằng carrying cost percentage nhân standard cost. Nguồn hỗ trợ
+  công thức, không xác nhận tỷ lệ chi phí của Walmart.
+  [Tài liệu Oracle](https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25c/faurp/how-eoq-is-calculated-in-oracle-replenishment-planning.html)
+  (đọc ngày 17/11/2026).
+- [Giả định khởi đầu] `annual_holding_rate = 0.20` (20%/năm). Mức tự chọn
+  để bắt đầu, không phải thống kê ngành; thay đổi trong phân tích độ nhạy.
+- [Giả định định giá] Dùng giá bán M5 `sell_price` (USD) đại diện giá trị
+  một đơn vị tồn kho vì không có giá nhập. Không suy ra giá vốn bằng một
+  biên lợi nhuận tự đoán. Chi phí kết quả là chi phí mô phỏng theo giá
+  đại diện, không phải chi phí thật của doanh nghiệp.
+- [Quy tắc giá] Mỗi chuỗi dùng đúng giá tại mốc trước kỳ mô phỏng, giữ
+  cố định trong kỳ và dùng chung cho mọi chính sách. Validation dùng
+  d_1605; test về sau dùng d_1773. Thiếu/trùng/giá không hợp lệ tại mốc
+  thì báo lỗi, không bù bằng giá tương lai hoặc giá chuỗi khác.
+- [Quy ước ngày] `days_per_year = 365`, tính theo ngày lịch cố định kể
+  cả năm nhuận. Hệ số ngày bằng `unit_value * annual_holding_rate / 365`.
+  Không làm tròn hệ số trước khi tính tổng.
+- [Quy ước cho mục 6] Chi phí ngày bằng tồn cuối ngày nhân hệ số ngày;
+  tính cả ngày đóng cửa khi còn tồn, không tính hàng đang về. Tồn cuối
+  ngày là đại diện tự chọn vì không có thời điểm giao dịch trong ngày.
+  Hàng nhận và bán hết cùng ngày không chịu phí theo xấp xỉ này.
+- [Đã xác nhận bằng output người thực hiện] Chuỗi demo tuần 5 có giá tại
+  d_1605 bằng 2,68 USD. Với cấu hình trên, hệ số năm bằng 0,536 USD/đơn
+  vị/năm và hệ số ngày xấp xỉ 0,001468493151 USD/đơn vị/ngày.
+- [Đã kiểm tra] Output người thực hiện khớp các hệ số tham chiếu, 20 tests
+  mới đạt và toàn repo đạt `210 passed, 1 warning in 23.66s`. Cảnh báo
+  deprecation từ SQLAlchemy trong MLflow đã có từ trước.
+- [Phạm vi] Mục 1 bổ sung cấu hình, định giá tại mốc và hệ số ngày. Hàm
+  tổng hợp chi phí/mức đáp ứng theo nhật ký thuộc mục 6 của tuần này.
+
+[Hướng dẫn và tiến độ tuần 6](week6_costs_and_policies.md)
