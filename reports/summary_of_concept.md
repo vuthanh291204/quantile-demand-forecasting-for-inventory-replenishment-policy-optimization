@@ -26,7 +26,7 @@ Ví dụ minh họa: 8 + 4 = 12 đơn vị. Khi so với mức này, cần tính
 
 ## 6. Mức đáp ứng đơn (service level)
 
-Trong đồ án này, mức đáp ứng đơn là tỉ lệ nhu cầu của khách mà kho đáp ứng được: 95% nghĩa là cứ 100 lượt muốn mua thì 95 lượt có hàng.
+Trong đồ án này, dùng tỷ lệ **lượng hàng** được đáp ứng ngay (unit fill rate): tổng lượng đáp ứng chia tổng lượng nhu cầu. Ví dụ tổng nhu cầu 100 đơn vị hàng và đáp ứng 95 đơn vị thì tỷ lệ bằng 95%. Không suy ra tỷ lệ khách hoặc đơn hàng được giao đủ vì M5 không có từng giao dịch trong đầu vào đang dùng. Định nghĩa và mục tiêu được ghi cụ thể ở [tuần 6, mục 2](../docs/week6_costs_and_policies.md).
 
 ## 7. Dự báo theo khoảng (quantile) và liên hệ với điểm đặt hàng
 

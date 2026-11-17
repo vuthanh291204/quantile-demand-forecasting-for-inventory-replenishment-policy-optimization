@@ -13,7 +13,9 @@ tiếng Anh và sang mục tiếp theo.
 - [x] 1. Chi phí lưu kho theo tỷ lệ giá trị hàng mỗi năm, có nguồn tham khảo.
   Người thực hiện gửi output khớp tham chiếu, 20 test mới và 210 test
   toàn repo đạt; đã xác nhận mục 1.
-- [ ] 2. Cố định mức đáp ứng mục tiêu thay vì đoán chi phí thiếu hàng.
+- [x] 2. Cố định mức đáp ứng mục tiêu thay vì đoán chi phí thiếu hàng.
+  Người thực hiện gửi cấu hình đúng và xác nhận mục tiêu chính 95%,
+  lưới độ nhạy 90%, 95%, 98% theo lượng hàng.
 - [ ] 3. Cách 1: điểm đặt hàng cố định.
 - [ ] 4. Cách 2: (s,S), tồn kho an toàn từ thống kê lịch sử.
 - [ ] 5. Cách 3: đặt hàng dựa trên dự báo theo khoảng.
@@ -142,3 +144,106 @@ Người thực hiện đã gửi output của ba lệnh trên: các hệ số k
 chiếu, `20 passed in 0.16s` và `210 passed, 1 warning in 23.66s`.
 Cảnh báo còn lại là deprecation SQLAlchemy trong MLflow; không có cảnh
 báo cache trong lần chạy của người thực hiện. Mục 1 đã được đối chiếu đạt.
+
+Mục 1 đã commit `fa1c570`, `Add configurable holding costs with origin-only
+M5 valuation`.
+
+## Mục 2 — Mức đáp ứng mục tiêu theo lượng hàng
+
+### Đếm đơn vị hàng, không đếm lượt khách
+
+Trong đồ án, thuật ngữ chính xác là **unit fill rate**, tỷ lệ lượng nhu
+cầu được đáp ứng ngay bằng hàng có sẵn. Giáo trình của Manuel D. Rossetti
+phân biệt thước đo này với tỷ lệ giao đủ từng giao dịch và tỷ lệ thời
+gian có hàng. [Analysis of Inventory Systems, mục 1.6.2.2](https://rossetti.github.io/RossettiInventoryBook/01-Chapter1.html#fill-rates)
+(đọc ngày 17/11/2026).
+
+M5 chỉ có tổng số bán mỗi sản phẩm mỗi ngày trong đầu vào đang dùng,
+không có từng giỏ hàng hoặc từng khách mua. Vì vậy không suy ra tỷ lệ
+khách/đơn hàng được phục vụ đầy đủ từ tỷ lệ này.
+
+```text
+unit_fill_rate = tổng fulfilled / tổng demand
+              = 1 - tổng lost_sales / tổng demand
+```
+
+Hai cách tính tương đương khi tổng nhu cầu dương theo quy tắc lost sales.
+Các tổng lấy trên cùng một chuỗi, cùng kỳ đánh giá. Ví dụ **tự đặt để
+minh họa**: nhu cầu ba ngày là `[2, 3, 5]`, đáp ứng `[2, 3, 4]`, bán mất
+`[0, 0, 1]`. Mức đáp ứng theo lượng là `9 / 10 = 90%`. Có hai ngày được
+đáp ứng đủ, nhưng `2 / 3` là một tỷ lệ khác, không thay cho unit fill rate.
+
+Cách nói cũ "100 lượt muốn mua thì 95 lượt có hàng" trong bản khái niệm
+ban đầu chưa đủ chính xác. Cách diễn giải được dùng từ bước này là:
+**tổng nhu cầu 100 đơn vị hàng, kho đáp ứng được 95 đơn vị thì unit fill
+rate bằng 95%**.
+
+### Cấu hình khởi đầu
+
+[Cấu hình mức đáp ứng](../configs/inventory_service.toml) ghi:
+
+- `metric = "unit_fill_rate"`.
+- `primary_target = 0.95`: mục tiêu chính là ít nhất 95% lượng nhu cầu.
+- `sensitivity_targets = [0.90, 0.95, 0.98]`: các mức mục tiêu để xem khi
+  yêu cầu đáp ứng thay đổi thì kết quả thay đổi thế nào.
+
+**Giả định/lựa chọn thí nghiệm:** các mức 90%, 95%, 98% do đồ án tự chọn,
+không phải cam kết dịch vụ đo được của Walmart hoặc mức bắt buộc của
+ngành. Chọn 95% làm mốc chính trước khi chạy so sánh chính sách, dùng
+90% và 98% để khảo sát yêu cầu thấp hơn/cao hơn. Chưa có mức nào được
+khẳng định đạt trên toàn tập con.
+
+### Quy tắc đánh giá dùng cho các bước tiếp theo
+
+- Tính tỷ lệ bằng **tổng lượng**, không lấy trung bình tỷ lệ hằng ngày.
+  Ngày không có nhu cầu không làm tăng tử số hoặc mẫu số. Ngày đóng cửa
+  dùng nhu cầu 0 theo quy tắc tuần 5. Nếu cả kỳ có tổng nhu cầu 0 thì tỷ
+  lệ không xác định (`NaN`/`null`), không tự gán 100%; vẫn báo chi phí.
+- Mục tiêu áp dụng riêng cho mỗi cặp sản phẩm–cửa hàng trên cả kỳ đánh
+  giá. Kỳ validation dự kiến gồm đủ 168 ngày. Chẩn đoán theo cửa sổ 28
+  ngày được báo riêng; không lấy trung bình đều sáu tỷ lệ cửa sổ thay
+  cho tỷ lệ tổng lượng cả kỳ. Cách gộp này dành cho vận hành kho, khác
+  quy tắc gộp thước đo dự báo ở tuần 2–4.
+- Báo kết quả từng chuỗi và tỷ lệ chuỗi đạt mục tiêu. Khi gộp, phân biệt
+  trung bình đều tỷ lệ từng chuỗi với tỷ lệ tổng lượng qua mọi chuỗi;
+  chỉ nhìn tỷ lệ gộp có thể để chuỗi bán nhiều che chuỗi không đạt.
+- Chọn tham số chính sách trên validation, với cùng mục tiêu và quy
+  tắc cho các cách đặt hàng. Không chọn lại tham số bằng test. Nếu tập
+  ứng viên của một cách không đạt mục tiêu cho một chuỗi, ghi rõ không
+  có cấu hình đạt trong phạm vi thử; không âm thầm loại chuỗi đó.
+- Dùng điều kiện **mức đạt thực tế >= mục tiêu**, kiểm tra trước khi
+  làm tròn để trình bày. Trong ví dụ M5 tuần 5 có tổng nhu cầu 19,
+  `18 / 19 = 94,7368...%` chưa đạt 95%, còn `19 / 19 = 100%` thì đạt.
+  Không phải mọi tỷ lệ mục tiêu đều đạt được chính xác với lượng nguyên.
+- Cùng đạt ngưỡng 95% chưa đồng nghĩa cùng mức đạt thực tế: một cách
+  có thể đạt 95%, cách khác đạt 99%. Luôn báo tỷ lệ thực tế cạnh chi phí;
+  không gọi hai mức đó là "cùng mức đáp ứng đạt được". Việc so sánh ở
+  mức thực tế gần nhau cần được xử lý khi hiệu chỉnh và ghép mô phỏng.
+
+**Không đồng nhất với phân vị:** q95 là một ngưỡng dự báo theo xác suất;
+coverage đếm quan sát nằm trong khoảng dự báo. Unit fill rate đếm lượng
+hàng đáp ứng trong mô phỏng, còn chịu ảnh hưởng của tồn ban đầu, hàng
+đang về, thời gian chờ và quyết định đặt. Chọn q95 chưa bảo đảm unit
+fill rate đạt 95%.
+
+### Vì sao chưa đặt chi phí thiếu hàng?
+
+Dự án không biết lợi nhuận mất, chi phí khách bỏ đi hay tác động mua
+lại của khách. Thay vì gán một khoản tiền phạt tùy đoán cho mỗi đơn vị
+thiếu, sẽ tìm cấu hình chi phí thấp trong những cấu hình đạt mục tiêu
+đáp ứng. Lượng bán mất vẫn được báo, không coi thiếu hàng là không có
+hậu quả. Dạng tối ưu có ràng buộc dịch vụ được trình bày ở
+[Rossetti, mục 1.6.3](https://rossetti.github.io/RossettiInventoryBook/01-Chapter1.html#the-problem-the-rest-of-the-book-solves).
+
+Mục này cố định định nghĩa và mức mục tiêu trong TOML. Hàm tính chỉ số
+và đọc cấu hình khi chạy so sánh sẽ được ghép ở các mục triển khai tiếp
+theo; chưa thêm một hàm đo chỉ số khác với mục 6. Đã kiểm tra TOML đọc
+được bằng `tomllib`. Người thực hiện đã gửi output:
+
+```text
+{'metric': 'unit_fill_rate', 'primary_target': 0.95, 'sensitivity_targets': [0.9, 0.95, 0.98]}
+```
+
+Output khớp cấu hình; người thực hiện xác nhận và yêu cầu chuyển tiếp.
+Mục 2 hoàn tất. Đây là mức mục tiêu đã chốt cho thực nghiệm, chưa phải
+mức đạt được từ mô phỏng.

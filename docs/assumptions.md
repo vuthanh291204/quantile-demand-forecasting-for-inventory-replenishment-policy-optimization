@@ -1,4 +1,4 @@
-# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 6, mục 1)
+# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 6, mục 2)
 
 Cách đọc các nhãn trong file này:
 - [Đã kiểm chứng]: đã chạy code trên dữ liệu và thấy đúng (ghi rõ ở notebook nào).
@@ -120,12 +120,14 @@ Giá
 
 ## 7. Tham số vận hành (chi phí lưu kho, thời gian chờ hàng, ...)
 
-Các tham số này không có trong dữ liệu M5. Mỗi lựa chọn cần ghi rõ là giả định và kèm nguồn hoặc lý do chọn. Trạng thái cập nhật đến Tuần 6, mục 1 như sau.
+Các tham số này không có trong dữ liệu M5. Mỗi lựa chọn cần ghi rõ là giả định và kèm nguồn hoặc lý do chọn. Trạng thái cập nhật đến Tuần 6, mục 2 như sau.
 - Chi phí lưu kho: cấu hình khởi đầu 20% giá trị hàng mỗi năm là **giả
   định minh họa**, đã xác nhận mục 1 tuần 6. Nguồn công thức, cách dùng
   giá bán M5 đại diện giá trị hàng và quy đổi ngày ở mục 32.
 - Thời gian chờ hàng: dự kiến thử vài mức như 3, 7, 14 ngày (Tuần 9).
-- Mức đáp ứng đơn mục tiêu: dự kiến thử vài mức như 90%, 95%, 98% (Tuần 6).
+- Mức đáp ứng mục tiêu: cấu hình khởi đầu là 95% **theo lượng hàng**, lưới
+  độ nhạy gồm 90%, 95%, 98%; đây là lựa chọn thí nghiệm của đồ án, đã xác
+  nhận mục 2 tuần 6. Định nghĩa, mẫu số và quy tắc đối chiếu ở mục 33.
 - Hàng thiếu dùng **lost sales**, đã được người thực hiện chọn ngày 17/11/2026.
   Phần nhu cầu chưa đáp ứng được ghi là lượng bán mất trong ngày. Mỗi ngày
   tiếp theo xử lý nhu cầu mới. Chi tiết giả định và lý do ở mục 28.
@@ -802,3 +804,29 @@ trạng thái kiểm tra ở [tài liệu tuần 5](week5_simulation.md).
   tổng hợp chi phí/mức đáp ứng theo nhật ký thuộc mục 6 của tuần này.
 
 [Hướng dẫn và tiến độ tuần 6](week6_costs_and_policies.md)
+
+## 33. Mức đáp ứng theo lượng hàng (Tuần 6, mục 2)
+
+- [Định nghĩa] Dùng unit fill rate bằng tổng lượng đáp ứng ngay chia tổng
+  lượng nhu cầu. Với lost sales, bằng `1 - tổng lost_sales / tổng demand`
+  khi mẫu số dương. Không diễn giải thành tỷ lệ lượt khách hoặc đơn hàng
+  được giao đủ. [Nguồn khái niệm: Rossetti, mục 1.6.2.2](https://rossetti.github.io/RossettiInventoryBook/01-Chapter1.html#fill-rates)
+  (đọc ngày 17/11/2026).
+- [Lựa chọn thí nghiệm đã xác nhận] Mục tiêu chính 95%; lưới khảo sát
+  90%, 95%, 98%. Các số này là tự chọn, không phải yêu cầu đo từ Walmart.
+  Lưu ở `configs/inventory_service.toml`.
+- [Đã đối chiếu] Người thực hiện gửi output `tomllib` khớp metric và ba
+  mức cấu hình, xác nhận và yêu cầu chuyển sang mục 3. Chưa coi các mục
+  tiêu này là mức thực tế đã đạt trên M5.
+- [Quy tắc đánh giá] Tính riêng từng chuỗi trên toàn kỳ bằng tỷ lệ tổng
+  lượng. Tổng nhu cầu 0 thì mức đáp ứng không xác định, không gán 100%.
+  Không lấy trung bình tỷ lệ ngày/cửa sổ thay tỷ lệ tổng lượng.
+- [Quy tắc lựa chọn] Chọn tham số bằng validation, điều kiện đạt là tỷ lệ
+  thực tế >= mục tiêu trước làm tròn. Không có ứng viên đạt thì báo rõ,
+  không tự bỏ chuỗi. Giữ cấu hình khi đánh giá test.
+- [Giới hạn so sánh] Cùng vượt một ngưỡng mục tiêu chưa bảo đảm mức thực
+  tế bằng nhau. Cần báo tỷ lệ thực tế cạnh chi phí và kiểm tra khi hiệu
+  chỉnh chính sách. q95 và coverage không phải unit fill rate 95%.
+- [Giả định mô hình chi phí] Dùng ràng buộc đáp ứng thay việc đoán tiền
+  phạt thiếu hàng; vẫn báo lượng bán mất. Thành phần chi phí được bao
+  gồm và hàm tổng hợp thuộc mục 6.
