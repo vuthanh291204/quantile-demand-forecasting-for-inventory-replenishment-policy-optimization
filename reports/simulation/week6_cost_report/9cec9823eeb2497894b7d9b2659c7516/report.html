@@ -1,0 +1,170 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>Tuần 6 — Chi phí tồn kho sơ bộ</title>
+<style>body{font-family:Arial,sans-serif;max-width:1200px;margin:32px auto;padding:0 20px;line-height:1.6;color:#202830}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:9px;border-bottom:1px solid #ccd2d8;text-align:right}
+th:first-child,td:first-child{text-align:left}img{width:100%}figure{margin:24px 0}small{color:#465464}</style>
+<h1>Tuần 6 — Bảng chi phí sơ bộ</h1>
+<p>Validation d_1606–d_1773, 168 ngày,
+297 chuỗi sản phẩm–cửa hàng. Mỗi cách chọn cấu hình có chi phí nhỏ nhất trong lưới đã khai báo,
+đạt ít nhất 95% lượng hàng được đáp ứng. <strong>Chưa đánh giá test tồn kho.</strong></p>
+<h2>Ba cách trên cùng nhóm 270 chuỗi khả thi</h2>
+<p>Chi phí là USD cho <strong>cả kỳ 168 ngày</strong>, lấy trung bình đều qua chuỗi.
+Không trộn nhóm thành công riêng của từng cách. Bảng giữ số chưa làm tròn trong CSV.</p>
+<table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Cách đặt hàng</th>
+      <th>Số chuỗi chung</th>
+      <th>Chi phí / chuỗi (USD)</th>
+      <th>Lưu kho / chuỗi (USD)</th>
+      <th>Phí đặt / chuỗi (USD)</th>
+      <th>Đáp ứng trung bình đều</th>
+      <th>Đáp ứng gộp theo lượng</th>
+      <th>Tỷ lệ ngày thiếu TB</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Ngưỡng cố định</td>
+      <td>270</td>
+      <td>2.374788</td>
+      <td>2.374788</td>
+      <td>0.000000</td>
+      <td>96.77%</td>
+      <td>96.57%</td>
+      <td>2.44%</td>
+    </tr>
+    <tr>
+      <td>Thống kê lịch sử (s,S)</td>
+      <td>270</td>
+      <td>2.448050</td>
+      <td>2.448050</td>
+      <td>0.000000</td>
+      <td>96.52%</td>
+      <td>96.57%</td>
+      <td>2.43%</td>
+    </tr>
+    <tr>
+      <td>Dự báo phân vị</td>
+      <td>270</td>
+      <td>2.600599</td>
+      <td>2.600599</td>
+      <td>0.000000</td>
+      <td>96.63%</td>
+      <td>96.86%</td>
+      <td>2.42%</td>
+    </tr>
+  </tbody>
+</table>
+<p>Đáp ứng trung bình đều = trung bình tỷ lệ từng chuỗi. Đáp ứng gộp theo lượng = tổng hàng đáp ứng / tổng nhu cầu;
+chuỗi bán nhiều có trọng số cao hơn. Ngày thiếu = có nhu cầu không được đáp ứng, chia số ngày mở cửa;
+không phải tỷ lệ lượng hàng thiếu và không phải số ngày tồn cuối bằng 0.</p>
+<h2>Diễn giải ghép cặp</h2><p>Kết quả sơ bộ này chưa cho thấy cách phân vị rẻ hơn hai cách đối chiếu trên nhóm chung.</p><ul><li>So với Ngưỡng cố định: chênh chi phí tổng của phân vị +9.51%; rẻ hơn ở 103 chuỗi, bằng ở 2, đắt hơn ở 165. Đây là so sánh ghép cặp ở cùng mục tiêu.</li><li>So với Thống kê lịch sử (s,S): chênh chi phí tổng của phân vị +6.23%; rẻ hơn ở 111 chuỗi, bằng ở 3, đắt hơn ở 156. Đây là so sánh ghép cặp ở cùng mục tiêu.</li></ul>
+<p>Cùng vượt ngưỡng 95% chưa bảo đảm mức đáp ứng thực tế bằng nhau. Chênh giữa mức cao nhất và thấp nhất
+trong mỗi chuỗi trung bình 1.53
+điểm phần trăm. Chưa được dùng bảng này làm kết luận cuối cho câu hỏi nghiên cứu.</p>
+<figure><img src="primary_costs_and_service.svg" alt="primary_costs_and_service.svg"></figure><figure><img src="cost_by_service_target.svg" alt="cost_by_service_target.svg"></figure>
+<h2>Giữ cả những trường hợp chưa đạt</h2><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Mục tiêu</th>
+      <th>Cách đặt</th>
+      <th>Tổng chuỗi</th>
+      <th>Có cấu hình đạt</th>
+      <th>Chưa có cấu hình đạt</th>
+      <th>Không nhu cầu</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>90%</td>
+      <td>Ngưỡng cố định</td>
+      <td>297</td>
+      <td>272</td>
+      <td>19</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <td>90%</td>
+      <td>Thống kê lịch sử (s,S)</td>
+      <td>297</td>
+      <td>284</td>
+      <td>7</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <td>90%</td>
+      <td>Dự báo phân vị</td>
+      <td>297</td>
+      <td>291</td>
+      <td>0</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <td>95%</td>
+      <td>Ngưỡng cố định</td>
+      <td>297</td>
+      <td>270</td>
+      <td>21</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <td>95%</td>
+      <td>Thống kê lịch sử (s,S)</td>
+      <td>297</td>
+      <td>279</td>
+      <td>12</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <td>95%</td>
+      <td>Dự báo phân vị</td>
+      <td>297</td>
+      <td>291</td>
+      <td>0</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <td>98%</td>
+      <td>Ngưỡng cố định</td>
+      <td>297</td>
+      <td>265</td>
+      <td>26</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <td>98%</td>
+      <td>Thống kê lịch sử (s,S)</td>
+      <td>297</td>
+      <td>274</td>
+      <td>17</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <td>98%</td>
+      <td>Dự báo phân vị</td>
+      <td>297</td>
+      <td>290</td>
+      <td>1</td>
+      <td>6</td>
+    </tr>
+  </tbody>
+</table>
+<p>Không có ứng viên đạt: giữ trạng thái và chi phí null. Không nhu cầu: mức đáp ứng/đạt mục tiêu null;
+chi phí ứng viên rẻ nhất vẫn được giữ trong bảng từng chuỗi, nhưng loại khỏi nhóm so sánh chính.
+Đường chi phí theo mục tiêu dùng cố định 263 chuỗi khả thi ở cả ba cách và mọi mục tiêu,
+để thay đổi mẫu không tạo xu hướng giả.</p>
+<h2>Các giả định và giới hạn</h2><ul>
+<li>Tỷ lệ lưu kho 20%/năm, 365 ngày/năm;
+giá bán M5 tại d_1605 được giữ làm giá trị hàng thay thế, không phải giá mua thực tế.</li>
+<li>L = 3 ngày; tồn đầu từ train, cùng tồn đầu mỗi chuỗi giữa mọi cấu hình, không có đơn đầu kỳ.</li>
+<li>Phí đặt 0.0 USD/lần. Giá trị 0 nghĩa là chưa mô hình hóa phí đặt.
+Tổng hiện chỉ gồm lưu kho và phí đặt đang bật, không gồm mua hàng, lợi nhuận hay phạt thiếu hàng.</li>
+<li>Doanh số đại diện nhu cầu; thiếu hàng là bán mất, không nợ lại. Giả định quan sát đầy đủ nhu cầu quá khứ.
+Ngày 25/12 đóng cửa; đơn vẫn có thể về và chi phí giữ hàng vẫn phát sinh.</li>
+<li>Tập con đã chọn với thông tin toàn giai đoạn, nên kết luận có điều kiện trên tập này.
+Validation dùng cả chọn cấu hình lẫn báo kết quả; chỉ tối ưu trong lưới, chưa là kiểm định ngoài mẫu.</li>
+<li>Cần kiểm tra mức đáp ứng thực tế gần nhau, đánh giá test với cấu hình đóng băng và độ nhạy chi phí/L ở các tuần sau.
+Phân vị tổng được học trực tiếp, không cộng các phân vị ngày; sửa đảo thứ tự chưa bảo đảm hiệu chỉnh xác suất.</li></ul>
+<h2>Dữ liệu để kiểm tra và đưa vào báo cáo</h2><ul><li><a href="costs_primary.csv">costs_primary.csv</a></li><li><a href="coverage_by_target.csv">coverage_by_target.csv</a></li><li><a href="costs_by_target_fixed_cohort.csv">costs_by_target_fixed_cohort.csv</a></li><li><a href="selected_policies_primary.csv">selected_policies_primary.csv</a></li><li><a href="paired_costs_primary.csv">paired_costs_primary.csv</a></li><li><a href="run_info.json">Nguồn, checksum và giả định</a></li></ul>
+<small>Calibration: 6be854e71682474087dd3a4cb24f825b; sanity: 5802ea6a56ff4eecbd0e2cae9226889b.
+Các hình PNG/SVG và CSV là bản xuất để dùng trong báo cáo; không có kiểm định ý nghĩa thống kê.</small></html>

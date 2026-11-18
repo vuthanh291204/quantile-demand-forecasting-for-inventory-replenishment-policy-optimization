@@ -1,0 +1,10 @@
+target_fill_rate,policy,n_series,n_selected,n_no_feasible_candidate,n_no_demand
+0.9,fixed,297,272,19,6
+0.9,historical,297,284,7,6
+0.9,quantile,297,291,0,6
+0.95,fixed,297,270,21,6
+0.95,historical,297,279,12,6
+0.95,quantile,297,291,0,6
+0.98,fixed,297,265,26,6
+0.98,historical,297,274,17,6
+0.98,quantile,297,290,1,6

@@ -1,0 +1,149 @@
+{
+  "status": "complete",
+  "run_id": "27b210e26fd24127955650a2965fac60",
+  "n_series": 297,
+  "primary_target": 0.95,
+  "targets": [
+    0.9,
+    0.95,
+    0.98
+  ],
+  "primary_common_series": 270,
+  "all_targets_common_series": 263,
+  "mean_fill_spread_percentage_points": 1.5340025045131862,
+  "max_fill_spread_percentage_points": 4.878048780487809,
+  "paired_comparisons": [
+    {
+      "baseline_policy": "fixed",
+      "n_series": 270,
+      "n_quantile_cheaper": 103,
+      "n_quantile_equal": 2,
+      "n_quantile_more_expensive": 165,
+      "sum_cost_change_usd": 60.96904109589042,
+      "relative_total_cost_change": 0.09508692636352749,
+      "mean_abs_fill_gap_percentage_points": 1.012099415295426
+    },
+    {
+      "baseline_policy": "historical",
+      "n_series": 270,
+      "n_quantile_cheaper": 111,
+      "n_quantile_equal": 3,
+      "n_quantile_more_expensive": 156,
+      "sum_cost_change_usd": 41.188153424657536,
+      "relative_total_cost_change": 0.06231437302995044,
+      "mean_abs_fill_gap_percentage_points": 1.0163181866349018
+    }
+  ],
+  "comparison_scope": "same_target_not_necessarily_equal_actual_fill_rate",
+  "test_evaluated": false,
+  "provenance": {
+    "calibration_run": "6be854e71682474087dd3a4cb24f825b",
+    "sanity_run": "5802ea6a56ff4eecbd0e2cae9226889b",
+    "calibration_sha256": {
+      "candidates_valid.csv": "13285c0da2f2804956a0477d8d83b8eed13c60a6ef0e2f755ad1ad86e1d41f60",
+      "selected_valid.csv": "35b2b59b94e06c9b05352ca446c95890b7e26d9e845b66a0aaefea437d7f0f8d",
+      "candidate_grid.csv": "fe551bc4ce56e4aef1e27396fc7371d829f653b3cda98b4089896d1a288d144b",
+      "protocol.json": "a5553429d88ca43d63e0c715436e41a5716a2aaad61b5ecea0514bf2165686fc",
+      "run_info.json": "b9ecedc50dec39ede6f4cdd7f791741c44c59dfaa4617a37ca53aaa348f42a5d"
+    },
+    "sanity_sha256": {
+      "run_info.json": "8efd08ec8b16f5d6c6ec82192e725547d82bc330338fa76cfa1b18968f23aa47",
+      "selected_by_target.csv": "b1f6b1fda91da9ab5712163c7860023cbcb6756269d4a996d298a0176ca52031",
+      "adjacent_target_checks.csv": "d9c37dd696a4b5913e21e6e73215ce161483c391335c4af91924eea56b2607f7"
+    },
+    "forecast_run": "5dd90c9771d04ec29807af99957d1e57"
+  },
+  "source_protocol": {
+    "calibration": {
+      "lead_time_days": 3,
+      "model_refit_days": 28,
+      "initial_history_days": 56,
+      "initial_cover_days": 7,
+      "initial_safety_multiplier": 2.0,
+      "history_days": [
+        28,
+        56,
+        112
+      ],
+      "safety_multipliers": [
+        0.0,
+        1.0,
+        2.0,
+        4.0
+      ],
+      "order_cover_days": [
+        1,
+        3,
+        7
+      ],
+      "quantiles": [
+        0.5,
+        0.9,
+        0.95
+      ],
+      "forecast_scales": [
+        0.5,
+        1.0,
+        1.5,
+        2.0
+      ]
+    },
+    "split": {
+      "first_day": 1,
+      "train_end": 1605,
+      "valid_end": 1773,
+      "last_day": 1941,
+      "horizon": 28,
+      "closed_month": 12,
+      "closed_day": 25
+    },
+    "costs": {
+      "holding": {
+        "annual_holding_rate": 0.2,
+        "days_per_year": 365
+      },
+      "fixed_order_cost": 0.0
+    },
+    "service": {
+      "metric": "unit_fill_rate",
+      "primary_target": 0.95,
+      "sensitivity_targets": [
+        0.9,
+        0.95,
+        0.98
+      ]
+    },
+    "input_sha256": "3324375dc69ef1594b6818adc18131190a84c9b493ce7ae531955c9536c571f3",
+    "selection_rule": "minimum cost feasible; ties lower fill, fewer orders, candidate id",
+    "initial_orders": {},
+    "test_evaluated": false,
+    "initial_rule": "ceil(train_mean_daily*(L+cover)+initial_k*train_std_L)"
+  },
+  "service_sanity": {
+    "status": "passed",
+    "n_adjacent_checks": 1782,
+    "n_violations": 0,
+    "n_comparable_cost_pairs": 1669,
+    "n_no_demand_pairs": 36,
+    "transitions": {
+      "cost_increased": 1445,
+      "cost_unchanged": 224,
+      "both_infeasible": 59,
+      "no_demand": 36,
+      "became_infeasible": 18
+    }
+  },
+  "table_rows": {
+    "costs_primary.csv": 3,
+    "coverage_by_target.csv": 9,
+    "costs_by_target_fixed_cohort.csv": 9,
+    "selected_policies_primary.csv": 891,
+    "paired_costs_primary.csv": 540
+  },
+  "figures": [
+    "primary_costs_and_service.png",
+    "primary_costs_and_service.svg",
+    "cost_by_service_target.png",
+    "cost_by_service_target.svg"
+  ]
+}

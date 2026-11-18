@@ -1,4 +1,4 @@
-# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 6, mục 8)
+# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 6, mục 9)
 
 Cách đọc các nhãn trong file này:
 - [Đã kiểm chứng]: đã chạy code trên dữ liệu và thấy đúng (ghi rõ ở notebook nào).
@@ -1074,3 +1074,38 @@ trạng thái kiểm tra ở [tài liệu tuần 5](week5_simulation.md).
   deprecation MLflow. Mục 8 hoàn tất, không đổi lưới hoặc giả định.
 
 [Hướng dẫn mục 8 và lệnh đối chiếu](week6_costs_and_policies.md)
+
+## 40. Bảng chi phí sơ bộ và quy tắc tổng hợp (Tuần 6, mục 9)
+
+- [Nguồn] Chỉ tổng hợp calibration `6be854e71682474087dd3a4cb24f825b`
+  và sanity `5802ea6a56ff4eecbd0e2cae9226889b` đã xác nhận. Kiểm tra
+  checksum, đúng nguồn/giả định, min độc lập và bảng 95% trước xuất.
+  Không huấn luyện, mô phỏng hay chấm test mới ở bước này.
+- [Nhóm so sánh] Bảng chính dùng cùng 270 chuỗi khả thi ở cả ba cách
+  tại 95%; bảng qua mục tiêu dùng cùng 263 chuỗi khả thi ở cả ba cách
+  và mọi mục tiêu. Không dùng mỗi cách/mục tiêu một nhóm thành công
+  riêng rồi diễn giải chênh trung bình như hiệu quả của chính sách.
+- [Đơn vị] USD/chuỗi/cả 168 ngày validation; trung bình đều chi phí
+  từng chuỗi. Báo riêng tổng chi phí, lưu kho và phí đặt đang bật.
+  Unit fill rate trung bình đều và gộp theo lượng là hai phép khác nhau,
+  đều có nhãn. CSV giữ số chưa làm tròn; HTML/hình chỉ làm tròn hiển thị.
+- [Không bỏ thất bại] Giữ đủ 891 dòng tại 95% và số lượng trên đủ 297
+  chuỗi mỗi cách/mục tiêu. Nhóm rỗng có chi phí/đáp ứng so sánh null,
+  không gán 0. Chi phí đối chiếu 0 thì chênh tương đối null, không vô cực.
+- [Đã kiểm tra cục bộ] Run `27b210e26fd24127955650a2965fac60` FINISHED.
+  Năm CSV có 3/9/9/891/540 dòng; hai hình xuất PNG/SVG, một báo cáo HTML
+  và JSON nguồn. Bảng chính khớp nhật ký simulator gốc 136.080 dòng.
+  17 tests mới đạt, toàn repo 397 passed (29,33 giây), Ruff đạt.
+- [Kết quả có điều kiện] Chi phí phân vị trên nhóm chung cao hơn lịch
+  sử khoảng 6,23%, cao hơn cố định 9,51%; chưa cho ưu thế chi phí trong
+  giả định hiện tại. Mức đáp ứng thực tế còn khác, chưa trả lời dứt điểm
+  câu hỏi cùng mức đáp ứng thực tế. Không đổi lưới để ép phân vị thắng.
+- [Đã xác nhận] Run người thực hiện `158ddb0fe0bf4fe4b95afde4552c232a`
+  FINISHED; năm CSV, HTML, hai PNG và metadata khớp tham chiếu, chỉ khác
+  mã run. 17 tests mới đạt (6,26 giây), toàn repo 397 passed (31,05 giây),
+  một cảnh báo deprecation MLflow. Tuần 6 hoàn tất ngày 18/11/2026.
+- [Bàn giao] Có đủ ba chính sách, hiệu chỉnh validation, kiểm tra mục
+  tiêu–chi phí và bảng sơ bộ. Test tồn kho, so mức đáp ứng thực tế gần
+  nhau và độ nhạy chi phí/L thuộc các bước sau, không coi đã hoàn tất.
+
+[Báo cáo tuần 6 và các bảng/hình](../reports/week6_inventory_costs.md)

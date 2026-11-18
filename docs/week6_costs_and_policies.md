@@ -2,7 +2,8 @@
 
 Nguồn thứ tự công việc: phần tuần 6 của `do_an_3_tien_do.md` do người
 thực hiện cung cấp ngày 17/11/2026. Tuần 5 đã hoàn tất; lần kiểm tra trước
-khi bắt đầu tuần 6 đạt 190 tests. Chưa có kết luận so sánh chi phí.
+khi bắt đầu tuần 6 đạt 190 tests. Đã có bảng chi phí validation sơ bộ
+ở mục 9; chưa kết luận ở cùng mức đáp ứng thực tế hoặc trên test tồn kho.
 
 Thực hiện từng đầu mục. Với mục có code: kiểm tra cục bộ, bàn giao lệnh
 chạy, chờ người thực hiện gửi output và xác nhận đạt rồi mới commit bằng
@@ -35,7 +36,10 @@ tiếng Anh và sang mục tiếp theo.
 - [x] 8. Kiểm tra quan hệ giữa mức đáp ứng và chi phí.
   Run người thực hiện `5802ea6a56ff4eecbd0e2cae9226889b` khớp toàn bộ
   tham chiếu, không có vi phạm; 20 tests mới và 380 tests toàn repo đạt.
-- [ ] 9. Lưu bảng chi phí sơ bộ.
+- [x] 9. Lưu bảng chi phí sơ bộ.
+  Run người thực hiện `158ddb0fe0bf4fe4b95afde4552c232a` khớp toàn bộ
+  CSV, HTML, PNG và metadata tham chiếu; 17 tests mục 9 và 397 tests
+  toàn repo đạt. Tuần 6 hoàn tất; xem `reports/week6_inventory_costs.md`.
 
 Lưu ý khi đến mục 8: hạ **ràng buộc mức đáp ứng** mở rộng tập lựa chọn,
 nên chi phí tối ưu trên cùng tập ứng viên có thể giảm hoặc giữ nguyên.
@@ -1036,3 +1040,81 @@ cùng giả định lưu kho 20%/năm,
 L = 3 ngày, định giá bằng giá bán tại d_1605 và chưa tính phí đặt. Nó
 không xác nhận so sánh ở mức đáp ứng **thực tế bằng nhau**, không thay
 phần đánh giá test hoặc độ nhạy chi phí/thời gian chờ của các tuần sau.
+
+Mục 8 đã commit `04390f1`, `Audit inventory costs across service targets
+on a fixed validation grid`.
+
+## Mục 9 — Bảng chi phí sơ bộ và bàn giao tuần 6
+
+[Báo cáo tuần 6](../reports/week6_inventory_costs.md) tập hợp kết quả,
+giới hạn và các file có thể đưa vào báo cáo đồ án. Code tái tạo là
+[report_costs.py](../src/simulation/report_costs.py). Không huấn luyện,
+mô phỏng hoặc chấm test mới ở bước tổng hợp này.
+
+Nguồn ghim vào hai run đã xác nhận: calibration mục 7
+`6be854e71682474087dd3a4cb24f825b`, sanity mục 8
+`5802ea6a56ff4eecbd0e2cae9226889b`. Kiểm tra checksum nguồn, chọn min
+độc lập và bảng 95% trước khi xuất. Không tự chọn run mới nhất.
+
+Quy tắc tổng hợp:
+
+- Bảng chính: cùng 270 chuỗi có cấu hình đạt ở cả ba cách tại 95%.
+  Tính chi phí cả 168 ngày rồi trung bình đều qua chuỗi; không so trung
+  bình trên nhóm thành công riêng của từng cách.
+- Bảng theo mục tiêu: cùng 263 chuỗi có cấu hình đạt ở cả ba cách và
+  cả ba mục tiêu. Giữ nguyên nhóm để thay đổi thành phần mẫu không làm
+  sai xu hướng trung bình. Nhóm này khác nhóm 270 chuỗi của bảng chính.
+- Giữ đủ 891 dòng trạng thái tại 95%, kể cả không đạt/không nhu cầu;
+  gắn cờ nhóm chung. Bảng bao phủ có đủ 297 chuỗi cho mỗi cách/mục tiêu.
+- Báo cả trung bình đều unit fill rate và tỷ lệ gộp theo lượng. Tỷ lệ
+  gộp là tổng fulfilled/tổng demand, nên chuỗi bán nhiều có trọng số cao
+  hơn; không nhầm hai phép tổng hợp này.
+- So ghép cặp từng chuỗi, ghi chênh chi phí và chênh đáp ứng thực tế.
+  Chênh tỷ lệ chi phí = (phân vị - đối chiếu)/đối chiếu; mẫu số 0 thì
+  null, không xuất vô cực. Số chuỗi phân vị rẻ hơn không thay kết luận
+  về tổng/trung bình chi phí. Không làm kiểm định ý nghĩa thống kê.
+- Nếu không có nhóm chung, chi phí/đáp ứng so sánh là null, không gán 0
+  và không vẽ biểu đồ nhóm rỗng. CSV giữ số chưa làm tròn.
+
+Chạy để xác nhận mục 9:
+
+```powershell
+python -m src.simulation.report_costs
+python -m pytest tests/test_inventory_cost_report.py -q
+python -m pytest
+```
+
+Mỗi lần tạo một run dưới `reports/simulation/week6_cost_report/`, có:
+
+- `costs_primary.csv`: ba dòng chi phí và đáp ứng trên nhóm chung ở 95%.
+- `coverage_by_target.csv`: chín dòng số chuỗi đạt/chưa đạt/không nhu cầu.
+- `costs_by_target_fixed_cohort.csv`: chín dòng trên nhóm 263 chuỗi cố định.
+- `selected_policies_primary.csv`: 891 dòng cấu hình/trạng thái và cờ nhóm.
+- `paired_costs_primary.csv`: 540 dòng so phân vị với từng cách đối chiếu.
+- `primary_costs_and_service.png/.svg`, `cost_by_service_target.png/.svg`:
+  hình có đơn vị, thời gian, số chuỗi, nguồn và giả định; dùng trong báo cáo.
+- `report.html`: bảng dễ đọc, hình, diễn giải và giới hạn, mở bằng trình duyệt.
+- `run_info.json`: nguồn/checksum, giả định gốc, số dòng và kết quả; MLflow
+  lưu cùng artifact và code tái tạo.
+
+Run tham chiếu hiện tại `27b210e26fd24127955650a2965fac60` FINISHED.
+Chi phí trung bình / chuỗi / 168 ngày: cố định 2,374788 USD, lịch sử
+2,448050 USD, phân vị 2,600599 USD. Đáp ứng trung bình đều tương ứng
+96,769873% / 96,521918% / 96,633852%. Phân vị cao hơn lịch sử 6,23% và
+cố định 9,51% về tổng chi phí trên cùng nhóm. Chưa cho thấy ưu thế chi
+phí phân vị trong thiết lập này; chưa được kết luận ở cùng mức thực tế.
+
+17 tests mới đạt; toàn repo `397 passed, 2 warnings in 29.33s`, Ruff đạt.
+Các tổng lượng, chi phí, trung bình đáp ứng, tỷ lệ gộp và tồn trung bình
+của bảng chính đã đối chiếu độc lập với 136.080 dòng nhật ký gốc
+(270 × 3 × 168). PNG đã kiểm tra bằng mắt, nhãn tiếng Việt và bố cục rõ.
+
+Người thực hiện gửi run `158ddb0fe0bf4fe4b95afde4552c232a` FINISHED:
+năm bảng CSV, HTML, hai PNG và metadata khớp tham chiếu (chỉ khác mã run).
+Kiểm thử người thực hiện: `17 passed in 6.26s`, toàn repo
+`397 passed, 1 warning in 31.05s`; cảnh báo deprecation MLflow đã biết.
+Đã xác nhận mục 9, **tuần 6 hoàn tất ngày 18/11/2026**.
+
+Các phần chưa thuộc kết luận tuần 6: mức đáp ứng thực tế gần nhau và đánh giá test
+tồn kho (tuần 8), độ nhạy chi phí/thời gian chờ (tuần 9). PyTorch tuần 7
+vẫn tùy chọn, không cần sửa kết quả tuần 6 để phương pháp mới thắng.
