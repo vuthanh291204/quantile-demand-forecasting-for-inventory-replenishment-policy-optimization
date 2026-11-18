@@ -1,4 +1,4 @@
-# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 6, mục 9)
+# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 7, mục 2)
 
 Định hướng cập nhật ngày 18/11/2026: **ưu tiên sản phẩm hỗ trợ bổ sung
 hàng chạy ổn và có hiệu quả được kiểm chứng**. Vai trò PyTorch và ưu tiên
@@ -1114,3 +1114,33 @@ trạng thái kiểm tra ở [tài liệu tuần 5](week5_simulation.md).
   nhau và độ nhạy chi phí/L thuộc các bước sau, không coi đã hoàn tất.
 
 [Báo cáo tuần 6 và các bảng/hình](../reports/week6_inventory_costs.md)
+
+## 41. Cửa sổ dữ liệu PyTorch (Tuần 7, mục 2)
+
+- [Lựa chọn kỹ thuật ban đầu, chưa tối ưu] Nhìn lại 28 ngày, dự báo trực
+  tiếp 28 ngày; mốc train cách nhau 28 ngày, batch 256, seed 29. Horizon
+  đọc từ cấu hình chia dữ liệu. Giữ điều kiện đủ lịch sử của LightGBM,
+  không dùng những ngày trước lần bán dương đầu tiên làm nhu cầu bằng 0.
+- [Quy tắc thông tin] Nhãn train phải kết thúc tại/trước cutoff; danh
+  sách nhóm chỉ học từ lịch sử tới cutoff. Khi dự báo, xóa số bán/giá
+  tương lai trước khi tạo đặc trưng; không trả nhãn thật trong Dataset.
+  Lịch và SNAP vẫn được giả định biết trước, không dùng thống kê EDA.
+- [Quy ước chuẩn hóa] Chia số bán đầu vào cho max(trung bình ngày mở
+  cửa trong cửa sổ quá khứ, 1), chia giá lịch sử cho giá tại mốc. Các
+  lượng này chỉ dùng lịch sử tới mốc của mẫu. Nhãn giữ nguyên đơn vị.
+  Chưa có bằng chứng cách chuẩn hóa này tăng chất lượng dự báo.
+- [Quy ước lịch/nhóm] Giữ ngày đóng cửa trong chuỗi và nhãn thô; không
+  đưa vào trung bình dùng chuẩn hóa. Mã 0 dành cho nhóm chưa quan sát
+  khi fit; nhóm không có sự kiện `none` là nhóm riêng đã biết.
+- [Đã kiểm tra cục bộ, chờ sinh viên xác nhận] 13.852 cửa sổ train,
+  387.856 ngày nhãn, khớp đầy đủ khóa LightGBM. Audit sáu mốc validation
+  đạt phép thay dữ liệu tương lai; 1.782 cửa sổ/49.896 ngày đích, không
+  trả nhãn thật. 24 tests mới và Ruff đạt, toàn repo 421 tests đạt.
+- [Phạm vi] Chưa huấn luyện/chấm mô hình M5 hoặc tạo run MLflow. Khác
+  biểu diễn đặc trưng với LightGBM nên kết quả về sau so hai pipeline;
+  không quy mọi chênh lệch cho riêng GRU/LSTM. Giữ nguyên kết quả cũ.
+- [Đã xác nhận] Audit sinh viên `1a20398bdfed4a3bab59710ad5b63fa4` khớp
+  từng byte cả bốn artifact tham chiếu. 24 tests mới đạt (4,14 giây),
+  toàn repo 421 passed (35,72 giây), một cảnh báo MLflow. Mục 2 hoàn tất.
+
+[Giao thức, schema và lệnh kiểm tra mục 2](week7_windows.md)

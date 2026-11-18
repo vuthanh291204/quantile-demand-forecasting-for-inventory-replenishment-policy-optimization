@@ -32,7 +32,8 @@ thiểu tuần 8, test tồn kho chính sau đóng băng ở tuần 10.
 
 1. **Đã xác nhận:** học tensor, Dataset, DataLoader, vòng huấn luyện bằng
    ví dụ tổng hợp nhỏ; output sinh viên khớp, 397 tests đạt.
-2. Chưa làm: dữ liệu cửa sổ quá khứ → nhãn tương lai, kèm kiểm tra rò rỉ.
+2. **Đã xác nhận:** dữ liệu cửa sổ quá khứ → nhãn tương lai; audit sinh
+   viên khớp, 24 tests mới và 421 tests toàn repo đạt. Xem [mục 2](week7_windows.md).
 3. Chưa làm: GRU hoặc LSTM nhiều phân vị, tối ưu bằng pinball loss.
 4. Chưa làm: huấn luyện và dừng sớm bằng validation.
 5. Chưa làm: ghi cấu hình, nguồn dữ liệu, số đo và artifact vào MLflow.
@@ -142,6 +143,7 @@ Sinh viên đã gửi output: toàn bộ shape, MSE, weight, bias và dự đoá
 tham chiếu; `Synthetic learning check: PASS`. Bộ kiểm thử người thực hiện:
 `397 passed, 1 warning in 30.18s`, chỉ còn cảnh báo deprecation MLflow.
 Mục 1 được xác nhận; commit tiếng Anh trước khi triển khai mục 2.
+Commit mục 1: `b8d41ed`, `Add a reproducible PyTorch basics exercise for week 7`.
 
 ### Tài liệu chính thức
 

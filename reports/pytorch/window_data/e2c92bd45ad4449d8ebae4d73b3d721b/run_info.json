@@ -1,0 +1,360 @@
+{
+  "schema_version": 1,
+  "stage": "window_data_audit",
+  "source": {
+    "path": "D:\\Documents\\quantile-demand-forecasting-for-inventory-replenishment-policy-optimization\\data\\processed\\subset_long.parquet",
+    "sha256": "3324375dc69ef1594b6818adc18131190a84c9b493ce7ae531955c9536c571f3",
+    "subset_sha256": "2d6836135e13fb7b62bd41378dd3a41fc8c14c03565fc13f8cf78acc7ab97af6"
+  },
+  "split": {
+    "first_day": 1,
+    "train_end": 1605,
+    "valid_end": 1773,
+    "last_day": 1941,
+    "horizon": 28,
+    "closed_month": 12,
+    "closed_day": 25
+  },
+  "window_config": {
+    "lookback_days": 28,
+    "horizon": 28,
+    "origin_stride": 28,
+    "batch_size": 256,
+    "seed": 29
+  },
+  "features": {
+    "lags": [
+      7,
+      14,
+      28
+    ],
+    "rolling_windows": [
+      7,
+      28
+    ],
+    "closed_month": 12,
+    "closed_day": 25
+  },
+  "train_windows": 13852,
+  "train_series": 297,
+  "train_origins": [
+    37,
+    65,
+    93,
+    121,
+    149,
+    177,
+    205,
+    233,
+    261,
+    289,
+    317,
+    345,
+    373,
+    401,
+    429,
+    457,
+    485,
+    513,
+    541,
+    569,
+    597,
+    625,
+    653,
+    681,
+    709,
+    737,
+    765,
+    793,
+    821,
+    849,
+    877,
+    905,
+    933,
+    961,
+    989,
+    1017,
+    1045,
+    1073,
+    1101,
+    1129,
+    1157,
+    1185,
+    1213,
+    1241,
+    1269,
+    1297,
+    1325,
+    1353,
+    1381,
+    1409,
+    1437,
+    1465,
+    1493,
+    1521,
+    1549,
+    1577
+  ],
+  "train_target_days": 387856,
+  "validation_windows": 1782,
+  "validation_target_days": 49896,
+  "training_matches_lightgbm_keys": true,
+  "training_future_perturbation_passed": true,
+  "training_dataset_sha256": "b5ce7b1c132529595b38c559914444d06b7cc622d2d8bc3e7cb7175ceb580733",
+  "validation_checks": [
+    {
+      "origin_day": 1605,
+      "n_series": 297,
+      "future_perturbation_passed": true,
+      "target_exposed": false
+    },
+    {
+      "origin_day": 1633,
+      "n_series": 297,
+      "future_perturbation_passed": true,
+      "target_exposed": false
+    },
+    {
+      "origin_day": 1661,
+      "n_series": 297,
+      "future_perturbation_passed": true,
+      "target_exposed": false
+    },
+    {
+      "origin_day": 1689,
+      "n_series": 297,
+      "future_perturbation_passed": true,
+      "target_exposed": false
+    },
+    {
+      "origin_day": 1717,
+      "n_series": 297,
+      "future_perturbation_passed": true,
+      "target_exposed": false
+    },
+    {
+      "origin_day": 1745,
+      "n_series": 297,
+      "future_perturbation_passed": true,
+      "target_exposed": false
+    }
+  ],
+  "train_batch": {
+    "past_numeric": {
+      "shape": [
+        256,
+        28,
+        11
+      ],
+      "dtype": "torch.float32"
+    },
+    "past_categorical": {
+      "shape": [
+        256,
+        28,
+        4
+      ],
+      "dtype": "torch.int64"
+    },
+    "future_numeric": {
+      "shape": [
+        256,
+        28,
+        9
+      ],
+      "dtype": "torch.float32"
+    },
+    "future_categorical": {
+      "shape": [
+        256,
+        28,
+        4
+      ],
+      "dtype": "torch.int64"
+    },
+    "static_categorical": {
+      "shape": [
+        256,
+        4
+      ],
+      "dtype": "torch.int64"
+    },
+    "scale": {
+      "shape": [
+        256,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    "origin_price": {
+      "shape": [
+        256,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    "is_open": {
+      "shape": [
+        256,
+        28
+      ],
+      "dtype": "torch.bool"
+    },
+    "target_days": {
+      "shape": [
+        256,
+        28
+      ],
+      "dtype": "torch.int64"
+    },
+    "origin_day": {
+      "shape": [
+        256
+      ],
+      "dtype": "torch.int64"
+    },
+    "target": {
+      "shape": [
+        256,
+        28
+      ],
+      "dtype": "torch.float32"
+    }
+  },
+  "prediction_batch": {
+    "past_numeric": {
+      "shape": [
+        256,
+        28,
+        11
+      ],
+      "dtype": "torch.float32"
+    },
+    "past_categorical": {
+      "shape": [
+        256,
+        28,
+        4
+      ],
+      "dtype": "torch.int64"
+    },
+    "future_numeric": {
+      "shape": [
+        256,
+        28,
+        9
+      ],
+      "dtype": "torch.float32"
+    },
+    "future_categorical": {
+      "shape": [
+        256,
+        28,
+        4
+      ],
+      "dtype": "torch.int64"
+    },
+    "static_categorical": {
+      "shape": [
+        256,
+        4
+      ],
+      "dtype": "torch.int64"
+    },
+    "scale": {
+      "shape": [
+        256,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    "origin_price": {
+      "shape": [
+        256,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    "is_open": {
+      "shape": [
+        256,
+        28
+      ],
+      "dtype": "torch.bool"
+    },
+    "target_days": {
+      "shape": [
+        256,
+        28
+      ],
+      "dtype": "torch.int64"
+    },
+    "origin_day": {
+      "shape": [
+        256
+      ],
+      "dtype": "torch.int64"
+    }
+  },
+  "history_columns": [
+    "scaled_sales",
+    "relative_price",
+    "weekday_sin",
+    "weekday_cos",
+    "month_sin",
+    "month_cos",
+    "day_of_month_fraction",
+    "year_offset",
+    "snap",
+    "has_event",
+    "is_closed"
+  ],
+  "calendar_columns": [
+    "weekday_sin",
+    "weekday_cos",
+    "month_sin",
+    "month_cos",
+    "day_of_month_fraction",
+    "year_offset",
+    "snap",
+    "has_event",
+    "is_closed"
+  ],
+  "event_columns": [
+    "event_name_1",
+    "event_type_1",
+    "event_name_2",
+    "event_type_2"
+  ],
+  "static_columns": [
+    "item_id",
+    "dept_id",
+    "store_id",
+    "state_id"
+  ],
+  "scaling": "sales / max(mean of open-day sales in origin lookback, 1); price / origin price",
+  "target_units": "raw daily sales; no scaling; closed days retained",
+  "calendar_known_ahead": "assumption",
+  "unknown_category_code": 0,
+  "audit_vocabulary_fit_end_day": 1605,
+  "vocabulary_note": "First-cutoff vocabulary reused to audit inputs; refit with each model later",
+  "model_trained": false,
+  "validation_scored": false,
+  "test_evaluated": false,
+  "python": "3.12.10",
+  "libraries": {
+    "numpy": "2.5.4",
+    "pandas": "2.3.3",
+    "torch": "2.15.0+cpu"
+  },
+  "code_sha256": {
+    "src/data/torch_windows.py": "6c8fd06d51165c09a7f5a42ee711b5dba7162ab847fc316cbb550eff63fb6fc7",
+    "src/data/inspect_torch_windows.py": "140f7cccc8df1981cc5501ff3236b2113bc598ce5172c5b9f8d20f8481a9f6fa",
+    "src/data/direct_features.py": "c9388ffd40a880e8d059fc5e631f55331d3a13c7b8a37688b1763066d8345c3a",
+    "src/data/features.py": "a04f05cb5f49792a25ed57377aaea78e4a855e91f15895bc2efe006b98150ba9",
+    "src/data/split.py": "19f2a956834b09b2db052c573457389a461d16251542725d5679342df2e6ab81",
+    "configs/torch_windows.toml": "8f9a50724ff934ff613d39e9500f7a9f55277af4e704e9562503a7f388e008aa",
+    "configs/features.toml": "810327bb24f91256c20e66b4740f87792c99eb108e899e55cc451309f02efa9a",
+    "configs/split.toml": "b7b674d7c876419998a11fe70e944ad54552bf9e02cc0c3f875a05031e14b404"
+  }
+}
