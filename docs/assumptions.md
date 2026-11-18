@@ -1,5 +1,10 @@
 # Giả định và quyết định — Đồ án 3 (cập nhật Tuần 6, mục 9)
 
+Định hướng cập nhật ngày 18/11/2026: **ưu tiên sản phẩm hỗ trợ bổ sung
+hàng chạy ổn và có hiệu quả được kiểm chứng**. Vai trò PyTorch và ưu tiên
+kế hoạch 12 tuần nằm trong [project_objectives.md](project_objectives.md);
+đọc file đó trước khi lập kế hoạch phần tiếp theo.
+
 Cách đọc các nhãn trong file này:
 - [Đã kiểm chứng]: đã chạy code trên dữ liệu và thấy đúng (ghi rõ ở notebook nào).
 - [Giả định]: tự chọn hoặc tự đoán, chưa có nguồn xác nhận.

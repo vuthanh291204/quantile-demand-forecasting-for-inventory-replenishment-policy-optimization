@@ -1,0 +1,12 @@
+---
+description: Mục tiêu sản phẩm và cách cộng tác áp dụng cho toàn dự án
+alwaysApply: true
+---
+
+Đọc `AGENTS.md` và `docs/project_objectives.md` trước khi lập kế hoạch
+hoặc triển khai đầu mục mới. Đây là nguồn định hướng sản phẩm, vai trò
+PyTorch, ưu tiên còn lại của kế hoạch 12 tuần và cách chờ output/commit.
+
+Ưu tiên sản phẩm hỗ trợ bổ sung hàng chạy ổn, có ích, được kiểm chứng
+trong mô phỏng. Thực nghiệm và cải tiến mô hình phục vụ mục tiêu này.
+Giữ kết quả/giả định trung thực và không tự đổi sang nghiên cứu thuần túy.
