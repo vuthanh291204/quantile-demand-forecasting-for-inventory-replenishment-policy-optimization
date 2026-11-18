@@ -38,7 +38,8 @@ thiểu tuần 8, test tồn kho chính sau đóng băng ở tuần 10.
    sinh viên khớp tham chiếu, 453 tests đạt. Xem [mục 3](week7_gru.md).
 4. **Đã xác nhận:** học M5, chọn epoch 25; trọng số/dự báo sinh viên
    khớp tham chiếu, 475 tests đạt. Xem [giao thức mục 4](week7_training.md).
-5. Chưa làm: ghi cấu hình, nguồn dữ liệu, số đo và artifact vào MLflow.
+5. **Đã xác nhận:** run MLflow sinh viên FINISHED, source/metrics khớp,
+   491 tests đạt. Xem [mục 5](week7_mlflow.md).
 6. Chưa làm: so với LightGBM cùng khóa dự báo, horizon và cách gộp điểm.
 7. Chưa làm: nhận xét, chi phí vận hành và quyết định đầu tư/tích hợp.
 

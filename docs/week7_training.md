@@ -158,6 +158,7 @@ suy luận 0,0449 giây; khác thời gian không phải khác chất lượng m
 Kiểm thử sinh viên: `22 passed in 5.33s`, toàn repo
 `475 passed, 1 warning in 21.92s`; cảnh báo deprecation MLflow đã biết.
 Mục 4 được xác nhận; commit tiếng Anh trước khi triển khai mục 5.
+Commit mục 4: `68842b7`, `Train quantile GRU with validation-based epoch selection`.
 
 `.gitattributes` giữ nguyên byte trong thư mục artifact huấn luyện. Khi
 stage lần đầu, Git đổi CRLF thành LF ở bốn file snapshot và làm checksum

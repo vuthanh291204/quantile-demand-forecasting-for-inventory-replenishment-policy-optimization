@@ -1,4 +1,4 @@
-# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 7, mục 4)
+# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 7, mục 5)
 
 Định hướng cập nhật ngày 18/11/2026: **ưu tiên sản phẩm hỗ trợ bổ sung
 hàng chạy ổn và có hiệu quả được kiểm chứng**. Vai trò PyTorch và ưu tiên
@@ -1218,3 +1218,34 @@ trạng thái kiểm tra ở [tài liệu tuần 5](week5_simulation.md).
   passed (21,92 giây), một cảnh báo MLflow. Mục 4 đã xác nhận.
 
 [Giao thức trước khi chạy và lệnh xác nhận mục 4](week7_training.md)
+
+## 44. Ghi nguồn huấn luyện GRU vào MLflow (Tuần 7, mục 5)
+
+- [Quyết định tổ chức] Experiment `week7-pytorch-forecasting` dùng lại
+  SQLite/artifact store cục bộ. Nguồn mặc định ghim run sinh viên mục 4
+  `0b35bc95916a47cbbd179cfc0ed20738`, không tự lấy thư mục mới nhất.
+- [Phạm vi] Ghi lại run đã hoàn tất, không học/suy luận lại hoặc đọc
+  lại nhãn nhu cầu. Thời điểm MLflow là lúc ghi; thời gian học/suy luận
+  lấy từ nguồn và đặt tên `source_*`. Giữ tag retrospective_import,
+  test chưa chấm và điểm cửa sổ lựa chọn chưa là đánh giá độc lập.
+- [Thông tin được lưu] Cấu hình thực dùng, điểm tóm tắt/từng phân vị,
+  bảy đường số theo epoch, checkpoint/dự báo/bảng điểm/lịch sử và toàn
+  bộ snapshot nguồn. Git của logger được tách tên với snapshot lúc học.
+- [Kiểm tra] Nguồn FINISHED, checksum, cấu hình, quy tắc dừng, epoch,
+  metadata checkpoint và bảng dự báo/điểm phải nhất quán trước tạo run.
+  Sau ghi, đọc lại params/metrics/curves và tải 24 artifact so checksum.
+  Nếu đọc lại sai, chỉ run nhập mới bị đánh FAILED; giữ nguồn và run cũ.
+- [Giữ lịch sử] Chạy logger lại tạo run MLflow mới cùng nguồn, không
+  tạo thêm bằng chứng cải thiện. Source run_info vẫn giữ cờ MLflow của
+  thời điểm học; receipt mới nối tới MLflow Run ID. `.gitattributes`
+  giữ byte các artifact có checksum, tránh Git tự đổi xuống dòng.
+- [Đã kiểm tra cục bộ, chờ sinh viên] Run MLflow
+  `b96672d592fc4bdda9a84e69dde5c0ba` FINISHED, đọc lại đúng 30 epoch và
+  24 artifact, giữ epoch 25/điểm 0,38598380748500005. 16 tests mới và
+  Ruff đạt; toàn repo 491 passed, hai cảnh báo cũ MLflow/cache pytest.
+- [Đã xác nhận] Run sinh viên `d450c1c171914e809d2b470d8fe87dbc`
+  FINISHED, receipt chỉ khác mã/thời gian ghi; source hashes và metrics
+  khớp tham chiếu. 16 tests mới đạt, toàn repo 491 passed (30,08 giây),
+  một cảnh báo MLflow. Mục 5 đã xác nhận.
+
+[Ghi MLflow, nguồn, receipt và lệnh mở giao diện](week7_mlflow.md)
