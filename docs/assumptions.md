@@ -1,4 +1,4 @@
-# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 7, mục 3)
+# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 7, mục 4)
 
 Định hướng cập nhật ngày 18/11/2026: **ưu tiên sản phẩm hỗ trợ bổ sung
 hàng chạy ổn và có hiệu quả được kiểm chứng**. Vai trò PyTorch và ưu tiên
@@ -1178,3 +1178,43 @@ trạng thái kiểm tra ở [tài liệu tuần 5](week5_simulation.md).
   báo MLflow. Mục 3 hoàn tất trong phạm vi kiểm tra kiến trúc.
 
 [Kiến trúc, kết quả tham chiếu và lệnh kiểm tra mục 3](week7_gru.md)
+
+## 43. Huấn luyện và chọn epoch GRU (Tuần 7, mục 4)
+
+- [Giao thức khởi đầu, chốt trước lần chạy M5] Học bằng nhãn đến
+  d_1605; chọn epoch trên cửa sổ validation đầu d_1606–d_1633. Dữ liệu
+  sau d_1633 bỏ trước chuẩn bị mẫu. Giữ 297 chuỗi, GRU mục 3, cửa sổ
+  28→28, batch 256, seed 29; danh sách nhóm học từ lịch sử đến d_1605.
+- [Lựa chọn kỹ thuật chưa tối ưu] Adam lr=0,001, weight decay 0, tối đa
+  30 epoch, patience 5 epoch, chặn chuẩn L2 gradient ở 1; CPU bốn luồng,
+  thuật toán xác định của PyTorch. Chỉ điểm giảm nghiêm ngặt mới đặt lại
+  bộ đếm; bằng điểm giữ epoch cũ. Khôi phục trọng số tốt nhất đã gặp.
+- [Chỉ số lựa chọn] Trung bình đều pinball clipped qua chuỗi và bốn
+  mức phân vị; mỗi chuỗi chấm trên ngày mở cửa. Nhãn validation ghép
+  theo khóa ở bảng riêng, không đưa vào Dataset dự báo hoặc gradient.
+  Train dùng pinball raw trên đơn vị số bán gốc, có tính batch cuối.
+- [Giới hạn] Điểm cửa sổ đầu đã dùng chọn epoch có thể lạc quan, chưa
+  là đánh giá độc lập hoặc kết quả sáu cửa sổ. Checkpoint ghi riêng
+  cutoff nhãn học và ngày cuối nhãn dùng chọn mô hình. Dừng vì ngân
+  sách không đồng nghĩa đã hội tụ; không đổi ngân sách sau khi xem
+  kết quả của run đang chạy. Chưa chấm test, so mô hình hay chạy kho.
+- [Truy vết] Mỗi run ghi thư mục mới, cấu hình hiệu lực, snapshot code,
+  lịch sử, checkpoint tốt nhất và dự báo đã chọn. Chỉ FINISHED mới hoàn
+  tất bước học theo ngân sách; lỗi giữ FAILED và chẩn đoán. Chưa tạo
+  run MLflow; mục 5 xử lý ghi thí nghiệm sau khi sinh viên xác nhận.
+- [Đã kiểm tra cục bộ, chờ sinh viên] Run
+  `ea96eeadede945b2926495943079b071` FINISHED, chọn epoch 25 với clipped
+  pinball trung bình bốn mức/297 chuỗi là 0,38598380748500005. Dừng ở
+  epoch 30 vì đủ 5 epoch không cải thiện, đồng thời chạm ngân sách.
+  Khôi phục/nạp checkpoint và chấm độc lập từ CSV đều khớp. 8.316 dòng
+  dự báo, 1.650 bước học đã chạy; fit khoảng 93,60 giây trên CPU hiện
+  tại. Đây chỉ là điểm lựa chọn, chưa kết luận chất lượng ngoài mẫu.
+- [Kiểm thử] 22 tests mới và Ruff đạt; toàn repo 475 passed, hai cảnh
+  báo cũ MLflow/cache pytest. Chờ output sinh viên, chưa commit mục 4.
+- [Đã xác nhận] Run sinh viên `0b35bc95916a47cbbd179cfc0ed20738` khớp
+  trọng số, cấu hình, dự báo và điểm tham chiếu; lịch sử chỉ khác thời
+  gian. Chọn epoch 25, điểm 0,38598380748500005, dừng epoch 30. Fit
+  71,06 giây, suy luận 0,0449 giây. 22 tests mới đạt, toàn repo 475
+  passed (21,92 giây), một cảnh báo MLflow. Mục 4 đã xác nhận.
+
+[Giao thức trước khi chạy và lệnh xác nhận mục 4](week7_training.md)

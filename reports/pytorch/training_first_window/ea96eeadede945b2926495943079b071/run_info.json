@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "status": "FINISHED",
+  "stage": "first_validation_epoch_selection",
+  "source": {
+    "path": "D:\\Documents\\quantile-demand-forecasting-for-inventory-replenishment-policy-optimization\\data\\processed\\subset_long.parquet",
+    "sha256": "3324375dc69ef1594b6818adc18131190a84c9b493ce7ae531955c9536c571f3"
+  },
+  "effective_config": {
+    "model": {
+      "lookback_days": 28,
+      "horizon": 28,
+      "quantiles": [
+        0.05,
+        0.5,
+        0.9,
+        0.95
+      ],
+      "hidden_size": 64,
+      "num_layers": 1,
+      "embedding_dim": 8,
+      "decoder_hidden_size": 64,
+      "dropout": 0.0
+    },
+    "training": {
+      "max_epochs": 30,
+      "patience_epochs": 5,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0,
+      "gradient_clip_norm": 1.0,
+      "cpu_threads": 4
+    },
+    "windows": {
+      "lookback_days": 28,
+      "horizon": 28,
+      "origin_stride": 28,
+      "batch_size": 256,
+      "seed": 29
+    },
+    "features": {
+      "lags": [
+        7,
+        14,
+        28
+      ],
+      "rolling_windows": [
+        7,
+        28
+      ],
+      "closed_month": 12,
+      "closed_day": 25
+    },
+    "split": {
+      "first_day": 1,
+      "train_end": 1605,
+      "valid_end": 1773,
+      "last_day": 1941,
+      "horizon": 28,
+      "closed_month": 12,
+      "closed_day": 25
+    }
+  },
+  "snapshot_sha256": {
+    "src/forecast/train_gru.py": "1c95b288df0f0142943a37ae048d54e97bb8c2563b6aec36aa0b893a144afbc1",
+    "src/forecast/gru_model.py": "3e77b694f840c807a9571b426b47cdc24ff316eb0e3b696df2efdb367bda8d65",
+    "src/evaluation/gru_validation.py": "3e558532cda1a5617f0a5d66510e5b54e9d2952277e9f054c12295d26cdcbb67",
+    "src/evaluation/quantile_metrics.py": "677b4b722b4533d74514b11a1017d96f6cabd6e20de19738a194a81dd276b8dc",
+    "src/evaluation/metrics.py": "2df3691404002a53af4356aa06143c05fda37754ac28b6ec9a7f879132bcacd5",
+    "src/forecast/quantile_model.py": "ccf6cd4dbc1db5949a15b954ff1744ee42966d508871f74221b1e76fbe38f61f",
+    "src/data/torch_windows.py": "6c8fd06d51165c09a7f5a42ee711b5dba7162ab847fc316cbb550eff63fb6fc7",
+    "src/data/direct_features.py": "c9388ffd40a880e8d059fc5e631f55331d3a13c7b8a37688b1763066d8345c3a",
+    "src/data/features.py": "a04f05cb5f49792a25ed57377aaea78e4a855e91f15895bc2efe006b98150ba9",
+    "src/data/split.py": "19f2a956834b09b2db052c573457389a461d16251542725d5679342df2e6ab81",
+    "configs/gru.toml": "01da41c924997a644348ce807958e511fa1a03a875dec9709beb429493637946",
+    "configs/gru_training.toml": "5ac3f676eb6eb2a37671ffe9b8ffe79f402d74dc5ec7f7720b52bd3f258cdd39",
+    "configs/torch_windows.toml": "8f9a50724ff934ff613d39e9500f7a9f55277af4e704e9562503a7f388e008aa",
+    "configs/quantiles.toml": "00385f5c9cacfe1fdd0289996da39edafb2489c8b1613449de35570b22e31603",
+    "configs/features.toml": "810327bb24f91256c20e66b4740f87792c99eb108e899e55cc451309f02efa9a",
+    "configs/split.toml": "b7b674d7c876419998a11fe70e944ad54552bf9e02cc0c3f875a05031e14b404",
+    "configs/subset_ids.csv": "2d6836135e13fb7b62bd41378dd3a41fc8c14c03565fc13f8cf78acc7ab97af6",
+    "requirements-lock.txt": "e70a7aee601e791c534691a166cd3e2c1de9868357be03330624fe6934cd0d37"
+  },
+  "test_evaluated": false,
+  "mlflow_run_created": false,
+  "full_training_completed": true,
+  "fit_end_day": 1605,
+  "selection_start_day": 1606,
+  "selection_end_day": 1633,
+  "best_epoch": 25,
+  "best_validation_pinball": 0.3859838074850001,
+  "stopped_epoch": 30,
+  "stop_reason": "patience",
+  "selection_metrics": {
+    "raw_pinball": 0.38696416853384663,
+    "clipped_pinball": 0.3859838074850001
+  },
+  "selection_metric": "macro_mean_clipped_pinball_over_series_and_quantiles",
+  "validation_scored": true,
+  "selection_is_independent_evaluation": false,
+  "train_windows": 13852,
+  "train_target_days": 387856,
+  "n_series": 297,
+  "forecast_rows": 8316,
+  "checkpoint_reload_passed": true,
+  "seed": 29,
+  "device": "cpu",
+  "optimizer_steps": 1650,
+  "prepare_seconds": 7.375484900003357,
+  "fit_seconds": 93.60001850000117,
+  "selected_prediction_seconds": 0.042039700001623714,
+  "elapsed_seconds": 103.65346989999671,
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "AMD64 Family 26 Model 96 Stepping 0, AuthenticAMD",
+  "libraries": {
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.4",
+    "pandas": "2.3.3"
+  },
+  "artifact_sha256": {
+    "best_checkpoint.pt": "2202146683cf43061c9938ab0539ab3c8571a8636e8d13147ea5053ec9d8afbf",
+    "history.csv": "fe660596635a9c2ec31880bfd0d47a116ea3480722d82bc724d55507031d47ce",
+    "forecasts_valid_first_window.csv": "7585002fa6d647147b866b81707a7f8e6b8d6cc0e914374cdd7bfc5c6110c9bc",
+    "selection_per_series.csv": "2df14b266b0d222add5aa57e9efb49a8b98ff57369b181797423ee85c800aee6"
+  }
+}

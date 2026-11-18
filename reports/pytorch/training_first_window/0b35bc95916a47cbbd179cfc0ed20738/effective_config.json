@@ -1,0 +1,54 @@
+{
+  "model": {
+    "lookback_days": 28,
+    "horizon": 28,
+    "quantiles": [
+      0.05,
+      0.5,
+      0.9,
+      0.95
+    ],
+    "hidden_size": 64,
+    "num_layers": 1,
+    "embedding_dim": 8,
+    "decoder_hidden_size": 64,
+    "dropout": 0.0
+  },
+  "training": {
+    "max_epochs": 30,
+    "patience_epochs": 5,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "gradient_clip_norm": 1.0,
+    "cpu_threads": 4
+  },
+  "windows": {
+    "lookback_days": 28,
+    "horizon": 28,
+    "origin_stride": 28,
+    "batch_size": 256,
+    "seed": 29
+  },
+  "features": {
+    "lags": [
+      7,
+      14,
+      28
+    ],
+    "rolling_windows": [
+      7,
+      28
+    ],
+    "closed_month": 12,
+    "closed_day": 25
+  },
+  "split": {
+    "first_day": 1,
+    "train_end": 1605,
+    "valid_end": 1773,
+    "last_day": 1941,
+    "horizon": 28,
+    "closed_month": 12,
+    "closed_day": 25
+  }
+}

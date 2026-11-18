@@ -1,0 +1,2 @@
+# Preserve archived bytes: run manifests verify SHA-256 across checkouts.
+reports/pytorch/training_first_window/** -text whitespace=cr-at-eol

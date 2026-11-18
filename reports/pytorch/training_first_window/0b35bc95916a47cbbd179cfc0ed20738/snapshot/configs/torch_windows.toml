@@ -1,0 +1,7 @@
+# Initial week 7 data choices, not selected by validation/test scores.
+# Horizon is read from configs/split.toml.
+[windows]
+lookback_days = 28
+origin_stride = 28
+batch_size = 256
+seed = 29
