@@ -14,6 +14,22 @@ trước khi tiếp tục phát triển. PyTorch là ứng viên cải thiện c
 - [Báo cáo chi phí sơ bộ tuần 6](reports/week6_inventory_costs.md).
 - [Tuần 7: học và thử PyTorch](docs/week7_pytorch.md).
 
+Các file thư viện:
+
+- `requirements.txt`: chỉ tên gói, không ghim phiên bản; có `torch`
+  (tên gói cài đặt của PyTorch).
+- `requirements-lock.txt`: phiên bản chính xác của môi trường Windows /
+  Python 3.12 / CPU hiện đã kiểm tra, gồm `torch==2.15.0+cpu` và nguồn
+  tải CPU chính thức. Dùng file này khi tái tạo môi trường.
+- `requirements-torch-cpu.txt`: bộ bổ sung PyTorch CPU cho môi trường
+  đã có thư viện nền, giữ để dùng lại các lệnh tuần 7 trước đó.
+
+Trong `.venv` mới, cài bộ phiên bản đã ghi:
+
+```powershell
+python -m pip install -r requirements-lock.txt
+```
+
 Tuần 1–6 đã hoàn thành. Luồng demo Streamlit và hướng dẫn chạy sản phẩm
 đầy đủ thuộc phần triển khai tiếp theo; xem các tiêu chí nghiệm thu
 và ưu tiên cập nhật trong tài liệu mục tiêu.

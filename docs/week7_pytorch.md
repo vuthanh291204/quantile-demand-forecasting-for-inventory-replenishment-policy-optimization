@@ -34,7 +34,8 @@ thiểu tuần 8, test tồn kho chính sau đóng băng ở tuần 10.
    ví dụ tổng hợp nhỏ; output sinh viên khớp, 397 tests đạt.
 2. **Đã xác nhận:** dữ liệu cửa sổ quá khứ → nhãn tương lai; audit sinh
    viên khớp, 24 tests mới và 421 tests toàn repo đạt. Xem [mục 2](week7_windows.md).
-3. Chưa làm: GRU hoặc LSTM nhiều phân vị, tối ưu bằng pinball loss.
+3. **Đã xác nhận:** GRU nhiều phân vị và pinball loss; hai lần chạy
+   sinh viên khớp tham chiếu, 453 tests đạt. Xem [mục 3](week7_gru.md).
 4. Chưa làm: huấn luyện và dừng sớm bằng validation.
 5. Chưa làm: ghi cấu hình, nguồn dữ liệu, số đo và artifact vào MLflow.
 6. Chưa làm: so với LightGBM cùng khóa dự báo, horizon và cách gộp điểm.

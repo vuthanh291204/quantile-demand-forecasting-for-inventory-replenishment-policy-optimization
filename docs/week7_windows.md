@@ -150,3 +150,4 @@ Sinh viên gửi audit `1a20398bdfed4a3bab59710ad5b63fa4`: cả bốn file
 CSV/JSON giống tham chiếu theo từng byte. Kiểm thử người thực hiện:
 `24 passed in 4.14s`, toàn repo `421 passed, 1 warning in 35.72s`;
 cảnh báo deprecation MLflow đã biết. Đã xác nhận mục 2.
+Commit mục 2: `0268c36`, `Prepare leakage-checked PyTorch demand window datasets`.

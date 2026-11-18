@@ -1,4 +1,4 @@
-# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 7, mục 2)
+# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 7, mục 3)
 
 Định hướng cập nhật ngày 18/11/2026: **ưu tiên sản phẩm hỗ trợ bổ sung
 hàng chạy ổn và có hiệu quả được kiểm chứng**. Vai trò PyTorch và ưu tiên
@@ -1144,3 +1144,37 @@ trạng thái kiểm tra ở [tài liệu tuần 5](week5_simulation.md).
   toàn repo 421 passed (35,72 giây), một cảnh báo MLflow. Mục 2 hoàn tất.
 
 [Giao thức, schema và lệnh kiểm tra mục 2](week7_windows.md)
+
+## 42. GRU phân vị ngày và pinball loss (Tuần 7, mục 3)
+
+- [Lựa chọn kỹ thuật ban đầu, chưa tối ưu] GRU một lớp, 64 chiều trạng
+  thái, embedding 8 chiều, decoder 64 chiều, dropout 0. Các phân vị
+  q05/q50/q90/q95 và cửa sổ 28→28 đọc từ cấu hình hiện có. Chưa có kết
+  quả để quyết định GRU tốt hơn LightGBM hoặc LSTM.
+- [Quy tắc thông tin] Mô hình nhận lịch sử và lịch/sự kiện ngày đích
+  theo giả định biết trước. Không đọc nhãn, lượng bán tương lai hoặc
+  dùng đáp án ngày trước trong horizon làm đầu vào ngày sau.
+- [Quy ước đơn vị] Đầu ra đã nhân lại scale của từng cửa sổ, ở đơn vị
+  số bán/ngày. Loss là pinball trung bình đều qua mẫu/ngày/phân vị ở
+  đơn vị gốc. Giữ nhãn thô khi train; mask tùy chọn loại ngày khi chấm.
+  Đây là hàm học phân vị, không phải giả định chi phí thiếu hàng.
+- [Quy ước đầu ra] Giữ cả raw và clipped=max(raw,0), chưa sắp thứ tự
+  hoặc ràng buộc crossing, tương ứng quy tắc so LightGBM tuần 4. Dự báo
+  ngày chưa thay phân vị tổng nhu cầu của tuần 6; không cộng các phân vị.
+- [Đã kiểm tra cục bộ, chờ sinh viên] 32.740 tham số, đầu ra batch
+  train (256,28,4). Đúng một bước Adam (lr=0,001) trên batch train;
+  gradient/cập nhật tham số, đổi dữ liệu tương lai và lưu/nạp đều đạt.
+  32 tests mới và Ruff đạt, toàn repo 453 tests đạt. Chưa huấn luyện
+  đầy đủ, chấm validation/test hoặc tạo run MLflow.
+- [Môi trường] requirements.txt từng lưu UTF-16 LE, có byte NUL; đã
+  chuyển UTF-8. Theo yêu cầu sinh viên, file này chỉ có tên gói (200 tên,
+  gồm torch); requirements-lock.txt ghim 200 phiên bản đang cài, giữ
+  nguyên 194 pin cũ và thêm sáu gói PyTorch CPU. Lock có nguồn CPU chính
+  thức; file bổ sung CPU vẫn giữ để các lệnh cũ chạy được. Pip dry-run
+  offline và pip check đạt; chưa kiểm tra cài mới trên môi trường sạch.
+- [Đã xác nhận] Hai lần chạy sinh viên `32774291767b41e78b4a549add9f7b8a`
+  và `d5db10e47e04461eaf87bf0dc706769d`: metadata và trọng số khớp tham
+  chiếu. 32 tests mới đạt, toàn repo 453 passed (37,58 giây), một cảnh
+  báo MLflow. Mục 3 hoàn tất trong phạm vi kiểm tra kiến trúc.
+
+[Kiến trúc, kết quả tham chiếu và lệnh kiểm tra mục 3](week7_gru.md)

@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "stage": "architecture_smoke",
+  "optimizer_steps": 1,
+  "full_training_completed": false,
+  "fit_end_day": 1605,
+  "source": {
+    "path": "D:\\Documents\\quantile-demand-forecasting-for-inventory-replenishment-policy-optimization\\data\\processed\\subset_long.parquet",
+    "sha256": "3324375dc69ef1594b6818adc18131190a84c9b493ce7ae531955c9536c571f3"
+  },
+  "model_config": {
+    "lookback_days": 28,
+    "horizon": 28,
+    "quantiles": [
+      0.05,
+      0.5,
+      0.9,
+      0.95
+    ],
+    "hidden_size": 64,
+    "num_layers": 1,
+    "embedding_dim": 8,
+    "decoder_hidden_size": 64,
+    "dropout": 0.0
+  },
+  "windows": {
+    "lookback_days": 28,
+    "horizon": 28,
+    "origin_stride": 28,
+    "batch_size": 256,
+    "seed": 29
+  },
+  "split": {
+    "first_day": 1,
+    "train_end": 1605,
+    "valid_end": 1773,
+    "last_day": 1941,
+    "horizon": 28,
+    "closed_month": 12,
+    "closed_day": 25
+  },
+  "features": {
+    "lags": [
+      7,
+      14,
+      28
+    ],
+    "rolling_windows": [
+      7,
+      28
+    ],
+    "closed_month": 12,
+    "closed_day": 25
+  },
+  "input_schema": {
+    "history": [
+      "scaled_sales",
+      "relative_price",
+      "weekday_sin",
+      "weekday_cos",
+      "month_sin",
+      "month_cos",
+      "day_of_month_fraction",
+      "year_offset",
+      "snap",
+      "has_event",
+      "is_closed"
+    ],
+    "calendar": [
+      "weekday_sin",
+      "weekday_cos",
+      "month_sin",
+      "month_cos",
+      "day_of_month_fraction",
+      "year_offset",
+      "snap",
+      "has_event",
+      "is_closed"
+    ],
+    "events": [
+      "event_name_1",
+      "event_type_1",
+      "event_name_2",
+      "event_type_2"
+    ],
+    "static": [
+      "item_id",
+      "dept_id",
+      "store_id",
+      "state_id"
+    ]
+  },
+  "parameter_count": 32740,
+  "train_batch_shape": [
+    256,
+    28,
+    4
+  ],
+  "prediction_batch_shapes": [
+    [
+      256,
+      28,
+      4
+    ],
+    [
+      41,
+      28,
+      4
+    ]
+  ],
+  "train_batch_samples": 256,
+  "prediction_samples": 297,
+  "train_batch_pinball_before_step": 2.4717941284179688,
+  "train_batch_pinball_after_step": 2.28574538230896,
+  "gradient_l2_norm": 4.134720802307129,
+  "gradient_check_passed": true,
+  "parameter_update_passed": true,
+  "future_perturbation_passed": true,
+  "checkpoint_reload_passed": true,
+  "checkpoint_sha256": "3e6bf06548c73dcf4d9364cec1d13d89ae72dd3a7589b88fb79570d97a4e41ef",
+  "output_units": "raw daily sales",
+  "clipping": "max(raw, 0); no quantile sorting",
+  "validation_scored": false,
+  "test_evaluated": false,
+  "mlflow_run_created": false,
+  "libraries": {
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.4",
+    "pandas": "2.3.3"
+  },
+  "code_sha256": {
+    "src/forecast/gru_model.py": "3e77b694f840c807a9571b426b47cdc24ff316eb0e3b696df2efdb367bda8d65",
+    "src/forecast/check_gru.py": "cfd8aea61cd42caa5da4fc19cdca2c7409f01d19747aa7dae92172981f664966",
+    "src/data/torch_windows.py": "6c8fd06d51165c09a7f5a42ee711b5dba7162ab847fc316cbb550eff63fb6fc7",
+    "src/data/direct_features.py": "c9388ffd40a880e8d059fc5e631f55331d3a13c7b8a37688b1763066d8345c3a",
+    "src/data/features.py": "a04f05cb5f49792a25ed57377aaea78e4a855e91f15895bc2efe006b98150ba9",
+    "src/data/split.py": "19f2a956834b09b2db052c573457389a461d16251542725d5679342df2e6ab81",
+    "configs/gru.toml": "01da41c924997a644348ce807958e511fa1a03a875dec9709beb429493637946",
+    "configs/torch_windows.toml": "8f9a50724ff934ff613d39e9500f7a9f55277af4e704e9562503a7f388e008aa",
+    "configs/quantiles.toml": "00385f5c9cacfe1fdd0289996da39edafb2489c8b1613449de35570b22e31603",
+    "configs/features.toml": "810327bb24f91256c20e66b4740f87792c99eb108e899e55cc451309f02efa9a",
+    "configs/split.toml": "b7b674d7c876419998a11fe70e944ad54552bf9e02cc0c3f875a05031e14b404"
+  }
+}
