@@ -12,6 +12,7 @@ trước khi tiếp tục phát triển. PyTorch là ứng viên cải thiện c
 - [Giả định và quyết định](docs/assumptions.md).
 - [Tiến độ kỹ thuật tuần 6](docs/week6_costs_and_policies.md).
 - [Báo cáo chi phí sơ bộ tuần 6](reports/week6_inventory_costs.md).
+- [Tuần 7: học và thử PyTorch](docs/week7_pytorch.md).
 
 Tuần 1–6 đã hoàn thành. Luồng demo Streamlit và hướng dẫn chạy sản phẩm
 đầy đủ thuộc phần triển khai tiếp theo; xem các tiêu chí nghiệm thu

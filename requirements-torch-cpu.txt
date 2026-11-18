@@ -1,0 +1,9 @@
+# Optional week 7 CPU dependencies; install the project's base requirements first.
+# Versions resolved from the official PyTorch CPU index on 2026-11-18.
+--index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0+cpu
+filelock==4.2.4
+mpmath==1.3.0
+networkx==3.7
+setuptools==78.1.0
+sympy==1.14.0
