@@ -1249,3 +1249,46 @@ trạng thái kiểm tra ở [tài liệu tuần 5](week5_simulation.md).
   một cảnh báo MLflow. Mục 5 đã xác nhận.
 
 [Ghi MLflow, nguồn, receipt và lệnh mở giao diện](week7_mlflow.md)
+
+## 45. So sánh GRU và LightGBM trên validation (Tuần 7, mục 6)
+
+- [Giao thức chốt trước chạy] Ghim GRU nguồn sinh viên mục 4/MLflow
+  mục 5 và LightGBM phân vị validation `6677b9628294457fb1a3df04056875d1`.
+  Cùng 297 chuỗi, sáu cửa sổ 28 ngày d_1606–d_1773, bốn mức phân vị;
+  giữ raw/clipped và hàm chấm tuần 4. Chấm lại nguồn LightGBM phải
+  khớp bảng cũ trước khi refit; không huấn luyện lại nguồn LightGBM.
+- [Quy tắc thông tin] Cửa sổ đầu dùng lại mô hình/dự báo đã chọn.
+  Năm cửa sổ sau khởi tạo từ đầu, học 25 epoch cố định từ kết quả chọn
+  mục 4; chỉ nhãn tới mốc dự báo vào gradient. Học lại danh sách nhóm
+  trên lịch sử tới mốc, không chọn lại epoch bằng nhãn cửa sổ hiện tại.
+- [Tổng hợp] Metric từng chuỗi/cửa sổ → trung bình cửa sổ trong chuỗi
+  → trung bình/trung vị qua chuỗi. MAE tính cho q50, không thay bằng
+  regression tuần 3. Báo coverage cùng độ rộng có thứ tự và crossing;
+  giữ số chuỗi có metric xác định. Tỷ lệ so ghép cặp có mẫu số 0 là null.
+- [Giới hạn] Cửa sổ đầu đã dùng chọn epoch; bảng bỏ cửa sổ đầu vẫn là
+  validation, không phải test độc lập mới. Khác cách biểu diễn đặc
+  trưng, chưa tách riêng ảnh hưởng kiến trúc; chưa kiểm định ý nghĩa
+  thống kê. Chưa mô phỏng kho; không cộng phân vị ngày thành phân vị
+  tổng hoặc kết luận giảm chi phí ở cùng mức đáp ứng từ kết quả này.
+- [Đã kiểm tra cục bộ, chờ sinh viên] Run
+  `668679b468954582aaa1faa629d89962` FINISHED, 49.896 dự báo mỗi mô hình.
+  Clipped LightGBM → GRU: pinball trung bình 0,392214 → 0,394291
+  (+0,53%); MAE q50 1,408585 → 1,381887 (−1,90%); coverage q05–q95
+  94,8693% → 86,5380%; độ rộng 6,048985 → 6,240030 (+3,16%). Crossing
+  clipped 4,7539% → 3,1626%, nhưng raw 7,3192% → 11,8406%.
+- [Phạm vi cải thiện] GRU có MAE thấp hơn ở 97/297 chuỗi, pinball thấp
+  hơn ở 95/297; không mô tả cải thiện trung bình thành đa số chuỗi
+  hoặc ưu thế toàn diện. Chưa thay mô hình sản phẩm, chưa làm mục 7.
+- [Kiểm tra tái tạo] Điểm LightGBM khớp lịch sử, năm checkpoint mới
+  nạp lại dự báo đúng; 41 file có hash tải lại từ MLflow khớp cục bộ,
+  92 metric trung bình khớp CSV đọc round-trip. Hai hình đã xem kiểm
+  tra. Sáu tests mới trong bộ 497 passed (48,75 giây), Ruff đạt; hai
+  cảnh báo cũ MLflow/cache pytest. Chờ output trước commit mục 6.
+
+[Giao thức, số đo và lệnh xác nhận mục 6](week7_comparison.md)
+
+- [Đã xác nhận] Run sinh viên `e056668ca0924c7c95fb9001604a2dc7`
+  FINISHED; bảy bảng CSV và sáu checkpoint giống từng byte tham chiếu,
+  lịch sử chỉ khác thời gian. 24 file có hash đúng, 92 metric trung
+  bình MLflow khớp CSV. Sáu tests mới đạt (15,67 giây), toàn repo
+  497 passed (53,56 giây), một cảnh báo MLflow. Mục 6 đã xác nhận.

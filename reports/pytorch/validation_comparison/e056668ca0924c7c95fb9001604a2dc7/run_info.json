@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "status": "FINISHED",
+  "run_id": "e056668ca0924c7c95fb9001604a2dc7",
+  "effective_config": {
+    "model": {
+      "lookback_days": 28,
+      "horizon": 28,
+      "quantiles": [
+        0.05,
+        0.5,
+        0.9,
+        0.95
+      ],
+      "hidden_size": 64,
+      "num_layers": 1,
+      "embedding_dim": 8,
+      "decoder_hidden_size": 64,
+      "dropout": 0.0
+    },
+    "training": {
+      "max_epochs": 30,
+      "patience_epochs": 5,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0,
+      "gradient_clip_norm": 1.0,
+      "cpu_threads": 4
+    },
+    "windows": {
+      "lookback_days": 28,
+      "horizon": 28,
+      "origin_stride": 28,
+      "batch_size": 256,
+      "seed": 29
+    },
+    "features": {
+      "lags": [
+        7,
+        14,
+        28
+      ],
+      "rolling_windows": [
+        7,
+        28
+      ],
+      "closed_month": 12,
+      "closed_day": 25
+    },
+    "split": {
+      "first_day": 1,
+      "train_end": 1605,
+      "valid_end": 1773,
+      "last_day": 1941,
+      "horizon": 28,
+      "closed_month": 12,
+      "closed_day": 25
+    }
+  },
+  "fixed_epochs": 25,
+  "provenance": {
+    "gru_training_run_id": "0b35bc95916a47cbbd179cfc0ed20738",
+    "gru_import_run_id": "d450c1c171914e809d2b470d8fe87dbc",
+    "lightgbm_validation_run_id": "6677b9628294457fb1a3df04056875d1",
+    "gru_source_info_sha256": "f9fcd2efc8dc78c654b86bbb8f40e1d1f160b2e204546595bb24d2779b5fd592",
+    "gru_import_manifest_sha256": "6744438ac0b9ed331f39f621c296ce1976b12638dd1b272dddb58e17e08ef8a7",
+    "lightgbm_artifact_sha256": {
+      "effective_config.json": "56756089f24bcf8044eb124f87011d547fecdbf63ea506a42a17241032d9d67a",
+      "results/forecasts_valid.csv": "4f6df0ddab415f29f535431287ea882437a9cc170ab7ccd3ff707244a97c76eb",
+      "results/per_window_valid.csv": "8c0207ca901ad6a9dd36f9ac6b87d37e56710d912e1ed3079042147919e68b90",
+      "results/window_info_valid.csv": "826bc7bc17bdeb610b339d601bcb25ded642c398330b4a04621bfd63cc018356"
+    },
+    "lightgbm_effective_config": {
+      "quantiles": {
+        "quantiles": [
+          0.05,
+          0.5,
+          0.9,
+          0.95
+        ],
+        "origin_stride": 28,
+        "model_params": {
+          "objective": "quantile",
+          "n_estimators": 500,
+          "learning_rate": 0.05,
+          "num_leaves": 31,
+          "min_child_samples": 50,
+          "random_state": 29,
+          "n_jobs": 4,
+          "verbosity": -1
+        },
+        "experiment_name": "week4-quantile-forecasting"
+      },
+      "split": {
+        "first_day": 1,
+        "train_end": 1605,
+        "valid_end": 1773,
+        "last_day": 1941,
+        "horizon": 28,
+        "closed_month": 12,
+        "closed_day": 25
+      },
+      "features": {
+        "lags": [
+          7,
+          14,
+          28
+        ],
+        "rolling_windows": [
+          7,
+          28
+        ],
+        "closed_month": 12,
+        "closed_day": 25
+      }
+    }
+  },
+  "test_evaluated": false,
+  "first_window_reused_from_selection": true,
+  "n_series": 297,
+  "n_windows": 6,
+  "forecast_rows_per_model": 49896,
+  "lightgbm_archived_scores_match": true,
+  "checkpoint_reload_passed": true,
+  "artifact_sha256": {
+    "forecasts_valid.csv": "8b8ecb209caf95042ffde3083c7a8d39f3b8a18b7b4b17bd58db55f2d5a6d64b",
+    "forecast_comparison.png": "81537614c39bbf90da3e499f28f56de292b87ca8c82a7f9c31fb7cfae0528148",
+    "forecast_comparison.svg": "b80c9b6df6e7067d315da4b14b4e50ef0547de99f3c8cfe7c83f902c1270132d",
+    "paired.csv": "d5705d0f725a84b0c724a1ee3177e88694eb27f5c3232889cfe500973ac0441f",
+    "per_horizon.csv": "e56a5642356f71ebfe14ac6425b833a54a8292bf9579a058edc1573186e55876",
+    "per_series.csv": "5aec828d5607bf549a17457b5262c50a3fd4955255afb6a181b0001223c57c4f",
+    "per_window.csv": "4373b1a6551edf8f7de1af291272da326ad4a0eb4b749f437fb88d724a35767e",
+    "pinball_by_window.png": "84e96d3d12921d588b2d67c7d78a5d90232b913fe8caa814031546f27fd1457d",
+    "pinball_by_window.svg": "47f54d8125a82934b78ad2595c9533c2ca761cff50f369e2bde1cd2cf79bd168",
+    "report.html": "162b1f335462621f00f854caee23bcd734fa7a499ccd61b6f0fa79f991338324",
+    "summary.csv": "366eaf233f6780c152fe793ed3a4144d6bbe4b67d945a70c9058430150728444",
+    "summary_without_selection_window.csv": "d8c506fe3bf92a510fa25ba944e0cf7100e317842b325a9fe63a49775fa7219a",
+    "window_info.csv": "701990ba229c5a2fff13c55219cb8fe94b3baa361eb142bcd08e48550bae6475",
+    "models/window_1/model.pt": "2202146683cf43061c9938ab0539ab3c8571a8636e8d13147ea5053ec9d8afbf",
+    "models/window_2/model.pt": "1607398dc72b2df5ebc189aa834c47bbf1b6af90c098cd56e1e3b998eb61b091",
+    "models/window_2/train_history.csv": "f424bf963adb4e957dbad8b6591d006501da62c5e01a8cda02ed39aeb3b11f37",
+    "models/window_3/model.pt": "11549c3a5e61c844b8230712548f65832bca2da2b7b9eff268c432479fb90bbd",
+    "models/window_3/train_history.csv": "f158b58e6042ca2be5f334a061f6d2cec981f5e3413d27ed5166e0a0db737c2f",
+    "models/window_4/model.pt": "c377271407db0da90ccc3cbafe4e64e1e68a9acd6036d079402ee161cfae07fd",
+    "models/window_4/train_history.csv": "ce85cfc7a458a313226fa3019b2a076f28ec6cb4785cd18d392a6f54df0bf73c",
+    "models/window_5/model.pt": "e23623b449cc397baa483c2ce3e80de568601499c7f6c40dba13321d4f522783",
+    "models/window_5/train_history.csv": "2547b709a1d7c23964ec56bb23fc8965a2bf972abddfbde76b906b2170cb5f8b",
+    "models/window_6/model.pt": "ea8221d0ef7f97d72cad47289f990ec9854a6ca9ee7098ce9b5692eccc2ab348",
+    "models/window_6/train_history.csv": "cb6750b28902cc6e3505df6aeeac72e7a84b2eeed5fc9bdfab7ec6d115ccd982"
+  }
+}

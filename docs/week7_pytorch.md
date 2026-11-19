@@ -40,7 +40,10 @@ thiểu tuần 8, test tồn kho chính sau đóng băng ở tuần 10.
    khớp tham chiếu, 475 tests đạt. Xem [giao thức mục 4](week7_training.md).
 5. **Đã xác nhận:** run MLflow sinh viên FINISHED, source/metrics khớp,
    491 tests đạt. Xem [mục 5](week7_mlflow.md).
-6. Chưa làm: so với LightGBM cùng khóa dự báo, horizon và cách gộp điểm.
+6. **Đã xác nhận:** so GRU với LightGBM trên sáu cửa sổ validation;
+   run sinh viên khớp tham chiếu, 497 tests đạt. GRU giảm MAE
+   trung bình nhưng pinball hơi cao hơn, coverage dưới 90%; chưa có
+   ưu thế toàn diện. Xem [mục 6](week7_comparison.md).
 7. Chưa làm: nhận xét, chi phí vận hành và quyết định đầu tư/tích hợp.
 
 Sau mỗi mục có code: kiểm tra cục bộ → gửi lệnh cho sinh viên → chờ

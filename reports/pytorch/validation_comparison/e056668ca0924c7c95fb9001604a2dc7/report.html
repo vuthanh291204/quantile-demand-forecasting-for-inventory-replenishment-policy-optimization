@@ -1,0 +1,184 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>So sánh dự báo GRU và LightGBM</title>
+<style>body{font-family:Arial,sans-serif;max-width:1150px;margin:30px auto;line-height:1.55;padding:0 20px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #ddd;padding:7px;text-align:right}th:first-child,td:first-child{text-align:left}img{width:100%;height:auto}small{color:#555}</style>
+<h1>So sánh dự báo phân vị ngày: GRU và LightGBM</h1>
+<p>297 chuỗi, 6 cửa sổ validation, d_1606–d_1773.
+Mỗi metric tính từng chuỗi/cửa sổ, trung bình đều qua cửa sổ rồi qua chuỗi.</p>
+<p><strong>Cửa sổ đầu đã dùng chọn số epoch GRU.</strong> Đây chưa phải đánh giá test độc lập.
+GRU giữ số epoch đã chọn cho các lần refit sau; không chọn lại bằng nhãn tương lai từng cửa sổ.</p>
+<img src="forecast_comparison.png" alt="Pinball, MAE của q50, coverage và độ rộng khoảng trên validation">
+<img src="pinball_by_window.png" alt="Pinball theo cửa sổ validation">
+<h2>clipped: trung bình / trung vị qua chuỗi</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>model</th>
+      <th>metric</th>
+      <th>mean</th>
+      <th>median</th>
+      <th>n_series_defined</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>lightgbm_quantile</td>
+      <td>interval90_coverage</td>
+      <td>0.948693</td>
+      <td>0.952381</td>
+      <td>297</td>
+    </tr>
+    <tr>
+      <td>lightgbm_quantile</td>
+      <td>interval90_mean_width_ordered</td>
+      <td>6.048985</td>
+      <td>3.442369</td>
+      <td>297</td>
+    </tr>
+    <tr>
+      <td>lightgbm_quantile</td>
+      <td>crossing_rate</td>
+      <td>0.047539</td>
+      <td>0.005952</td>
+      <td>297</td>
+    </tr>
+    <tr>
+      <td>lightgbm_quantile</td>
+      <td>mae_q50</td>
+      <td>1.408585</td>
+      <td>0.899132</td>
+      <td>297</td>
+    </tr>
+    <tr>
+      <td>lightgbm_quantile</td>
+      <td>pinball_mean</td>
+      <td>0.392214</td>
+      <td>0.254746</td>
+      <td>297</td>
+    </tr>
+    <tr>
+      <td>gru_quantile</td>
+      <td>interval90_coverage</td>
+      <td>0.865380</td>
+      <td>0.869048</td>
+      <td>297</td>
+    </tr>
+    <tr>
+      <td>gru_quantile</td>
+      <td>interval90_mean_width_ordered</td>
+      <td>6.240030</td>
+      <td>3.547090</td>
+      <td>297</td>
+    </tr>
+    <tr>
+      <td>gru_quantile</td>
+      <td>crossing_rate</td>
+      <td>0.031626</td>
+      <td>0.000000</td>
+      <td>297</td>
+    </tr>
+    <tr>
+      <td>gru_quantile</td>
+      <td>mae_q50</td>
+      <td>1.381887</td>
+      <td>0.911400</td>
+      <td>297</td>
+    </tr>
+    <tr>
+      <td>gru_quantile</td>
+      <td>pinball_mean</td>
+      <td>0.394291</td>
+      <td>0.255260</td>
+      <td>297</td>
+    </tr>
+  </tbody>
+</table><h2>raw: trung bình / trung vị qua chuỗi</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>model</th>
+      <th>metric</th>
+      <th>mean</th>
+      <th>median</th>
+      <th>n_series_defined</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>lightgbm_quantile</td>
+      <td>interval90_coverage</td>
+      <td>0.947731</td>
+      <td>0.952381</td>
+      <td>297</td>
+    </tr>
+    <tr>
+      <td>lightgbm_quantile</td>
+      <td>interval90_mean_width_ordered</td>
+      <td>6.049435</td>
+      <td>3.442369</td>
+      <td>297</td>
+    </tr>
+    <tr>
+      <td>lightgbm_quantile</td>
+      <td>crossing_rate</td>
+      <td>0.073192</td>
+      <td>0.011905</td>
+      <td>297</td>
+    </tr>
+    <tr>
+      <td>lightgbm_quantile</td>
+      <td>mae_q50</td>
+      <td>1.409535</td>
+      <td>0.900553</td>
+      <td>297</td>
+    </tr>
+    <tr>
+      <td>lightgbm_quantile</td>
+      <td>pinball_mean</td>
+      <td>0.392364</td>
+      <td>0.254746</td>
+      <td>297</td>
+    </tr>
+    <tr>
+      <td>gru_quantile</td>
+      <td>interval90_coverage</td>
+      <td>0.865380</td>
+      <td>0.869048</td>
+      <td>297</td>
+    </tr>
+    <tr>
+      <td>gru_quantile</td>
+      <td>interval90_mean_width_ordered</td>
+      <td>6.275841</td>
+      <td>3.575237</td>
+      <td>297</td>
+    </tr>
+    <tr>
+      <td>gru_quantile</td>
+      <td>crossing_rate</td>
+      <td>0.118406</td>
+      <td>0.023810</td>
+      <td>297</td>
+    </tr>
+    <tr>
+      <td>gru_quantile</td>
+      <td>mae_q50</td>
+      <td>1.387610</td>
+      <td>0.911400</td>
+      <td>297</td>
+    </tr>
+    <tr>
+      <td>gru_quantile</td>
+      <td>pinball_mean</td>
+      <td>0.395454</td>
+      <td>0.255549</td>
+      <td>297</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Cách đọc và giới hạn</h2><p>Pinball và MAE thấp hơn là tốt hơn. Các cột coverage/crossing là tỷ lệ 0–1;
+chỉ biểu đồ coverage đổi sang %. Coverage cần xem cùng độ rộng: cao hơn mức danh nghĩa 90% chưa tự động tốt hơn.
+Độ rộng chỉ tính trên khoảng có thứ tự đúng; CSV lưu cả số chuỗi/quan sát xác định.</p>
+<p>MAE là sai số của q50, không phải LightGBM regression tuần 3. Hai pipeline khác cách biểu diễn đặc trưng.
+Chưa có kiểm định ý nghĩa thống kê; các chuỗi/cửa sổ không độc lập. Chưa chạy mô phỏng kho hoặc kết luận tiết kiệm chi phí.
+Các phân vị ngày không được cộng để coi là phân vị tổng nhiều ngày.</p>
+<p><a href="summary.csv">Bảng tổng hợp CSV</a> · <a href="paired.csv">So ghép cặp từng chuỗi</a> ·
+<a href="summary_without_selection_window.csv">Chẩn đoán bỏ cửa sổ đầu</a> · <a href="run_info.json">Nguồn/cấu hình</a></p>
+<small>gru_training_run_id: 0b35bc95916a47cbbd179cfc0ed20738<br>gru_import_run_id: d450c1c171914e809d2b470d8fe87dbc<br>lightgbm_validation_run_id: 6677b9628294457fb1a3df04056875d1</small></html>

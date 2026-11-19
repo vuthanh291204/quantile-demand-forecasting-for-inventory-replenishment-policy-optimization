@@ -126,5 +126,6 @@ và mọi metric tóm tắt giống nhau. Đủ 30 epoch/24 artifact. Kiểm th�
 `16 passed, 1 warning in 8.31s`, toàn repo
 `491 passed, 1 warning in 30.08s`; cảnh báo deprecation MLflow đã biết.
 Mục 5 được xác nhận; commit tiếng Anh trước khi làm mục 6.
+Commit mục 5: `b01d24b`, `Track archived GRU experiments in MLflow with verified artifacts`.
 
 API logging đối chiếu với [tài liệu MLflow](https://mlflow.org/docs/latest/ml/tracking/tracking-api/).

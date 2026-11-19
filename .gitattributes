@@ -1,3 +1,6 @@
 # Preserve archived bytes: run manifests verify SHA-256 across checkouts.
 reports/pytorch/training_first_window/** -text whitespace=cr-at-eol
 reports/pytorch/mlflow_import/** -text whitespace=cr-at-eol
+reports/pytorch/validation_comparison/** -text whitespace=cr-at-eol
+# Keep Matplotlib SVG bytes, including generated path whitespace, unchanged.
+reports/pytorch/validation_comparison/**/*.svg -whitespace

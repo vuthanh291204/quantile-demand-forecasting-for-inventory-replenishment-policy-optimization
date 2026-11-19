@@ -1,0 +1,21 @@
+{
+  "capture_method": "QA_during_running_validation_backtest",
+  "files_sha256": {
+    "src/evaluation/backtest_gru.py": "bfe425f6409d16f2a7a5ae088d5e58a37a384da88492bab5db8c5e754c3acd9a",
+    "src/evaluation/gru_comparison.py": "ff90c5cc6c8ed522b6e60b674aa7a0ac901eb28e744f1635e585b7ef4e5d1264",
+    "src/evaluation/gru_comparison_report.py": "6c342726577a99d1db2a98535f13df68a5da9e8db7382714ce6d864a6f389226",
+    "src/evaluation/backtest_quantiles.py": "dd2fc7181fca44328339f9462b26de4efa6a45e410a2e3e008f6f1cfdfb1161e",
+    "src/evaluation/score_quantiles.py": "6faa49507968cabb36e609ad93ba884fe7eb3689e437fb29bd19e32633323bec",
+    "src/forecast/gru_model.py": "3e77b694f840c807a9571b426b47cdc24ff316eb0e3b696df2efdb367bda8d65",
+    "src/forecast/train_gru.py": "1c95b288df0f0142943a37ae048d54e97bb8c2563b6aec36aa0b893a144afbc1",
+    "src/evaluation/gru_validation.py": "3e558532cda1a5617f0a5d66510e5b54e9d2952277e9f054c12295d26cdcbb67",
+    "src/data/torch_windows.py": "6c8fd06d51165c09a7f5a42ee711b5dba7162ab847fc316cbb550eff63fb6fc7",
+    "src/data/direct_features.py": "c9388ffd40a880e8d059fc5e631f55331d3a13c7b8a37688b1763066d8345c3a",
+    "src/data/features.py": "a04f05cb5f49792a25ed57377aaea78e4a855e91f15895bc2efe006b98150ba9",
+    "src/data/split.py": "19f2a956834b09b2db052c573457389a461d16251542725d5679342df2e6ab81",
+    "src/evaluation/quantile_metrics.py": "677b4b722b4533d74514b11a1017d96f6cabd6e20de19738a194a81dd276b8dc",
+    "src/evaluation/metrics.py": "2df3691404002a53af4356aa06143c05fda37754ac28b6ec9a7f879132bcacd5",
+    "configs/gru_comparison.toml": "7755377d531b740dc8d82b35fba5580ae71942fc5680e6d3b9957785460baafe",
+    "requirements-lock.txt": "e70a7aee601e791c534691a166cd3e2c1de9868357be03330624fe6934cd0d37"
+  }
+}
