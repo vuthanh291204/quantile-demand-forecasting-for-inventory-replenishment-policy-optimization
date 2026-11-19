@@ -1292,3 +1292,40 @@ trạng thái kiểm tra ở [tài liệu tuần 5](week5_simulation.md).
   lịch sử chỉ khác thời gian. 24 file có hash đúng, 92 metric trung
   bình MLflow khớp CSV. Sáu tests mới đạt (15,67 giây), toàn repo
   497 passed (53,56 giây), một cảnh báo MLflow. Mục 6 đã xác nhận.
+
+## 46. Nhận xét PyTorch và bàn giao sản phẩm (Tuần 7, mục 7)
+
+- [Quyết định hiện tại] Giữ LightGBM cho demo ban đầu tuần 8; GRU là
+  ứng viên cải tiến, chưa thay backend đặt hàng. MAE trung bình giảm
+  chưa bù cho pinball/coverage và chưa có tác động chi phí được đo.
+  GRU hiện xuất phân vị ngày, chưa có adapter phân vị tổng cho chính sách.
+- [Chẩn đoán đã đo, không sửa lịch sử] Run sinh viên mục 6 có 49.896
+  quan sát mỗi mô hình, 24.802 nhu cầu 0. GRU có 4.405 quan sát dưới
+  q05, trong đó 4.401 nhu cầu 0; 2.312 vượt q95, không đảo q05/q95.
+  LightGBM có q05 clipped bằng 0, không quan sát dưới q05, 2.560 vượt
+  q95. Ưu tiên kiểm tra cận dưới; chưa chứng minh nguyên nhân kiến trúc.
+- [Đầu tư tiếp] Đề xuất thí nghiệm xử lý cận dưới cho dữ liệu nhiều 0
+  sau demo tối thiểu, rồi cân nhắc thứ tự phân vị; chưa thực hiện và
+  không hứa mức tăng. Đổi từng yếu tố, chốt ngân sách trước chạy, tạo
+  run mới, chọn bằng validation. Tích hợp cần đo cả chất lượng phân vị,
+  chi phí–đáp ứng và khả năng vận hành, không chỉ một metric dự báo.
+- [Vận hành đã đo] Năm refit sinh viên tổng 567,02 giây phần học,
+  chuẩn bị mẫu 31,15 giây; dự báo 0,052–0,096 giây/lần cho 297×28.
+  Không gồm toàn luồng UI/nạp/tạo Dataset; không so tốc độ LightGBM
+  từ thời gian đọc dự báo lưu. Chưa đo chi phí phần cứng/điện/giờ làm.
+- [Bàn giao] Quyết định cuối ngày t, xét tồn hiện có và hàng đang về;
+  đơn mới đến t+L. L=3, cover 1/3/7 và kỳ tổng 3/4/6/10 là phạm vi
+  artifact hiện có, không phải khả năng hỗ trợ mọi kịch bản. Giao mốc
+  dự báo ngày/tổng cho demo ban đầu là d_1633/1661/1689/1717/1745.
+- [Tránh dùng tương lai] Replay cấu hình được chọn bằng cả validation
+  phải ghi đúng tính chất nghiên cứu, không làm khuyến nghị tại ngày
+  quá khứ. Luồng đề xuất dùng cấu hình đã cho/đóng băng và thông tin
+  tới mốc; bộ mô phỏng mới dùng nhu cầu sau mốc để chấm. Không huấn
+  luyện trong UI, không cộng phân vị ngày hoặc suy fill rate từ q95.
+- [Hoàn tất theo yêu cầu sinh viên] Ngày 19/11/2026, mục 7 được hoàn
+  thiện/commit không hỏi lại. Chỉ thêm nhận xét/bằng chứng và đặc tả
+  tuần 8, không thay code dự báo hay chạy test dữ liệu. Tuần 7 hoàn
+  tất; demo, ghép mức đáp ứng thực tế và test tồn kho còn ở tuần sau.
+
+[Báo cáo tuần 7](../reports/week7_pytorch.md),
+[đặc tả bàn giao tuần 8](week8_handoff.md).

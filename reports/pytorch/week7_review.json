@@ -1,0 +1,902 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-11-19",
+  "review_kind": "read_only_validation_diagnostics",
+  "source_run_id": "e056668ca0924c7c95fb9001604a2dc7",
+  "test_evaluated": false,
+  "validation_days": [
+    1606,
+    1773
+  ],
+  "aggregation": "mean_windows_within_series_then_macro_mean; observation counts are additional diagnostics",
+  "source_sha256": {
+    "reports/pytorch/validation_comparison/e056668ca0924c7c95fb9001604a2dc7/run_info.json": "ab0c944be0690e29ecd6b790b236fedec545f29c9737fca9ff88e5bf1aec9790",
+    "reports/pytorch/validation_comparison/e056668ca0924c7c95fb9001604a2dc7/summary.csv": "366eaf233f6780c152fe793ed3a4144d6bbe4b67d945a70c9058430150728444",
+    "reports/pytorch/validation_comparison/e056668ca0924c7c95fb9001604a2dc7/per_window.csv": "4373b1a6551edf8f7de1af291272da326ad4a0eb4b749f437fb88d724a35767e",
+    "reports/pytorch/validation_comparison/e056668ca0924c7c95fb9001604a2dc7/forecasts_valid.csv": "8b8ecb209caf95042ffde3083c7a8d39f3b8a18b7b4b17bd58db55f2d5a6d64b",
+    "reports/pytorch/validation_comparison/e056668ca0924c7c95fb9001604a2dc7/paired.csv": "d5705d0f725a84b0c724a1ee3177e88694eb27f5c3232889cfe500973ac0441f",
+    "reports/pytorch/validation_comparison/e056668ca0924c7c95fb9001604a2dc7/window_info.csv": "701990ba229c5a2fff13c55219cb8fe94b3baa361eb142bcd08e48550bae6475",
+    "D:/Documents/quantile-demand-forecasting-for-inventory-replenishment-policy-optimization/data/processed/subset_long.parquet": "3324375dc69ef1594b6818adc18131190a84c9b493ce7ae531955c9536c571f3"
+  },
+  "interval_count_definitions": {
+    "below_q05": "sales < q05 (clipped)",
+    "above_q95": "sales > q95 (clipped)",
+    "below_q05_and_zero_sales": "sales == 0 and sales < q05 (clipped)",
+    "invalid_endpoints": "q05 > q95 (clipped)"
+  },
+  "interval_counts": [
+    {
+      "model": "gru_quantile",
+      "observations": 49896,
+      "zero_sales": 24802,
+      "below_q05": 4405,
+      "below_q05_and_zero_sales": 4401,
+      "above_q95": 2312,
+      "invalid_endpoints": 0,
+      "q05_positive": 12986
+    },
+    {
+      "model": "lightgbm_quantile",
+      "observations": 49896,
+      "zero_sales": 24802,
+      "below_q05": 0,
+      "below_q05_and_zero_sales": 0,
+      "above_q95": 2560,
+      "invalid_endpoints": 0,
+      "q05_positive": 0
+    }
+  ],
+  "paired_series_counts_clipped": [
+    {
+      "metric": "mae_q50",
+      "gru_lower": 97,
+      "equal": 0,
+      "gru_higher": 200
+    },
+    {
+      "metric": "pinball_mean",
+      "gru_lower": 95,
+      "equal": 0,
+      "gru_higher": 202
+    }
+  ],
+  "summary": [
+    {
+      "variant": "clipped",
+      "metric": "interval90_coverage",
+      "mean": 0.9486932820266154,
+      "median": 0.9523809523809524,
+      "n_series_defined": 297,
+      "model": "lightgbm_quantile"
+    },
+    {
+      "variant": "clipped",
+      "metric": "interval90_below_rate",
+      "mean": 0.0,
+      "median": 0.0,
+      "n_series_defined": 297,
+      "model": "lightgbm_quantile"
+    },
+    {
+      "variant": "clipped",
+      "metric": "interval90_above_rate",
+      "mean": 0.05130671797338464,
+      "median": 0.047619047619047616,
+      "n_series_defined": 297,
+      "model": "lightgbm_quantile"
+    },
+    {
+      "variant": "clipped",
+      "metric": "interval90_invalid_rate",
+      "mean": 0.0,
+      "median": 0.0,
+      "n_series_defined": 297,
+      "model": "lightgbm_quantile"
+    },
+    {
+      "variant": "clipped",
+      "metric": "interval90_mean_width_ordered",
+      "mean": 6.048985047760139,
+      "median": 3.4423693077206927,
+      "n_series_defined": 297,
+      "model": "lightgbm_quantile"
+    },
+    {
+      "variant": "clipped",
+      "metric": "pinball_q05",
+      "mean": 0.11342191758858426,
+      "median": 0.0511904761904762,
+      "n_series_defined": 297,
+      "model": "lightgbm_quantile"
+    },
+    {
+      "variant": "clipped",
+      "metric": "coverage_le_q05",
+      "mean": 0.4970739137405804,
+      "median": 0.5,
+      "n_series_defined": 297,
+      "model": "lightgbm_quantile"
+    },
+    {
+      "variant": "clipped",
+      "metric": "coverage_lt_q05",
+      "mean": 0.0,
+      "median": 0.0,
+      "n_series_defined": 297,
+      "model": "lightgbm_quantile"
+    },
+    {
+      "variant": "clipped",
+      "metric": "pinball_q50",
+      "mean": 0.7042925540195419,
+      "median": 0.44956586644526414,
+      "n_series_defined": 297,
+      "model": "lightgbm_quantile"
+    },
+    {
+      "variant": "clipped",
+      "metric": "coverage_le_q50",
+      "mean": 0.6194684944684945,
+      "median": 0.5952380952380952,
+      "n_series_defined": 297,
+      "model": "lightgbm_quantile"
+    },
+    {
+      "variant": "clipped",
+      "metric": "coverage_lt_q50",
+      "mean": 0.600949975949976,
+      "median": 0.5654761904761905,
+      "n_series_defined": 297,
+      "model": "lightgbm_quantile"
+    },
+    {
+      "variant": "clipped",
+      "metric": "pinball_q90",
+      "mean": 0.4551996703092724,
+      "median": 0.29926296256154034,
+      "n_series_defined": 297,
+      "model": "lightgbm_quantile"
+    },
+    {
+      "variant": "clipped",
+      "metric": "coverage_le_q90",
+      "mean": 0.9051026134359467,
+      "median": 0.9047619047619048,
+      "n_series_defined": 297,
+      "model": "lightgbm_quantile"
+    },
+    {
+      "variant": "clipped",
+      "metric": "coverage_lt_q90",
+      "mean": 0.9008337341670675,
+      "median": 0.9047619047619048,
+      "n_series_defined": 297,
+      "model": "lightgbm_quantile"
+    },
+    {
+      "variant": "clipped",
+      "metric": "pinball_q95",
+      "mean": 0.2959398947738818,
+      "median": 0.2004630378136946,
+      "n_series_defined": 297,
+      "model": "lightgbm_quantile"
+    },
+    {
+      "variant": "clipped",
+      "metric": "coverage_le_q95",
+      "mean": 0.9486932820266154,
+      "median": 0.9523809523809524,
+      "n_series_defined": 297,
+      "model": "lightgbm_quantile"
+    },
+    {
+      "variant": "clipped",
+      "metric": "coverage_lt_q95",
+      "mean": 0.9477312810646145,
+      "median": 0.9523809523809524,
+      "n_series_defined": 297,
+      "model": "lightgbm_quantile"
+    },
+    {
+      "variant": "clipped",
+      "metric": "crossing_rate",
+      "mean": 0.0475388808722142,
+      "median": 0.005952380952380952,
+      "n_series_defined": 297,
+      "model": "lightgbm_quantile"
+    },
+    {
+      "variant": "clipped",
+      "metric": "crossing_q05_gt_q50",
+      "mean": 0.0,
+      "median": 0.0,
+      "n_series_defined": 297,
+      "model": "lightgbm_quantile"
+    },
+    {
+      "variant": "clipped",
+      "metric": "crossing_q50_gt_q90",
+      "mean": 0.005050505050505051,
+      "median": 0.0,
+      "n_series_defined": 297,
+      "model": "lightgbm_quantile"
+    },
+    {
+      "variant": "clipped",
+      "metric": "crossing_q90_gt_q95",
+      "mean": 0.042488375821709154,
+      "median": 0.005952380952380952,
+      "n_series_defined": 297,
+      "model": "lightgbm_quantile"
+    },
+    {
+      "variant": "clipped",
+      "metric": "mae_q50",
+      "mean": 1.4085851080390839,
+      "median": 0.8991317328905283,
+      "n_series_defined": 297,
+      "model": "lightgbm_quantile"
+    },
+    {
+      "variant": "clipped",
+      "metric": "pinball_mean",
+      "mean": 0.3922135091728201,
+      "median": 0.25474613937677243,
+      "n_series_defined": 297,
+      "model": "lightgbm_quantile"
+    },
+    {
+      "variant": "raw",
+      "metric": "interval90_coverage",
+      "mean": 0.9477312810646145,
+      "median": 0.9523809523809524,
+      "n_series_defined": 297,
+      "model": "lightgbm_quantile"
+    },
+    {
+      "variant": "raw",
+      "metric": "interval90_below_rate",
+      "mean": 0.0,
+      "median": 0.0,
+      "n_series_defined": 297,
+      "model": "lightgbm_quantile"
+    },
+    {
+      "variant": "raw",
+      "metric": "interval90_above_rate",
+      "mean": 0.05114638447971781,
+      "median": 0.047619047619047616,
+      "n_series_defined": 297,
+      "model": "lightgbm_quantile"
+    },
+    {
+      "variant": "raw",
+      "metric": "interval90_invalid_rate",
+      "mean": 0.0011223344556677889,
+      "median": 0.0,
+      "n_series_defined": 297,
+      "model": "lightgbm_quantile"
+    },
+    {
+      "variant": "raw",
+      "metric": "interval90_mean_width_ordered",
+      "mean": 6.049435092804279,
+      "median": 3.4423693077206927,
+      "n_series_defined": 297,
+      "model": "lightgbm_quantile"
+    },
+    {
+      "variant": "raw",
+      "metric": "pinball_q05",
+      "mean": 0.11342191758858426,
+      "median": 0.0511904761904762,
+      "n_series_defined": 297,
+      "model": "lightgbm_quantile"
+    },
+    {
+      "variant": "raw",
+      "metric": "coverage_le_q05",
+      "mean": 0.4970739137405804,
+      "median": 0.5,
+      "n_series_defined": 297,
+      "model": "lightgbm_quantile"
+    },
+    {
+      "variant": "raw",
+      "metric": "coverage_lt_q05",
+      "mean": 0.0,
+      "median": 0.0,
+      "n_series_defined": 297,
+      "model": "lightgbm_quantile"
+    },
+    {
+      "variant": "raw",
+      "metric": "pinball_q50",
+      "mean": 0.704767410743086,
+      "median": 0.4502765588950172,
+      "n_series_defined": 297,
+      "model": "lightgbm_quantile"
+    },
+    {
+      "variant": "raw",
+      "metric": "coverage_le_q50",
+      "mean": 0.600949975949976,
+      "median": 0.5654761904761905,
+      "n_series_defined": 297,
+      "model": "lightgbm_quantile"
+    },
+    {
+      "variant": "raw",
+      "metric": "coverage_lt_q50",
+      "mean": 0.600949975949976,
+      "median": 0.5654761904761905,
+      "n_series_defined": 297,
+      "model": "lightgbm_quantile"
+    },
+    {
+      "variant": "raw",
+      "metric": "pinball_q90",
+      "mean": 0.4553101784000863,
+      "median": 0.29926296256154034,
+      "n_series_defined": 297,
+      "model": "lightgbm_quantile"
+    },
+    {
+      "variant": "raw",
+      "metric": "coverage_le_q90",
+      "mean": 0.9008337341670675,
+      "median": 0.9047619047619048,
+      "n_series_defined": 297,
+      "model": "lightgbm_quantile"
+    },
+    {
+      "variant": "raw",
+      "metric": "coverage_lt_q90",
+      "mean": 0.9008337341670675,
+      "median": 0.9047619047619048,
+      "n_series_defined": 297,
+      "model": "lightgbm_quantile"
+    },
+    {
+      "variant": "raw",
+      "metric": "pinball_q95",
+      "mean": 0.29595754949544795,
+      "median": 0.2004630378136946,
+      "n_series_defined": 297,
+      "model": "lightgbm_quantile"
+    },
+    {
+      "variant": "raw",
+      "metric": "coverage_le_q95",
+      "mean": 0.9477312810646145,
+      "median": 0.9523809523809524,
+      "n_series_defined": 297,
+      "model": "lightgbm_quantile"
+    },
+    {
+      "variant": "raw",
+      "metric": "coverage_lt_q95",
+      "mean": 0.9477312810646145,
+      "median": 0.9523809523809524,
+      "n_series_defined": 297,
+      "model": "lightgbm_quantile"
+    },
+    {
+      "variant": "raw",
+      "metric": "crossing_rate",
+      "mean": 0.07319223985890651,
+      "median": 0.011904761904761904,
+      "n_series_defined": 297,
+      "model": "lightgbm_quantile"
+    },
+    {
+      "variant": "raw",
+      "metric": "crossing_q05_gt_q50",
+      "mean": 0.02577360910694244,
+      "median": 0.0,
+      "n_series_defined": 297,
+      "model": "lightgbm_quantile"
+    },
+    {
+      "variant": "raw",
+      "metric": "crossing_q50_gt_q90",
+      "mean": 0.005050505050505051,
+      "median": 0.0,
+      "n_series_defined": 297,
+      "model": "lightgbm_quantile"
+    },
+    {
+      "variant": "raw",
+      "metric": "crossing_q90_gt_q95",
+      "mean": 0.04252845919512586,
+      "median": 0.005952380952380952,
+      "n_series_defined": 297,
+      "model": "lightgbm_quantile"
+    },
+    {
+      "variant": "raw",
+      "metric": "mae_q50",
+      "mean": 1.409534821486172,
+      "median": 0.9005531177900344,
+      "n_series_defined": 297,
+      "model": "lightgbm_quantile"
+    },
+    {
+      "variant": "raw",
+      "metric": "pinball_mean",
+      "mean": 0.39236426405680125,
+      "median": 0.25474613937677243,
+      "n_series_defined": 297,
+      "model": "lightgbm_quantile"
+    },
+    {
+      "variant": "clipped",
+      "metric": "interval90_coverage",
+      "mean": 0.8653799903799902,
+      "median": 0.8690476190476191,
+      "n_series_defined": 297,
+      "model": "gru_quantile"
+    },
+    {
+      "variant": "clipped",
+      "metric": "interval90_below_rate",
+      "mean": 0.08828362995029662,
+      "median": 0.08333333333333333,
+      "n_series_defined": 297,
+      "model": "gru_quantile"
+    },
+    {
+      "variant": "clipped",
+      "metric": "interval90_above_rate",
+      "mean": 0.046336379669713004,
+      "median": 0.041666666666666664,
+      "n_series_defined": 297,
+      "model": "gru_quantile"
+    },
+    {
+      "variant": "clipped",
+      "metric": "interval90_invalid_rate",
+      "mean": 0.0,
+      "median": 0.0,
+      "n_series_defined": 297,
+      "model": "gru_quantile"
+    },
+    {
+      "variant": "clipped",
+      "metric": "interval90_mean_width_ordered",
+      "mean": 6.240029719052148,
+      "median": 3.5470897242692963,
+      "n_series_defined": 297,
+      "model": "gru_quantile"
+    },
+    {
+      "variant": "clipped",
+      "metric": "pinball_q05",
+      "mean": 0.11414376292048663,
+      "median": 0.052465261374129026,
+      "n_series_defined": 297,
+      "model": "gru_quantile"
+    },
+    {
+      "variant": "clipped",
+      "metric": "coverage_le_q05",
+      "mean": 0.4971540804874139,
+      "median": 0.5,
+      "n_series_defined": 297,
+      "model": "gru_quantile"
+    },
+    {
+      "variant": "clipped",
+      "metric": "coverage_lt_q05",
+      "mean": 0.08828362995029662,
+      "median": 0.08333333333333333,
+      "n_series_defined": 297,
+      "model": "gru_quantile"
+    },
+    {
+      "variant": "clipped",
+      "metric": "pinball_q50",
+      "mean": 0.6909437125295704,
+      "median": 0.4556998172996654,
+      "n_series_defined": 297,
+      "model": "gru_quantile"
+    },
+    {
+      "variant": "clipped",
+      "metric": "coverage_le_q50",
+      "mean": 0.6109106942440277,
+      "median": 0.5714285714285715,
+      "n_series_defined": 297,
+      "model": "gru_quantile"
+    },
+    {
+      "variant": "clipped",
+      "metric": "coverage_lt_q50",
+      "mean": 0.4722422639089306,
+      "median": 0.4761904761904761,
+      "n_series_defined": 297,
+      "model": "gru_quantile"
+    },
+    {
+      "variant": "clipped",
+      "metric": "pinball_q90",
+      "mean": 0.45755020782866057,
+      "median": 0.3038522391446999,
+      "n_series_defined": 297,
+      "model": "gru_quantile"
+    },
+    {
+      "variant": "clipped",
+      "metric": "coverage_le_q90",
+      "mean": 0.9036195286195287,
+      "median": 0.9047619047619048,
+      "n_series_defined": 297,
+      "model": "gru_quantile"
+    },
+    {
+      "variant": "clipped",
+      "metric": "coverage_lt_q90",
+      "mean": 0.9035794452461119,
+      "median": 0.9047619047619048,
+      "n_series_defined": 297,
+      "model": "gru_quantile"
+    },
+    {
+      "variant": "clipped",
+      "metric": "pinball_q95",
+      "mean": 0.3145269463020645,
+      "median": 0.19860170228140706,
+      "n_series_defined": 297,
+      "model": "gru_quantile"
+    },
+    {
+      "variant": "clipped",
+      "metric": "coverage_le_q95",
+      "mean": 0.953663620330287,
+      "median": 0.9583333333333334,
+      "n_series_defined": 297,
+      "model": "gru_quantile"
+    },
+    {
+      "variant": "clipped",
+      "metric": "coverage_lt_q95",
+      "mean": 0.953663620330287,
+      "median": 0.9583333333333334,
+      "n_series_defined": 297,
+      "model": "gru_quantile"
+    },
+    {
+      "variant": "clipped",
+      "metric": "crossing_rate",
+      "mean": 0.031625781625781633,
+      "median": 0.0,
+      "n_series_defined": 297,
+      "model": "gru_quantile"
+    },
+    {
+      "variant": "clipped",
+      "metric": "crossing_q05_gt_q50",
+      "mean": 0.031485489818823154,
+      "median": 0.0,
+      "n_series_defined": 297,
+      "model": "gru_quantile"
+    },
+    {
+      "variant": "clipped",
+      "metric": "crossing_q50_gt_q90",
+      "mean": 0.00014029180695847364,
+      "median": 0.0,
+      "n_series_defined": 297,
+      "model": "gru_quantile"
+    },
+    {
+      "variant": "clipped",
+      "metric": "crossing_q90_gt_q95",
+      "mean": 0.0,
+      "median": 0.0,
+      "n_series_defined": 297,
+      "model": "gru_quantile"
+    },
+    {
+      "variant": "clipped",
+      "metric": "mae_q50",
+      "mean": 1.3818874250591409,
+      "median": 0.9113996345993308,
+      "n_series_defined": 297,
+      "model": "gru_quantile"
+    },
+    {
+      "variant": "clipped",
+      "metric": "pinball_mean",
+      "mean": 0.39429115739519555,
+      "median": 0.25525987669727673,
+      "n_series_defined": 297,
+      "model": "gru_quantile"
+    },
+    {
+      "variant": "raw",
+      "metric": "interval90_coverage",
+      "mean": 0.8653799903799902,
+      "median": 0.8690476190476191,
+      "n_series_defined": 297,
+      "model": "gru_quantile"
+    },
+    {
+      "variant": "raw",
+      "metric": "interval90_below_rate",
+      "mean": 0.08828362995029662,
+      "median": 0.08333333333333333,
+      "n_series_defined": 297,
+      "model": "gru_quantile"
+    },
+    {
+      "variant": "raw",
+      "metric": "interval90_above_rate",
+      "mean": 0.046336379669713004,
+      "median": 0.041666666666666664,
+      "n_series_defined": 297,
+      "model": "gru_quantile"
+    },
+    {
+      "variant": "raw",
+      "metric": "interval90_invalid_rate",
+      "mean": 0.0,
+      "median": 0.0,
+      "n_series_defined": 297,
+      "model": "gru_quantile"
+    },
+    {
+      "variant": "raw",
+      "metric": "interval90_mean_width_ordered",
+      "mean": 6.275841188292925,
+      "median": 3.575236521203589,
+      "n_series_defined": 297,
+      "model": "gru_quantile"
+    },
+    {
+      "variant": "raw",
+      "metric": "pinball_q05",
+      "mean": 0.11593433638252547,
+      "median": 0.05388525092521809,
+      "n_series_defined": 297,
+      "model": "gru_quantile"
+    },
+    {
+      "variant": "raw",
+      "metric": "coverage_le_q05",
+      "mean": 0.08828362995029662,
+      "median": 0.08333333333333333,
+      "n_series_defined": 297,
+      "model": "gru_quantile"
+    },
+    {
+      "variant": "raw",
+      "metric": "coverage_lt_q05",
+      "mean": 0.08828362995029662,
+      "median": 0.08333333333333333,
+      "n_series_defined": 297,
+      "model": "gru_quantile"
+    },
+    {
+      "variant": "raw",
+      "metric": "pinball_q50",
+      "mean": 0.6938049824381914,
+      "median": 0.4556998172996654,
+      "n_series_defined": 297,
+      "model": "gru_quantile"
+    },
+    {
+      "variant": "raw",
+      "metric": "coverage_le_q50",
+      "mean": 0.4722422639089306,
+      "median": 0.4761904761904761,
+      "n_series_defined": 297,
+      "model": "gru_quantile"
+    },
+    {
+      "variant": "raw",
+      "metric": "coverage_lt_q50",
+      "mean": 0.4722422639089306,
+      "median": 0.4761904761904761,
+      "n_series_defined": 297,
+      "model": "gru_quantile"
+    },
+    {
+      "variant": "raw",
+      "metric": "pinball_q90",
+      "mean": 0.45755075956377467,
+      "median": 0.3038522391446999,
+      "n_series_defined": 297,
+      "model": "gru_quantile"
+    },
+    {
+      "variant": "raw",
+      "metric": "coverage_le_q90",
+      "mean": 0.9035794452461119,
+      "median": 0.9047619047619048,
+      "n_series_defined": 297,
+      "model": "gru_quantile"
+    },
+    {
+      "variant": "raw",
+      "metric": "coverage_lt_q90",
+      "mean": 0.9035794452461119,
+      "median": 0.9047619047619048,
+      "n_series_defined": 297,
+      "model": "gru_quantile"
+    },
+    {
+      "variant": "raw",
+      "metric": "pinball_q95",
+      "mean": 0.3145269463020645,
+      "median": 0.19860170228140706,
+      "n_series_defined": 297,
+      "model": "gru_quantile"
+    },
+    {
+      "variant": "raw",
+      "metric": "coverage_le_q95",
+      "mean": 0.953663620330287,
+      "median": 0.9583333333333334,
+      "n_series_defined": 297,
+      "model": "gru_quantile"
+    },
+    {
+      "variant": "raw",
+      "metric": "coverage_lt_q95",
+      "mean": 0.953663620330287,
+      "median": 0.9583333333333334,
+      "n_series_defined": 297,
+      "model": "gru_quantile"
+    },
+    {
+      "variant": "raw",
+      "metric": "crossing_rate",
+      "mean": 0.11840628507295173,
+      "median": 0.023809523809523808,
+      "n_series_defined": 297,
+      "model": "gru_quantile"
+    },
+    {
+      "variant": "raw",
+      "metric": "crossing_q05_gt_q50",
+      "mean": 0.11826599326599327,
+      "median": 0.023809523809523808,
+      "n_series_defined": 297,
+      "model": "gru_quantile"
+    },
+    {
+      "variant": "raw",
+      "metric": "crossing_q50_gt_q90",
+      "mean": 0.00014029180695847364,
+      "median": 0.0,
+      "n_series_defined": 297,
+      "model": "gru_quantile"
+    },
+    {
+      "variant": "raw",
+      "metric": "crossing_q90_gt_q95",
+      "mean": 0.0,
+      "median": 0.0,
+      "n_series_defined": 297,
+      "model": "gru_quantile"
+    },
+    {
+      "variant": "raw",
+      "metric": "mae_q50",
+      "mean": 1.3876099648763829,
+      "median": 0.9113996345993308,
+      "n_series_defined": 297,
+      "model": "gru_quantile"
+    },
+    {
+      "variant": "raw",
+      "metric": "pinball_mean",
+      "mean": 0.39545425617163904,
+      "median": 0.25554901521541723,
+      "n_series_defined": 297,
+      "model": "gru_quantile"
+    }
+  ],
+  "window_macro_means_clipped": [
+    {
+      "window": 1,
+      "model": "gru_quantile",
+      "pinball_mean": 0.38598380748500005,
+      "mae_q50": 1.3997935089298932,
+      "interval90_coverage": 0.8463203463203464
+    },
+    {
+      "window": 1,
+      "model": "lightgbm_quantile",
+      "pinball_mean": 0.3746024201752438,
+      "mae_q50": 1.3420273140110615,
+      "interval90_coverage": 0.9565897065897065
+    },
+    {
+      "window": 2,
+      "model": "gru_quantile",
+      "pinball_mean": 0.3673314563947863,
+      "mae_q50": 1.3496289885871222,
+      "interval90_coverage": 0.773088023088023
+    },
+    {
+      "window": 2,
+      "model": "lightgbm_quantile",
+      "pinball_mean": 0.35972863491569,
+      "mae_q50": 1.3130129740698648,
+      "interval90_coverage": 0.9570707070707071
+    },
+    {
+      "window": 3,
+      "model": "gru_quantile",
+      "pinball_mean": 0.37285992844087,
+      "mae_q50": 1.3229775754620923,
+      "interval90_coverage": 0.7420634920634921
+    },
+    {
+      "window": 3,
+      "model": "lightgbm_quantile",
+      "pinball_mean": 0.394972339775708,
+      "mae_q50": 1.4662309304995815,
+      "interval90_coverage": 0.9449254449254451
+    },
+    {
+      "window": 4,
+      "model": "gru_quantile",
+      "pinball_mean": 0.4250412343301313,
+      "mae_q50": 1.4232498954216888,
+      "interval90_coverage": 0.9419191919191919
+    },
+    {
+      "window": 4,
+      "model": "lightgbm_quantile",
+      "pinball_mean": 0.4214959452826215,
+      "mae_q50": 1.4623097698210776,
+      "interval90_coverage": 0.9428811928811929
+    },
+    {
+      "window": 5,
+      "model": "gru_quantile",
+      "pinball_mean": 0.4058980712943425,
+      "mae_q50": 1.3728272618660786,
+      "interval90_coverage": 0.9383116883116883
+    },
+    {
+      "window": 5,
+      "model": "lightgbm_quantile",
+      "pinball_mean": 0.38694212692130386,
+      "mae_q50": 1.447064759468018,
+      "interval90_coverage": 0.9445646945646945
+    },
+    {
+      "window": 6,
+      "model": "gru_quantile",
+      "pinball_mean": 0.40863244642604296,
+      "mae_q50": 1.4228473200879703,
+      "interval90_coverage": 0.9505772005772005
+    },
+    {
+      "window": 6,
+      "model": "lightgbm_quantile",
+      "pinball_mean": 0.41553958796635326,
+      "mae_q50": 1.4208649003648985,
+      "interval90_coverage": 0.9461279461279462
+    }
+  ],
+  "new_refit_runtime_seconds": {
+    "n_refits": 5,
+    "fit_sum": 567.0180173999834,
+    "fit_min": 87.36388639999495,
+    "fit_max": 131.09240979999595,
+    "prepare_sum": 31.146596400009003,
+    "prediction_sum": 0.34039409999968484,
+    "prediction_min": 0.05169659999955911,
+    "prediction_max": 0.0962429999926826
+  },
+  "limits": [
+    "First validation window selected epochs; remaining windows are development validation.",
+    "Counts match macro rates here because all series/windows have 28 open days.",
+    "No causal claim about architecture or business cost; no new training or inventory simulation."
+  ]
+}

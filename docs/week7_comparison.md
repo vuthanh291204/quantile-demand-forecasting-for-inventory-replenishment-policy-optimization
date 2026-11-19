@@ -161,7 +161,7 @@ refit là khoảng **87,36–131,09 giây/lần**, chuẩn bị mẫu khoảng
 số đo này cho môi trường sinh viên; không thay thời gian tham chiếu.
 
 [Báo cáo run sinh viên](../reports/pytorch/validation_comparison/e056668ca0924c7c95fb9001604a2dc7/report.html).
-Mục 6 đã xác nhận; commit trước khi thực hiện mục 7.
+Mục 6 đã xác nhận và commit `f2e786d` trước khi thực hiện mục 7.
 
 ## Lệnh chạy và artifact
 

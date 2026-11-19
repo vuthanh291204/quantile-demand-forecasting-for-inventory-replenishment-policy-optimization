@@ -5,6 +5,11 @@ mục theo file tiến độ sinh viên cung cấp. Định hướng ưu tiên n
 [mục tiêu sản phẩm](project_objectives.md), giả định và lịch sử kết quả
 ở [assumptions.md](assumptions.md).
 
+**Tuần 7 hoàn tất ngày 19/11/2026.** Output sinh viên mục 6 khớp tham
+chiếu; mục 7 nhận xét và bàn giao đã hoàn thiện theo yêu cầu commit
+luôn, không chờ xác nhận thêm. Xem [báo cáo tuần 7](../reports/week7_pytorch.md)
+và [bàn giao tuần 8](week8_handoff.md).
+
 ## Tình trạng đầu tuần
 
 - Dữ liệu đã xử lý: 297 chuỗi FOODS ở CA_3, TX_2, WI_1, 576.477 dòng,
@@ -44,11 +49,15 @@ thiểu tuần 8, test tồn kho chính sau đóng băng ở tuần 10.
    run sinh viên khớp tham chiếu, 497 tests đạt. GRU giảm MAE
    trung bình nhưng pinball hơi cao hơn, coverage dưới 90%; chưa có
    ưu thế toàn diện. Xem [mục 6](week7_comparison.md).
-7. Chưa làm: nhận xét, chi phí vận hành và quyết định đầu tư/tích hợp.
+7. **Hoàn tất:** nhận xét, chẩn đoán cận dưới và số đo vận hành;
+   giữ LightGBM cho demo ban đầu, GRU làm ứng viên cải tiến; chốt đầu
+   vào/đầu ra và giới hạn tích hợp. Xem [báo cáo](../reports/week7_pytorch.md).
 
 Sau mỗi mục có code: kiểm tra cục bộ → gửi lệnh cho sinh viên → chờ
 output/xác nhận → commit tiếng Anh → mới sang mục kế tiếp. Chưa đánh
 dấu một mục hoàn tất chỉ dựa trên lần chạy của trợ lý.
+Riêng mục 7, sinh viên yêu cầu hoàn thiện và commit luôn sau kiểm tra,
+không cần hỏi lại. Mục 6 đã xác nhận và commit `f2e786d`.
 
 ## Mục 1 — Hiểu các khối cơ bản của PyTorch
 
