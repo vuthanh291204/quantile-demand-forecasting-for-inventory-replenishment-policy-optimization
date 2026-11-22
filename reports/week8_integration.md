@@ -1,6 +1,7 @@
 # Tuần 8 — Tiến độ ghép mô hình và demo
 
-**Mục 1 đã commit `3c4735d`; mục 2 đã được sinh viên xác nhận.**
+**Mục 1 đã commit `3c4735d`, mục 2 commit `5239573`;
+mục 3 đã được sinh viên xác nhận.**
 
 Đã có phần nền tuần 1–7: tập con 297 chuỗi FOODS tại CA_3/TX_2/WI_1,
 baseline, LightGBM ngày/phân vị tổng, GRU ngày, ba chính sách, simulator,
@@ -94,15 +95,64 @@ bỏ sót phí đầu hoặc tính thêm phí cho pipeline có trước yêu c�
 Artifact lưu code/cấu hình/manifest thực dùng và checksum; mỗi lần
 chạy là thư mục mới, không ghi đè nguồn hay lịch sử.
 
-## Phần chưa thực hiện
-
 Run sinh viên
 [`1cd78628bb794db5988970ed41351af3`](simulation/week8_planning/1cd78628bb794db5988970ed41351af3/run_info.json)
 khớp ba file kết quả và toàn bộ snapshot theo từng byte; metadata chỉ
 khác run_id. 33 tests mới đạt trong 4,73 giây; toàn repo **571 passed,
 1 warning in 55.72s**, cảnh báo MLflow đã biết. Mục 2 đã xác nhận.
 
-Commit mục 2 trước khi chuyển mục 3. Chưa ghép
-mức đáp ứng thực tế/tổng hợp nhiều chuỗi ở tuần 8, chưa có Streamlit
-hoặc đánh giá test tồn kho chính. Các kết quả tuần 6–7 giữ nguyên;
-kiểm thử phần mềm không thay cho bằng chứng hiệu quả đặt hàng.
+Mục 2 commit `5239573`: `Integrate causal replenishment decisions with inventory replay`.
+
+## Mục 3 — So chi phí ở cùng mức đáp ứng thực tế
+
+Run tham chiếu
+[`576755e2d60e4b96ae793d32c96ee00c`](simulation/week8_service_matching/576755e2d60e4b96ae793d32c96ee00c/run_info.json),
+[giao thức/lệnh xác nhận](../docs/week8_matching.md).
+
+Tái dùng lưới ứng viên validation tuần 6, mục tiêu 95%. Quy tắc ghép
+được công bố trước: ưu tiên cận mức đáp ứng chung thấp nhất đạt mục
+tiêu, rồi chi phí thấp nhất của từng cách trong đoạn chung. Phần chính
+đòi cùng F nguyên/cùng D ở ba cách; dung sai 0,005 chỉ là bổ sung.
+
+**Ghép đúng 264/297 chuỗi**; 21 chưa đủ cách có cấu hình đạt mục tiêu,
+6 chưa tìm được cùng service trong lưới, 6 không có nhu cầu. Trung
+bình đều mức đáp ứng của ba cách cùng **97,783363%**. Chi phí trung
+bình USD/chuỗi/cả 168 ngày, theo thứ tự cố định/lịch sử/phân vị:
+**3,363218 / 3,498021 / 3,689457**. Phân vị cao hơn lịch sử **5,47%**,
+cao hơn cố định **9,70%** theo tổng chi phí trong nhóm chung.
+
+So từng chuỗi với lịch sử: phân vị rẻ hơn 124, bằng 3, đắt hơn 137.
+Với cố định: rẻ hơn 98, bằng 3, đắt hơn 163. Kết quả chưa cho lợi thế
+chi phí tổng của nhánh phân vị theo quy tắc/lưới này. Không kết luận
+mọi chuỗi đều kém hoặc mọi cấu hình ở mức phục vụ khác đều như vậy.
+
+Dung sai **0,5 điểm phần trăm** ghép được 269; 21 chưa đủ đạt, 1 chưa
+có đoạn chung, 6 không nhu cầu. Chênh lớn nhất đúng 0,5 điểm phần trăm;
+phần này **không có service hoàn toàn bằng nhau**. Không so trực tiếp
+trung bình nhóm 269 với nhóm 264 để quy thành hiệu ứng dung sai. JSON
+có thêm phần dung sai trên cùng 264 chuỗi của phần chính.
+
+Giữ nguyên giả định tuần 6: L=3, cùng tồn đầu từ train/pipeline rỗng,
+20%/năm, giá bán tại d_1605 làm giá trị hàng đại diện, phí đặt 0 nên
+chi phí chỉ là lưu kho. Đây là **đối chiếu hậu kiểm trên validation**
+đã dùng phát triển; chưa là khuyến nghị sinh ra trước khi biết cả kỳ,
+chưa là test độc lập. Nhóm ghép có thể thiên về chuỗi dễ ghép. Lựa
+chọn này không được tự động đưa vào backend đề xuất của mục 2.
+
+Đã kiểm tra độc lập toàn bộ khả năng ghép mức đáp ứng, 533 bộ ba thành
+công qua hai dung sai, cận chung và lựa chọn min trong đoạn. Đủ 1.782
+dòng cấu hình/trạng thái và 594 dòng trạng thái chuỗi/dung sai, giữ
+cả trường hợp không so được. Hash nguồn và output/snapshot khớp.
+25 tests mới và Ruff đạt; toàn repo **596 passed, 2 warnings in 104.57s**.
+
+## Phần chưa thực hiện
+
+Run sinh viên
+[`e096f815d616436290d860909d7f536f`](simulation/week8_service_matching/e096f815d616436290d860909d7f536f/run_info.json)
+khớp ba file kết quả/snapshot từng byte; metadata chỉ khác run_id.
+25 tests mới đạt (4,09 giây), toàn repo **596 passed, 1 warning in
+75.70s**, cảnh báo MLflow đã biết. Mục 3 đã xác nhận, commit trước mục 4.
+
+Chưa kiểm tra
+trực quan vài sản phẩm, hoàn thiện bảng tổng hợp Mốc 2 hoặc Streamlit;
+chưa đánh giá test tồn kho chính. Lịch sử tuần 6–7 được giữ nguyên.

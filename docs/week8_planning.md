@@ -1,6 +1,6 @@
 # Tuần 8, mục 2 — Ghép quyết định đặt hàng và mô phỏng
 
-**Mục 2 đã được sinh viên xác nhận; commit trước khi làm mục 3.**
+**Mục 2 đã được sinh viên xác nhận và commit `5239573`.**
 Mục 1 đã xác nhận và commit `3c4735d`
 (`Export verified forecast bundles for the inventory demo`).
 [Kế hoạch tuần 8](week8_integration.md), [bàn giao](week8_handoff.md),

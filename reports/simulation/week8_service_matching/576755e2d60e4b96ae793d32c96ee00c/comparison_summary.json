@@ -1,0 +1,300 @@
+[
+  {
+    "matching_tolerance": 0.0,
+    "matched_cohort": {
+      "n_series": 264,
+      "n_series_total": 297,
+      "statuses": {
+        "matched": 264,
+        "unmatched_target": 21,
+        "unmatched_service": 6,
+        "no_demand": 6
+      },
+      "mean_gap_percentage_points": 0.0,
+      "max_gap_percentage_points": 0.0,
+      "costs": [
+        {
+          "policy": "fixed",
+          "n_series": 264,
+          "n_series_total": 297,
+          "mean_total_cost": 3.3632178289746784,
+          "sum_total_cost": 887.8895068493151,
+          "sum_holding_cost": 887.8895068493151,
+          "sum_ordering_cost": 0.0,
+          "macro_unit_fill_rate": 0.9778336315442793,
+          "pooled_unit_fill_rate": 0.9899989766394701,
+          "total_demand": 107489,
+          "total_fulfilled": 106414
+        },
+        {
+          "policy": "historical",
+          "n_series": 264,
+          "n_series_total": 297,
+          "mean_total_cost": 3.498021191365712,
+          "sum_total_cost": 923.477594520548,
+          "sum_holding_cost": 923.477594520548,
+          "sum_ordering_cost": 0.0,
+          "macro_unit_fill_rate": 0.9778336315442793,
+          "pooled_unit_fill_rate": 0.9899989766394701,
+          "total_demand": 107489,
+          "total_fulfilled": 106414
+        },
+        {
+          "policy": "quantile",
+          "n_series": 264,
+          "n_series_total": 297,
+          "mean_total_cost": 3.6894574927355754,
+          "sum_total_cost": 974.0167780821919,
+          "sum_holding_cost": 974.0167780821919,
+          "sum_ordering_cost": 0.0,
+          "macro_unit_fill_rate": 0.9778336315442793,
+          "pooled_unit_fill_rate": 0.9899989766394701,
+          "total_demand": 107489,
+          "total_fulfilled": 106414
+        }
+      ],
+      "quantile_vs_baselines": [
+        {
+          "baseline_policy": "fixed",
+          "n_series": 264,
+          "sum_cost_change_usd": 86.12727123287672,
+          "relative_sum_cost_change": 0.09700224022074573,
+          "quantile_cheaper": 98,
+          "equal_cost": 3,
+          "quantile_more_expensive": 163
+        },
+        {
+          "baseline_policy": "historical",
+          "n_series": 264,
+          "sum_cost_change_usd": 50.53918356164383,
+          "relative_sum_cost_change": 0.054727027338311134,
+          "quantile_cheaper": 124,
+          "equal_cost": 3,
+          "quantile_more_expensive": 137
+        }
+      ]
+    },
+    "on_exact_cohort": {
+      "n_series": 264,
+      "n_series_total": 297,
+      "statuses": {
+        "matched": 264,
+        "unmatched_target": 21,
+        "unmatched_service": 6,
+        "no_demand": 6
+      },
+      "mean_gap_percentage_points": 0.0,
+      "max_gap_percentage_points": 0.0,
+      "costs": [
+        {
+          "policy": "fixed",
+          "n_series": 264,
+          "n_series_total": 297,
+          "mean_total_cost": 3.3632178289746784,
+          "sum_total_cost": 887.8895068493151,
+          "sum_holding_cost": 887.8895068493151,
+          "sum_ordering_cost": 0.0,
+          "macro_unit_fill_rate": 0.9778336315442793,
+          "pooled_unit_fill_rate": 0.9899989766394701,
+          "total_demand": 107489,
+          "total_fulfilled": 106414
+        },
+        {
+          "policy": "historical",
+          "n_series": 264,
+          "n_series_total": 297,
+          "mean_total_cost": 3.498021191365712,
+          "sum_total_cost": 923.477594520548,
+          "sum_holding_cost": 923.477594520548,
+          "sum_ordering_cost": 0.0,
+          "macro_unit_fill_rate": 0.9778336315442793,
+          "pooled_unit_fill_rate": 0.9899989766394701,
+          "total_demand": 107489,
+          "total_fulfilled": 106414
+        },
+        {
+          "policy": "quantile",
+          "n_series": 264,
+          "n_series_total": 297,
+          "mean_total_cost": 3.6894574927355754,
+          "sum_total_cost": 974.0167780821919,
+          "sum_holding_cost": 974.0167780821919,
+          "sum_ordering_cost": 0.0,
+          "macro_unit_fill_rate": 0.9778336315442793,
+          "pooled_unit_fill_rate": 0.9899989766394701,
+          "total_demand": 107489,
+          "total_fulfilled": 106414
+        }
+      ],
+      "quantile_vs_baselines": [
+        {
+          "baseline_policy": "fixed",
+          "n_series": 264,
+          "sum_cost_change_usd": 86.12727123287672,
+          "relative_sum_cost_change": 0.09700224022074573,
+          "quantile_cheaper": 98,
+          "equal_cost": 3,
+          "quantile_more_expensive": 163
+        },
+        {
+          "baseline_policy": "historical",
+          "n_series": 264,
+          "sum_cost_change_usd": 50.53918356164383,
+          "relative_sum_cost_change": 0.054727027338311134,
+          "quantile_cheaper": 124,
+          "equal_cost": 3,
+          "quantile_more_expensive": 137
+        }
+      ]
+    }
+  },
+  {
+    "matching_tolerance": 0.005,
+    "matched_cohort": {
+      "n_series": 269,
+      "n_series_total": 297,
+      "statuses": {
+        "matched": 269,
+        "unmatched_target": 21,
+        "unmatched_service": 1,
+        "no_demand": 6
+      },
+      "mean_gap_percentage_points": 0.13901227238581457,
+      "max_gap_percentage_points": 0.5,
+      "costs": [
+        {
+          "policy": "fixed",
+          "n_series": 269,
+          "n_series_total": 297,
+          "mean_total_cost": 2.8367006976625757,
+          "sum_total_cost": 763.0724876712329,
+          "sum_holding_cost": 763.0724876712329,
+          "sum_ordering_cost": 0.0,
+          "macro_unit_fill_rate": 0.9700219629495626,
+          "pooled_unit_fill_rate": 0.9710463842220599,
+          "total_demand": 109520,
+          "total_fulfilled": 106349
+        },
+        {
+          "policy": "historical",
+          "n_series": 269,
+          "n_series_total": 297,
+          "mean_total_cost": 3.0768662422977036,
+          "sum_total_cost": 827.6770191780822,
+          "sum_holding_cost": 827.6770191780822,
+          "sum_ordering_cost": 0.0,
+          "macro_unit_fill_rate": 0.9699489861825055,
+          "pooled_unit_fill_rate": 0.9713568298027757,
+          "total_demand": 109520,
+          "total_fulfilled": 106383
+        },
+        {
+          "policy": "quantile",
+          "n_series": 269,
+          "n_series_total": 297,
+          "mean_total_cost": 3.2041760554056125,
+          "sum_total_cost": 861.9233589041097,
+          "sum_holding_cost": 861.9233589041097,
+          "sum_ordering_cost": 0.0,
+          "macro_unit_fill_rate": 0.9702299870661412,
+          "pooled_unit_fill_rate": 0.9719229364499635,
+          "total_demand": 109520,
+          "total_fulfilled": 106445
+        }
+      ],
+      "quantile_vs_baselines": [
+        {
+          "baseline_policy": "fixed",
+          "n_series": 269,
+          "sum_cost_change_usd": 98.8508712328767,
+          "relative_sum_cost_change": 0.1295432253553692,
+          "quantile_cheaper": 102,
+          "equal_cost": 3,
+          "quantile_more_expensive": 164
+        },
+        {
+          "baseline_policy": "historical",
+          "n_series": 269,
+          "sum_cost_change_usd": 34.24633972602736,
+          "relative_sum_cost_change": 0.04137645353502191,
+          "quantile_cheaper": 131,
+          "equal_cost": 3,
+          "quantile_more_expensive": 135
+        }
+      ]
+    },
+    "on_exact_cohort": {
+      "n_series": 264,
+      "n_series_total": 297,
+      "statuses": {
+        "matched": 269,
+        "unmatched_target": 21,
+        "unmatched_service": 1,
+        "no_demand": 6
+      },
+      "mean_gap_percentage_points": 0.13404672420977728,
+      "max_gap_percentage_points": 0.5,
+      "costs": [
+        {
+          "policy": "fixed",
+          "n_series": 264,
+          "n_series_total": 297,
+          "mean_total_cost": 2.828167102532171,
+          "sum_total_cost": 746.6361150684932,
+          "sum_holding_cost": 746.6361150684932,
+          "sum_ordering_cost": 0.0,
+          "macro_unit_fill_rate": 0.9700243340794887,
+          "pooled_unit_fill_rate": 0.9710388970034143,
+          "total_demand": 107489,
+          "total_fulfilled": 104376
+        },
+        {
+          "policy": "historical",
+          "n_series": 264,
+          "n_series_total": 297,
+          "mean_total_cost": 3.0757646741386466,
+          "sum_total_cost": 812.0018739726028,
+          "sum_holding_cost": 812.0018739726028,
+          "sum_ordering_cost": 0.0,
+          "macro_unit_fill_rate": 0.9700099084064966,
+          "pooled_unit_fill_rate": 0.9714203313827462,
+          "total_demand": 107489,
+          "total_fulfilled": 104417
+        },
+        {
+          "policy": "quantile",
+          "n_series": 264,
+          "n_series_total": 297,
+          "mean_total_cost": 3.2122177044416773,
+          "sum_total_cost": 848.0254739726029,
+          "sum_holding_cost": 848.0254739726029,
+          "sum_ordering_cost": 0.0,
+          "macro_unit_fill_rate": 0.970238711377665,
+          "pooled_unit_fill_rate": 0.9719506182027928,
+          "total_demand": 107489,
+          "total_fulfilled": 104474
+        }
+      ],
+      "quantile_vs_baselines": [
+        {
+          "baseline_policy": "fixed",
+          "n_series": 264,
+          "sum_cost_change_usd": 101.38935890410957,
+          "relative_sum_cost_change": 0.13579487632313172,
+          "quantile_cheaper": 99,
+          "equal_cost": 3,
+          "quantile_more_expensive": 162
+        },
+        {
+          "baseline_policy": "historical",
+          "n_series": 264,
+          "sum_cost_change_usd": 36.02359999999997,
+          "relative_sum_cost_change": 0.04436393702364217,
+          "quantile_cheaper": 128,
+          "equal_cost": 3,
+          "quantile_more_expensive": 133
+        }
+      ]
+    }
+  }
+]

@@ -6,3 +6,4 @@ reports/pytorch/validation_comparison/** -text whitespace=cr-at-eol
 reports/pytorch/validation_comparison/**/*.svg -whitespace
 # Keep replay ledgers, manifests and execution snapshots byte-identical.
 reports/simulation/week8_planning/** -text whitespace=cr-at-eol
+reports/simulation/week8_service_matching/** -text whitespace=cr-at-eol

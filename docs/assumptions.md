@@ -1,4 +1,4 @@
-# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 8, mục 2)
+# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 8, mục 3)
 
 Định hướng cập nhật ngày 18/11/2026: **ưu tiên sản phẩm hỗ trợ bổ sung
 hàng chạy ổn và có hiệu quả được kiểm chứng**. Vai trò PyTorch và ưu tiên
@@ -1403,3 +1403,46 @@ trạng thái kiểm tra ở [tài liệu tuần 5](week5_simulation.md).
   ba file kết quả/snapshot từng byte; metadata chỉ khác run_id.
   33 tests đạt (4,73 giây), toàn repo 571 passed (55,72 giây), một
   cảnh báo deprecation MLflow. Mục 2 đã xác nhận.
+
+## 49. Ghép mức đáp ứng thực tế trên validation (Tuần 8, mục 3)
+
+- [Nguồn] Mục 2 commit `5239573`. Tái dùng 32.076 kết quả ứng viên
+  calibration `6be854e71682474087dd3a4cb24f825b` và sanity đã xác nhận;
+  giữ đúng trạng thái đầu, L, giá và chi phí của tuần 6. Không thay
+  nguồn, mở lưới, huấn luyện/mô phỏng mới hoặc đọc nhãn test.
+- [Giao thức công bố trước] Mục tiêu 95%. Ghép chính đòi ba cách có
+  đúng cùng lượng đáp ứng nguyên F trên cùng tổng nhu cầu D. Đối
+  chiếu bổ sung cho chênh lớn nhất 0,005 (0,5 điểm phần trăm) là lựa
+  chọn phân tích tự đặt, không gọi là mức đáp ứng hoàn toàn bằng nhau.
+- [Quy tắc] Tìm cận U nhỏ nhất ≥ ceil(target×D) mà ba cách đều có
+  ứng viên trong đoạn U-floor(tolerance×D)..U, vẫn đạt mục tiêu. Từng
+  cách chọn chi phí thấp nhất trong đoạn; phá hòa F thấp hơn, ít đơn
+  hơn, mã. Ceil/floor từ phân số thập phân; không làm tròn phần trăm
+  hoặc thêm epsilon, không nội suy. Không coi là cực tiểu trên mọi U.
+- [Giữ thất bại] Đủ 297 chuỗi ở mỗi dung sai: matched, unmatched_target,
+  unmatched_service hoặc no_demand. Không có nhu cầu thì mức đáp ứng
+  null; không ghép được thì cấu hình/chi phí được chọn null. So sánh
+  ba cách trên cùng nhóm; thêm bảng tóm tắt dung sai trên nhóm ghép
+  đúng cố định, không đánh tráo thay nhóm thành hiệu ứng dung sai.
+- [Đã kiểm tra cục bộ, chờ sinh viên] Run
+  `576755e2d60e4b96ae793d32c96ee00c`: ghép đúng 264; không đủ đạt 21,
+  không chung service 6, không nhu cầu 6. Cùng service trung bình
+  97,783363%; chi phí cố định/lịch sử/phân vị 3,363218 / 3,498021 /
+  3,689457 USD/chuỗi/168 ngày. Phân vị cao hơn lịch sử 5,47% theo
+  tổng chi phí trong nhóm này. Dung sai 0,005 ghép 269, chênh tối đa
+  0,5 điểm phần trăm. Kết quả có điều kiện trên lưới/nhóm đã chọn.
+- [Phạm vi] Ghép/chọn bằng kết quả validation là hậu kiểm phát triển,
+  không phải năng lực khuyến nghị tại đầu kỳ hay test độc lập. Nhóm
+  ghép có thể thiên về chuỗi dễ có service chung. Không sửa kết quả
+  tuần 6 hoặc đưa lựa chọn hậu kiểm này vào `planner.recommend`.
+- [Kiểm tra] Vét cạn độc lập mọi bộ ba mức đáp ứng trên nguồn, xác
+  nhận 533 bộ ba ghép thành công và trạng thái đầy đủ. 25 tests mới,
+  Ruff đạt; toàn repo 596 passed (104,57 giây), hai cảnh báo cũ.
+  Chờ sinh viên gửi output trước commit mục 3; chưa làm mục 4/UI.
+
+[Giao thức và lệnh xác nhận mục 3](week8_matching.md).
+
+- [Đã xác nhận] Run sinh viên `e096f815d616436290d860909d7f536f` khớp
+  ba file kết quả/snapshot từng byte; metadata chỉ khác run_id.
+  25 tests đạt (4,09 giây), toàn repo 596 passed (75,70 giây), một
+  cảnh báo deprecation MLflow. Mục 3 đã xác nhận.
