@@ -18,6 +18,7 @@ trước khi tiếp tục phát triển. PyTorch là ứng viên cải thiện c
 - [Tuần 8: xuất dự báo, ghép mô phỏng và demo](docs/week8_integration.md).
 - [Tuần 8, mục 2: quyết định đặt hàng và mô phỏng](docs/week8_planning.md).
 - [Tuần 8, mục 3: so chi phí ở cùng mức đáp ứng thực tế](docs/week8_matching.md).
+- [Tuần 8, mục 4: kiểm tra vài sản phẩm bằng hình và nhật ký](docs/week8_inventory_review.md).
 
 Các file thư viện:
 
@@ -38,7 +39,8 @@ python -m pip install -r requirements-lock.txt
 Tuần 1–7 đã hoàn thành; mục xuất/nạp dự báo tuần 8 đã được sinh viên
 xác nhận và commit. Phần ghép đặt hàng/mô phỏng ở mục 2 cũng đã được
 sinh viên xác nhận và commit. Mục 3 ghép mức đáp ứng thực tế cũng đã
-được xác nhận. Giữ LightGBM cho demo ban đầu; GRU là ứng viên
+được xác nhận và commit. Mục 4 đã được sinh viên xác nhận output và
+đã xem hình ba sản phẩm. Giữ LightGBM cho demo ban đầu; GRU là ứng viên
 cải tiến đã được so sánh, chưa thay backend đặt hàng. Luồng demo
 Streamlit và hướng dẫn chạy sản phẩm đầy đủ thuộc phần triển khai
 tiếp theo; xem các tiêu chí nghiệm thu và ưu tiên trong tài liệu mục tiêu.

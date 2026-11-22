@@ -1,4 +1,4 @@
-# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 8, mục 3)
+# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 8, mục 4)
 
 Định hướng cập nhật ngày 18/11/2026: **ưu tiên sản phẩm hỗ trợ bổ sung
 hàng chạy ổn và có hiệu quả được kiểm chứng**. Vai trò PyTorch và ưu tiên
@@ -1446,3 +1446,42 @@ trạng thái kiểm tra ở [tài liệu tuần 5](week5_simulation.md).
   ba file kết quả/snapshot từng byte; metadata chỉ khác run_id.
   25 tests đạt (4,09 giây), toàn repo 596 passed (75,70 giây), một
   cảnh báo deprecation MLflow. Mục 3 đã xác nhận.
+
+## 50. Kiểm tra trực quan ba chuỗi (Tuần 8, mục 4)
+
+- [Lựa chọn chẩn đoán] Mục 3 commit `0343c1c`. Chọn theo trung bình
+  56 ngày train kết thúc d_1605: thấp nhất WI_1, hạng giữa TX_2, cao
+  nhất CA_3, phá hòa id. Không dùng volume_group EDA toàn kỳ hoặc
+  kết quả validation để chọn mẫu. Mẫu không đại diện 297 chuỗi.
+- [Trạng thái giả định] Cuối d_1633: tồn ceil(mean_train56*(L+7) +
+  2*std_L_train56); đơn đang về ceil(mean_train56*L) đến t+2, bỏ nếu
+  lượng 0. Không phải tồn thật hay kho đã chạy từ đầu validation.
+  Giữ W=56/k=1/cover=7/q tổng 0,95/scale=1/L=3 và chi phí như mục 2.
+- [Đã quan sát, không sửa lựa chọn] Chuỗi thấp FOODS_1_105_WI_1 và
+  chuỗi giữa FOODS_3_493_TX_2 không có nhu cầu mô phỏng trong 28 ngày.
+  Giữ no_demand, fill rate/target_met null. Thấp đặt 1/1/5 theo ba cách;
+  giữa không đặt thêm, nhận 3 từ pipeline làm tồn 10→13. Không suy ra
+  đã ngừng bán hoặc nhu cầu thật bằng 0 từ doanh số M5 bằng 0.
+- [Chuỗi cao] FOODS_3_090_CA_3: tồn đầu 1086, 198 về d_1635; nhu cầu
+  mô phỏng 3155. Cố định đáp ứng 3128, mất 27; lịch sử/phân vị đủ 3155.
+  Tồn trung bình 406,357 / 660,714 / 1077. Đơn phân vị tại d_1638:
+  IP586, s1155, S2455 nên đặt1869 về d_1641. Chưa cùng service giữa
+  ba cách trong mẫu này, không dùng làm kết luận chi phí chung.
+- [Đã kiểm tra cục bộ, chờ sinh viên] Run
+  `79d264eeb15c4775ad01583e1a901d45`: 252 dòng nhật ký/kiểm tra, 261
+  quyết định, chín quyết định chọn để tính tay. Đã xem ba PNG qua
+  view_image, đối chiếu nhận/tồn/đặt/bán mất với nhật ký; biên bản
+  xem hình riêng giữ hash. Tính đúng số học chưa bảo đảm chất lượng
+  đặt hàng. Phần mềm không tự đánh dấu đã có người xem hình.
+- [Kiểm thử] 17 tests mới và Ruff đạt, toàn repo 613 passed (83,39
+  giây), hai cảnh báo cũ. Sau đó chỉ chỉnh trình bày hình/ghép bảng,
+  đã xuất lại và xem cả ba hình cuối. Chờ sinh viên chạy/xem/xác nhận
+  trước commit mục 4; chưa làm bảng tổng hợp mục 5 hoặc Streamlit.
+
+[Hình, nhận xét, tính tay và lệnh xác nhận](week8_inventory_review.md).
+
+- [Đã xác nhận] Run sinh viên `05f34781b07d4c55af54359505f9cc0d` khớp
+  mọi CSV/JSON/HTML, ba PNG và snapshot từng byte; metadata chỉ khác
+  run_id. Sinh viên đã xem hình; không cần gửi lại ảnh. 17 tests đạt
+  (3,48 giây), toàn repo 613 passed (79,53 giây), một cảnh báo MLflow.
+  Mục 4 được xác nhận, có biên bản riêng, không sửa artifact cũ.

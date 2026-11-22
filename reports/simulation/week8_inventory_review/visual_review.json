@@ -1,0 +1,26 @@
+{
+  "reference_run_id": "79d264eeb15c4775ad01583e1a901d45",
+  "method": "manual visual inspection of all 3 PNGs via view_image; inspect receipt, order, stock and lost-sales patterns against CSV",
+  "figure_sha256": {
+    "low.png": "74f6c71bb92d22c92a4f0e79062e0ec963a8b794c86357073feb190714b92784",
+    "middle.png": "8e459fa508674dd872eaad7a091176c86c6483abc2a29a1bf53ed2e656274437",
+    "high.png": "67b7850581c800a046f3bede0c5595b63a5c3ceacb08a38419b8da225b91eeee"
+  },
+  "layout_check": "Vietnamese labels readable; shared y axes per row; date range and assumptions visible; zero demand labeled explicitly",
+  "observations": [
+    {
+      "case": "low",
+      "finding": "No simulated demand; fixed/historical receive and hold 1 unit, quantile receives and holds 5 units. Do not report fill rate 100%."
+    },
+    {
+      "case": "middle",
+      "finding": "No simulated demand despite positive recent train mean. Initial pipeline of 3 arrives, stock rises from 10 to 13 and remains; no new orders."
+    },
+    {
+      "case": "high",
+      "finding": "Fixed policy has lost sales of 27; historical/quantile have none. Quantile carries a larger stock buffer after a large receipt."
+    }
+  ],
+  "scope": "Diagnostic cases only; arithmetic consistency does not establish operational optimality or representativeness.",
+  "student_visual_confirmation": "pending"
+}

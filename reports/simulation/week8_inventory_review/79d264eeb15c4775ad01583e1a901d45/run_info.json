@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "status": "FINISHED",
+  "run_id": "79d264eeb15c4775ad01583e1a901d45",
+  "cases": [
+    {
+      "case": "low",
+      "id": "FOODS_1_105_WI_1_evaluation",
+      "store_id": "WI_1",
+      "train_mean": 0.0,
+      "train_rank_zero_based": 0,
+      "store_candidates": 99,
+      "selection_first_day": 1550,
+      "selection_last_day": 1605,
+      "on_hand": 0,
+      "pending_orders": [],
+      "initial_statistics": {
+        "series_id": "FOODS_1_105_WI_1_evaluation",
+        "origin_day": 1605,
+        "history_start": 1550,
+        "history_end": 1605,
+        "history_days": 56,
+        "closed_history_days": 0,
+        "lead_time_days": 3,
+        "lead_window_count": 54,
+        "mean_daily_demand": 0.0,
+        "mean_lead_demand": 0.0,
+        "std_lead_demand": 0.0,
+        "safety_multiplier": 1.0,
+        "safety_stock": 0.0,
+        "order_cover_days": 7,
+        "order_up_to_gap": 1,
+        "reorder_point": 0,
+        "order_up_to": 1
+      }
+    },
+    {
+      "case": "middle",
+      "id": "FOODS_3_493_TX_2_evaluation",
+      "store_id": "TX_2",
+      "train_mean": 0.7142857142857143,
+      "train_rank_zero_based": 49,
+      "store_candidates": 99,
+      "selection_first_day": 1550,
+      "selection_last_day": 1605,
+      "on_hand": 10,
+      "pending_orders": [
+        [
+          1635,
+          3
+        ]
+      ],
+      "initial_statistics": {
+        "series_id": "FOODS_3_493_TX_2_evaluation",
+        "origin_day": 1605,
+        "history_start": 1550,
+        "history_end": 1605,
+        "history_days": 56,
+        "closed_history_days": 0,
+        "lead_time_days": 3,
+        "lead_window_count": 54,
+        "mean_daily_demand": 0.7142857142857143,
+        "mean_lead_demand": 2.074074074074074,
+        "std_lead_demand": 1.3715691585456617,
+        "safety_multiplier": 1.0,
+        "safety_stock": 1.3715691585456617,
+        "order_cover_days": 7,
+        "order_up_to_gap": 5,
+        "reorder_point": 4,
+        "order_up_to": 9
+      }
+    },
+    {
+      "case": "high",
+      "id": "FOODS_3_090_CA_3_evaluation",
+      "store_id": "CA_3",
+      "train_mean": 65.75,
+      "train_rank_zero_based": 98,
+      "store_candidates": 99,
+      "selection_first_day": 1550,
+      "selection_last_day": 1605,
+      "on_hand": 1086,
+      "pending_orders": [
+        [
+          1635,
+          198
+        ]
+      ],
+      "initial_statistics": {
+        "series_id": "FOODS_3_090_CA_3_evaluation",
+        "origin_day": 1605,
+        "history_start": 1550,
+        "history_end": 1605,
+        "history_days": 56,
+        "closed_history_days": 0,
+        "lead_time_days": 3,
+        "lead_window_count": 54,
+        "mean_daily_demand": 65.75,
+        "mean_lead_demand": 188.72222222222223,
+        "std_lead_demand": 213.87638968079924,
+        "safety_multiplier": 1.0,
+        "safety_stock": 213.87638968079924,
+        "order_cover_days": 7,
+        "order_up_to_gap": 461,
+        "reorder_point": 403,
+        "order_up_to": 864
+      }
+    }
+  ],
+  "review": {
+    "origin_day": 1633,
+    "simulation_days": 28,
+    "initial_cover_days": 7,
+    "initial_safety_multiplier": 2.0
+  },
+  "policy_config": {
+    "lead_time_days": 3,
+    "history_days": 56,
+    "safety_multiplier": 1.0,
+    "order_cover_days": 7,
+    "quantile": 0.95,
+    "threshold_scale": 1.0
+  },
+  "cost_config": {
+    "holding": {
+      "annual_holding_rate": 0.2,
+      "days_per_year": 365
+    },
+    "fixed_order_cost": 0.0
+  },
+  "target_fill_rate": 0.95,
+  "price_origin_day": 1605,
+  "source_bundle": "reports\\demo\\forecast_bundles\\9c94cca2343a4e209d031079f5c34766",
+  "source_manifest_sha256": "be7548167086e04956264bbb97dc456bb7b92d356e4878ab4064436151c933f5",
+  "input_sha256": "3324375dc69ef1594b6818adc18131190a84c9b493ce7ae531955c9536c571f3",
+  "model_trained": false,
+  "test_evaluated": false,
+  "selection": "WI_1 min, TX_2 lower median, CA_3 max mean of last history_days in train; ties id",
+  "arithmetic_audit": "passed",
+  "visual_review": "pending_manual_inspection",
+  "artifact_sha256": {
+    "daily.csv": "b642da2dd5612c1c206a511b655b95d88696874abc7fb809e6636dec24f3f35e",
+    "decisions.csv": "78c0435572887ac0a72edbee89dd2361119e0efb910828beb73c84ff901c469c",
+    "focus_decisions.csv": "1a1c15c4a210a945f44e1fd3f775ff3760c74ff81d134e15ca05ab79e4b4c82a",
+    "high.png": "67b7850581c800a046f3bede0c5595b63a5c3ceacb08a38419b8da225b91eeee",
+    "ledger_checks.csv": "942cafe219ac12ddf0cf78189879e938f70d064c6e86590d1e3e003864c5c91f",
+    "low.png": "74f6c71bb92d22c92a4f0e79062e0ec963a8b794c86357073feb190714b92784",
+    "middle.png": "8e459fa508674dd872eaad7a091176c86c6483abc2a29a1bf53ed2e656274437",
+    "report.html": "e168a8c961c42af6a2cbe35e3e2e4be060b3d3af7b0289b032d9521c580c432e",
+    "summary.json": "22b2f375355e28c66ff65aec758d06fee03e99d7fa7d10853f8e6a48fd3cf73c"
+  },
+  "snapshot_sha256": {
+    "snapshot/configs/inventory_review.toml": "5d3731730477df26df0f9a090c8089a27fe4a55631092d06846b1e6ce0118a50",
+    "snapshot/src/simulation/historical_policy.py": "6b67ab399cee09d65604baee0f449a38e42e26cb1e03701f7f7f484c63b151a0",
+    "snapshot/src/simulation/inventory_review.py": "a186baacd3ca29dc33f4bab6ecf4f67e42e9622d49d350a6a4311db0bc9fb7e8",
+    "snapshot/src/simulation/planning.py": "e38627a78da8a5ebe3e17e1c58eac10c101d2944360859dedb022379879fae47",
+    "snapshot/src/simulation/run_inventory_review.py": "ec11f400bd7c6a41060b8134dc380c996e760538b7d4fa790d12400b3fa43325"
+  }
+}

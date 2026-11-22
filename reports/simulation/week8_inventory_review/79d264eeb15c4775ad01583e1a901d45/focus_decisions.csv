@@ -1,0 +1,10 @@
+id,policy,origin_day,decision_date,on_hand,on_order_before,inventory_position_before,order_quantity,arrival_day,arrival_date,is_closed,reason,reorder_point,order_up_to,fixed_order_quantity,fit_end_day,history_start,history_end,short_sum_quantile,long_sum_quantile,horizon_crossing,minimum_gap_applied,quantile_rearranged,forecast_model,quantile,threshold_scale,expected_order_quantity,passed,case
+FOODS_1_105_WI_1_evaluation,fixed,1633,2015-07-19,0,0,0,1,1636.0,2015-07-22,False,Vị thế 0 <= ngưỡng 0: đặt lô cố định 1.,0,,1.0,,1550.0,1605.0,,,,,,,,,1,True,low
+FOODS_1_105_WI_1_evaluation,historical,1633,2015-07-19,0,0,0,1,1636.0,2015-07-22,False,Vị thế 0 <= ngưỡng 0: đặt bù tới S=1.,0,1.0,,,1578.0,1633.0,,,,,,,,,1,True,low
+FOODS_1_105_WI_1_evaluation,quantile,1633,2015-07-19,0,0,0,5,1636.0,2015-07-22,False,Vị thế 0 <= ngưỡng 1: đặt bù tới S=5.,1,5.0,,1605.0,,,0.07283204894254794,4.962843819943196,False,False,False,lightgbm_quantile,0.95,1.0,5,True,low
+FOODS_3_493_TX_2_evaluation,fixed,1633,2015-07-19,10,3,13,0,,,False,Vị thế 13 > ngưỡng 4: chưa đặt thêm.,4,,5.0,,1550.0,1605.0,,,,,,,,,0,True,middle
+FOODS_3_493_TX_2_evaluation,historical,1633,2015-07-19,10,3,13,0,,,False,Vị thế 13 > ngưỡng 3: chưa đặt thêm.,3,7.0,,,1578.0,1633.0,,,,,,,,,0,True,middle
+FOODS_3_493_TX_2_evaluation,quantile,1633,2015-07-19,10,3,13,0,,,False,Vị thế 13 > ngưỡng 3: chưa đặt thêm.,3,10.0,,1605.0,,,2.425121993130133,9.15587563574215,False,False,False,lightgbm_quantile,0.95,1.0,0,True,middle
+FOODS_3_090_CA_3_evaluation,fixed,1640,2015-07-26,353,0,353,461,1643.0,2015-07-29,False,Vị thế 353 <= ngưỡng 403: đặt lô cố định 461.,403,,461.0,,1550.0,1605.0,,,,,,,,,461,True,high
+FOODS_3_090_CA_3_evaluation,historical,1639,2015-07-25,468,0,468,717,1642.0,2015-07-28,False,Vị thế 468 <= ngưỡng 482: đặt bù tới S=1185.,482,1185.0,,,1584.0,1639.0,,,,,,,,,717,True,high
+FOODS_3_090_CA_3_evaluation,quantile,1638,2015-07-24,586,0,586,1869,1641.0,2015-07-27,False,Vị thế 586 <= ngưỡng 1155: đặt bù tới S=2455.,1155,2455.0,,1633.0,,,1154.0556239887294,2454.2555204672703,False,False,False,lightgbm_quantile,0.95,1.0,1869,True,high

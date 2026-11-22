@@ -1,0 +1,17 @@
+{
+  "student_run_id": "05f34781b07d4c55af54359505f9cc0d",
+  "reference_run_id": "79d264eeb15c4775ad01583e1a901d45",
+  "all_artifacts_match": true,
+  "figure_sha256": {
+    "low.png": "74f6c71bb92d22c92a4f0e79062e0ec963a8b794c86357073feb190714b92784",
+    "middle.png": "8e459fa508674dd872eaad7a091176c86c6483abc2a29a1bf53ed2e656274437",
+    "high.png": "67b7850581c800a046f3bede0c5595b63a5c3ceacb08a38419b8da225b91eeee"
+  },
+  "student_confirmed_viewing_all_figures": true,
+  "confirmation_text": "bạn có cần xem ảnh để hiểu không, tôi xem rồi",
+  "new_tests_passed": 17,
+  "new_tests_seconds": 3.48,
+  "all_tests_passed": 613,
+  "all_tests_seconds": 79.53,
+  "warnings": "one previously known SQLAlchemy deprecation warning from MLflow"
+}

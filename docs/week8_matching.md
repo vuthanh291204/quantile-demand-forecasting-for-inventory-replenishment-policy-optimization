@@ -1,6 +1,6 @@
 # Tuần 8, mục 3 — So chi phí ở cùng mức đáp ứng thực tế
 
-**Mục 3 đã được sinh viên xác nhận; commit trước khi làm mục 4.**
+**Mục 3 đã được sinh viên xác nhận và commit `0343c1c`.**
 Giao thức đã chốt trước khi chạy. Mục 2 đã xác nhận và commit
 `5239573` (`Integrate causal replenishment decisions with inventory replay`).
 Đọc [mục tiêu](project_objectives.md), [giả định](assumptions.md),

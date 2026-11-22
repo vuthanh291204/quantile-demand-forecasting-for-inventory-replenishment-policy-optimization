@@ -1,7 +1,7 @@
 # Tuần 8 — Tiến độ ghép mô hình và demo
 
 **Mục 1 đã commit `3c4735d`, mục 2 commit `5239573`;
-mục 3 đã được sinh viên xác nhận.**
+mục 3 commit `0343c1c`; mục 4 đã được sinh viên xác nhận.**
 
 Đã có phần nền tuần 1–7: tập con 297 chuỗi FOODS tại CA_3/TX_2/WI_1,
 baseline, LightGBM ngày/phân vị tổng, GRU ngày, ba chính sách, simulator,
@@ -145,14 +145,63 @@ dòng cấu hình/trạng thái và 594 dòng trạng thái chuỗi/dung sai, gi
 cả trường hợp không so được. Hash nguồn và output/snapshot khớp.
 25 tests mới và Ruff đạt; toàn repo **596 passed, 2 warnings in 104.57s**.
 
-## Phần chưa thực hiện
-
 Run sinh viên
 [`e096f815d616436290d860909d7f536f`](simulation/week8_service_matching/e096f815d616436290d860909d7f536f/run_info.json)
 khớp ba file kết quả/snapshot từng byte; metadata chỉ khác run_id.
 25 tests mới đạt (4,09 giây), toàn repo **596 passed, 1 warning in
 75.70s**, cảnh báo MLflow đã biết. Mục 3 đã xác nhận, commit trước mục 4.
 
-Chưa kiểm tra
-trực quan vài sản phẩm, hoàn thiện bảng tổng hợp Mốc 2 hoặc Streamlit;
-chưa đánh giá test tồn kho chính. Lịch sử tuần 6–7 được giữ nguyên.
+Mục 3 commit `0343c1c`: `Compare inventory costs at matched attained service levels`.
+
+## Mục 4 — Kiểm tra ba sản phẩm qua hình và nhật ký
+
+Run tham chiếu
+[`79d264eeb15c4775ad01583e1a901d45`](simulation/week8_inventory_review/79d264eeb15c4775ad01583e1a901d45/run_info.json),
+[báo cáo HTML](simulation/week8_inventory_review/79d264eeb15c4775ad01583e1a901d45/report.html),
+[hướng dẫn và tính tay](../docs/week8_inventory_review.md).
+
+Chọn thấp/giữa/cao bằng 56 ngày train tại ba cửa hàng trước khi xem
+kết quả mới, giữ ba ví dụ kể cả khi hai chuỗi không có nhu cầu mô
+phỏng. Tồn/pipeline khởi tạo là giả định từ train, không phải số tồn
+thật của M5. Cùng tham số W=56/k=1/cover=7/q tổng 0,95/scale=1/L=3;
+chạy 28 ngày d_1634–d_1661, không huấn luyện mô hình.
+
+- FOODS_1_105_WI_1: không nhu cầu mô phỏng; ba cách đặt 1/1/5 rồi giữ
+  hàng trong kỳ. Cố định/lịch sử có mức bù tối thiểu 1; nhánh phân vị
+  có dự báo tổng dương. Giữ fill rate và target_met null.
+- FOODS_3_493_TX_2: train gần đây 0,714286/ngày nhưng kỳ này không có
+  nhu cầu mô phỏng. Nhận 3 hàng cũ, tồn 10→13; không đặt mới ở cả ba.
+- FOODS_3_090_CA_3: nhu cầu 3155, cố định đáp ứng3128/mất27; hai cách
+  còn lại đủ3155. Tồn trung bình 406,357 / 660,714 / 1077 đơn vị;
+  phân vị có đợt nhận lớn và giữ đệm cao. Không coi đây là so sánh chi
+  phí ở cùng service hoặc nhóm đại diện.
+
+Đã xem đủ ba hình, nhãn Việt/ngày/đơn vị và giả định rõ, chung trục
+tung giữa ba cách theo từng hàng. Hình nhu cầu 0 được ghi rõ, không
+vẽ như dữ liệu thiếu. Các đợt nhận và biến động tồn khớp sự kiện CSV.
+Biên bản với hash PNG ở
+[visual_review.json](simulation/week8_inventory_review/visual_review.json).
+
+Dựng lại độc lập pipeline, nhận hàng, số lượng đáp ứng/thiếu/tồn và
+quyết định mỗi ngày: **252 dòng đạt**, **261 quyết định**, **9 ví dụ**
+để tính tay. Ví dụ phân vị tại d_1638: 586+0 ≤1155, đặt2455−586=1869,
+về d_1641. Giữ quy tắc min-gap và không đặt lại đơn tại t.
+
+17 tests mới và Ruff đạt; toàn repo **613 passed, 2 warnings in 83.39s**.
+Sau chỉnh trình bày hình và ghép bảng, đã chạy lại lệnh xuất và xem
+cả ba PNG cuối; không có cảnh báo concat mới. Cờ manual review lúc
+xuất được giữ nguyên, việc xem thực tế ghi trong biên bản riêng.
+
+## Phần chưa thực hiện
+
+Run sinh viên
+[`05f34781b07d4c55af54359505f9cc0d`](simulation/week8_inventory_review/05f34781b07d4c55af54359505f9cc0d/run_info.json)
+khớp mọi CSV/JSON/HTML, ba PNG và snapshot từng byte; metadata chỉ khác
+run_id. Sinh viên đã xem hình, xác nhận trong hội thoại. 17 tests mới
+đạt (3,48 giây), toàn repo **613 passed, 1 warning in 79.53s**; cảnh báo
+MLflow đã biết. Mục 4 đã xác nhận; commit trước khi làm mục 5.
+
+Chưa hoàn
+thiện bảng tổng hợp Mốc 2 hoặc Streamlit; chưa đánh giá test tồn kho
+chính. Lịch sử tuần 6–7 được giữ nguyên. Kiểm tra số học và hình chưa
+chứng minh chính sách đã tối ưu hoặc được kiểm chứng ngoài thực tế.
