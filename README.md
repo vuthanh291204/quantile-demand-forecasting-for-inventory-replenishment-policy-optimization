@@ -15,6 +15,7 @@ trước khi tiếp tục phát triển. PyTorch là ứng viên cải thiện c
 - [Tuần 7: học và thử PyTorch](docs/week7_pytorch.md).
 - [Kết quả tuần 7 và quyết định mô hình](reports/week7_pytorch.md).
 - [Bàn giao đầu vào/đầu ra cho demo tuần 8](docs/week8_handoff.md).
+- [Tuần 8: xuất dự báo, ghép mô phỏng và demo](docs/week8_integration.md).
 
 Các file thư viện:
 
@@ -32,7 +33,8 @@ Trong `.venv` mới, cài bộ phiên bản đã ghi:
 python -m pip install -r requirements-lock.txt
 ```
 
-Tuần 1–7 đã hoàn thành. Giữ LightGBM cho demo ban đầu; GRU là ứng viên
+Tuần 1–7 đã hoàn thành; mục xuất/nạp dự báo tuần 8 đã được sinh viên
+xác nhận. Tiếp theo ghép đặt hàng và mô phỏng. Giữ LightGBM cho demo ban đầu; GRU là ứng viên
 cải tiến đã được so sánh, chưa thay backend đặt hàng. Luồng demo
 Streamlit và hướng dẫn chạy sản phẩm đầy đủ thuộc phần triển khai
 tiếp theo; xem các tiêu chí nghiệm thu và ưu tiên trong tài liệu mục tiêu.

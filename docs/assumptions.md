@@ -1,4 +1,4 @@
-# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 7, mục 5)
+# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 8, mục 1)
 
 Định hướng cập nhật ngày 18/11/2026: **ưu tiên sản phẩm hỗ trợ bổ sung
 hàng chạy ổn và có hiệu quả được kiểm chứng**. Vai trò PyTorch và ưu tiên
@@ -1329,3 +1329,36 @@ trạng thái kiểm tra ở [tài liệu tuần 5](week5_simulation.md).
 
 [Báo cáo tuần 7](../reports/week7_pytorch.md),
 [đặc tả bàn giao tuần 8](week8_handoff.md).
+
+## 47. Gói dự báo cho demo (Tuần 8, mục 1)
+
+- [Phạm vi] Xuất lại dự báo đã xác nhận từ ba run ghim tuần 7; không
+  huấn luyện/chấm/mô phỏng hay hiệu chỉnh mới. LightGBM ngày và tổng
+  dùng cho demo ban đầu, GRU ngày chỉ để đối chiếu; chưa có backend
+  GRU tổng. Không dùng tổng các phân vị ngày thay phân vị tổng.
+- [Kiểm tra nguồn] Run active/FINISHED, đúng stage validation và cờ
+  test chưa chấm; split/tập con/hash dữ liệu của nguồn tổng khớp.
+  Nguồn dự báo có checksum/manifest, LightGBM trong bảng so sánh phải
+  giống bản gốc. Kiểm tra metadata cutoff học ở từng cửa sổ, không
+  mô tả việc này thành chạy lại toàn bộ audit huấn luyện.
+- [Giữ giá trị] Ngày giữ raw và clipped, không sắp phân vị; tổng giữ
+  raw, phân vị sau chặn âm/sắp thứ tự và cờ sửa như nguồn tuần 6.
+  Gói không chứa nhãn bán hàng hoặc cấu hình chính sách đã chọn bằng
+  cả validation. Chỉ đọc lịch từ M5 và hash file để đối chiếu nguồn.
+- [Giới hạn ban đầu] Ngày phát hành chung d_1633/1661/1689/1717/1745;
+  L=3, bù 1/3/7, phân vị tổng 0,50/0,90/0,95. Không cho chọn kịch bản
+  khác hoặc tự thay dự báo thiếu bằng mốc tương lai/mốc cũ. L vẫn là
+  giả định, không được học từ M5; q95 không bảo đảm fill rate 95%.
+- [Đã kiểm tra cục bộ, chờ sinh viên] Bundle
+  `babcdaa30ee24d699f31d567fc83f8c7`: 297 chuỗi, 49.896 dòng mỗi mô
+  hình ngày, 199.584 dòng tổng, đủ khóa và cutoff. 41 tests mới, Ruff
+  đạt; toàn repo 538 passed, hai cảnh báo cũ MLflow/cache pytest.
+  Chưa commit mục 1, chưa có đề xuất đặt hàng, UI hoặc chi phí mới.
+
+[Hướng dẫn tuần 8](week8_integration.md),
+[kết quả tham chiếu và trạng thái xác nhận](../reports/week8_integration.md).
+
+- [Đã xác nhận] Sinh viên gửi bundle `9c94cca2343a4e209d031079f5c34766`:
+  ba file dữ liệu giống từng byte tham chiếu, manifest chỉ khác mã.
+  41 tests mới đạt (5,06 giây), toàn repo 538 passed (55,05 giây),
+  một cảnh báo deprecation MLflow. Mục 1 đã xác nhận.
