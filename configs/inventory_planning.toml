@@ -1,0 +1,21 @@
+# Week 8 integration example. Inputs and parameters are illustrative, not tuned.
+[source]
+bundle = "reports/demo/forecast_bundles/9c94cca2343a4e209d031079f5c34766"
+
+[request]
+series_id = "FOODS_2_148_WI_1_evaluation"
+origin_day = 1633
+on_hand = 5
+simulation_days = 28
+
+[[pending_orders]]
+arrival_day = 1635
+quantity = 4
+
+[policy]
+lead_time_days = 3
+history_days = 56
+safety_multiplier = 1.0
+order_cover_days = 7
+quantile = 0.95
+threshold_scale = 1.0

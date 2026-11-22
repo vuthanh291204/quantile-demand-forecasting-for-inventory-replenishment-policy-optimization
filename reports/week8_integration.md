@@ -1,6 +1,6 @@
 # Tuần 8 — Tiến độ ghép mô hình và demo
 
-**Ngày 22/11/2026: mục 1 đã được sinh viên xác nhận; tiếp theo là mục 2.**
+**Mục 1 đã commit `3c4735d`; mục 2 đã được sinh viên xác nhận.**
 
 Đã có phần nền tuần 1–7: tập con 297 chuỗi FOODS tại CA_3/TX_2/WI_1,
 baseline, LightGBM ngày/phân vị tổng, GRU ngày, ba chính sách, simulator,
@@ -44,16 +44,65 @@ thiếu file, sai số dòng và kịch bản không có dự báo. Vòng xuất
 kiểm tra không ghi đè nguồn hoặc lần xuất trước; dữ liệu trả cho một
 lựa chọn có mốc chính xác và là bản sao, không dùng dự báo của ngày khác.
 
-## Phần chưa thực hiện
-
-Chưa có lời gọi đề xuất lượng đặt từ tồn người dùng nhập, vòng mô
-phỏng mới, ghép mức đáp ứng thực tế, bảng chi phí mới hoặc Streamlit.
-Chưa đánh giá test tồn kho. Số test phần mềm đạt không chứng minh
-giảm chi phí kho; kết quả và các giới hạn tuần 6–7 được giữ nguyên.
-
 Sinh viên gửi bundle
 [`9c94cca2343a4e209d031079f5c34766`](demo/forecast_bundles/9c94cca2343a4e209d031079f5c34766/manifest.json).
 Ba file dự báo khớp từng byte tham chiếu, manifest chỉ khác mã bundle.
 Kiểm thử sinh viên: **41 passed in 5.06s**, toàn repo **538 passed,
 1 warning in 55.05s**; cảnh báo deprecation MLflow đã biết. Mục 1 được
 xác nhận; commit tiếng Anh trước khi ghép quyết định và mô phỏng.
+
+Mục 1 đã commit `3c4735d`: `Export verified forecast bundles for the inventory demo`.
+
+## Mục 2 — Quyết định cuối ngày và chạy ba chính sách
+
+Tham chiếu
+[`76d2f5f528064bd68554ec2eefc5993e`](simulation/week8_planning/76d2f5f528064bd68554ec2eefc5993e/run_info.json).
+[Cấu hình và lệnh xác nhận](../docs/week8_planning.md).
+
+Một chuỗi demo `FOODS_2_148_WI_1_evaluation`, tồn cuối d_1633 là **5**,
+**4** đơn vị đang về d_1635. Đây là **đầu vào giả định**; M5 không có
+trạng thái kho thật. Cấu hình W=56, k=1, cover=7, q tổng 0,95, scale=1,
+L=3 công bố trước, không chọn theo chi phí của lần chạy này.
+
+Vị thế ban đầu 9. Nhánh cố định dùng r=6/Q=7 tính từ train; lịch sử
+dùng s=5/S=11 tại d_1633; hai cách chưa đặt. Phân vị tổng dùng
+s=15/S=24 nên đặt **15**, đến d_1636. Nhập hàng đang về có tác động
+trực tiếp tới lượng đặt: phải bù từ vị thế 9, không chỉ từ tồn 5.
+
+Mô phỏng ba cách từ d_1634–d_1661: **84 dòng nhật ký**, **87 quyết định**
+(kể cả quyết định ban đầu). Cùng nhu cầu 21, đáp ứng 21, bán mất 0,
+unit fill rate 100% và đạt mục tiêu 95% trong kịch bản này. Chi phí
+cố định/lịch sử/phân vị lần lượt **0,318663013699 / 0,284887671233 /
+0,599145205479 USD**. Chỉ có chi phí lưu kho vì phí đặt giả định bằng 0;
+giá đại diện 2,68 USD tại d_1605, tỷ lệ 20%/năm, 365 ngày/năm.
+
+Các số này kiểm tra luồng ghép trên một đầu vào, không đại diện cho
+297 chuỗi hoặc một chính sách tự chọn đã được kiểm chứng. Không thay
+cho so sánh mức đáp ứng thực tế ở mục 3 hay kết quả nghiên cứu chính.
+
+Đã đối chiếu độc lập mọi nhận hàng/pipeline, ngưỡng thống kê và phân
+vị, mức chi phí và checksum snapshot; đơn ban đầu chỉ xuất hiện một
+lần. Tests có ca tính tay, đóng cửa vẫn nhận hàng, qua mốc refit,
+pipeline trùng ngày, phí đặt dương, no-demand, đầu vào lỗi/thiếu dữ liệu
+và đổi tương lai không đổi quyết định trước đó. **33 tests mới đạt**,
+Ruff đạt; toàn repo **571 passed, 2 warnings in 90.29s**. Cảnh báo cũ
+MLflow và cache pytest trong sandbox, không có lỗi kiểm thử.
+
+`evaluate_inventory` giữ phạm vi t+1..cuối. Phí đặt đầu tiên tại t
+được ghi riêng, cộng trong `decision_and_future_total_cost`; không
+bỏ sót phí đầu hoặc tính thêm phí cho pipeline có trước yêu cầu.
+Artifact lưu code/cấu hình/manifest thực dùng và checksum; mỗi lần
+chạy là thư mục mới, không ghi đè nguồn hay lịch sử.
+
+## Phần chưa thực hiện
+
+Run sinh viên
+[`1cd78628bb794db5988970ed41351af3`](simulation/week8_planning/1cd78628bb794db5988970ed41351af3/run_info.json)
+khớp ba file kết quả và toàn bộ snapshot theo từng byte; metadata chỉ
+khác run_id. 33 tests mới đạt trong 4,73 giây; toàn repo **571 passed,
+1 warning in 55.72s**, cảnh báo MLflow đã biết. Mục 2 đã xác nhận.
+
+Commit mục 2 trước khi chuyển mục 3. Chưa ghép
+mức đáp ứng thực tế/tổng hợp nhiều chuỗi ở tuần 8, chưa có Streamlit
+hoặc đánh giá test tồn kho chính. Các kết quả tuần 6–7 giữ nguyên;
+kiểm thử phần mềm không thay cho bằng chứng hiệu quả đặt hàng.

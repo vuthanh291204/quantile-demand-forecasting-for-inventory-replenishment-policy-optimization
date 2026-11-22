@@ -4,3 +4,5 @@ reports/pytorch/mlflow_import/** -text whitespace=cr-at-eol
 reports/pytorch/validation_comparison/** -text whitespace=cr-at-eol
 # Keep Matplotlib SVG bytes, including generated path whitespace, unchanged.
 reports/pytorch/validation_comparison/**/*.svg -whitespace
+# Keep replay ledgers, manifests and execution snapshots byte-identical.
+reports/simulation/week8_planning/** -text whitespace=cr-at-eol

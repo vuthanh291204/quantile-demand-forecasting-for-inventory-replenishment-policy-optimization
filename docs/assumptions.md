@@ -1,4 +1,4 @@
-# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 8, mục 1)
+# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 8, mục 2)
 
 Định hướng cập nhật ngày 18/11/2026: **ưu tiên sản phẩm hỗ trợ bổ sung
 hàng chạy ổn và có hiệu quả được kiểm chứng**. Vai trò PyTorch và ưu tiên
@@ -1362,3 +1362,44 @@ trạng thái kiểm tra ở [tài liệu tuần 5](week5_simulation.md).
   ba file dữ liệu giống từng byte tham chiếu, manifest chỉ khác mã.
   41 tests mới đạt (5,06 giây), toàn repo 538 passed (55,05 giây),
   một cảnh báo deprecation MLflow. Mục 1 đã xác nhận.
+
+## 48. Quyết định và mô phỏng từ tồn cuối ngày (Tuần 8, mục 2)
+
+- [Triển khai] Mục 1 commit `3c4735d`. Planner dùng tồn cuối ngày t
+  và các đơn đến sau t; đơn mới đến t+L. Mô phỏng từ t+1, thêm đơn
+  ban đầu vào pipeline đúng một lần. Dòng cùng ngày về được cộng lại;
+  ngày đến ≤t hoặc lượng âm/lẻ bị từ chối.
+- [Cấu hình công bố trước, chưa tối ưu] Ví dụ chuỗi demo tại d_1633:
+  tồn 5, 4 đơn vị về d_1635; L=3, W=56, k=1, cover=7, q tổng 0,95,
+  scale=1. M5 không cung cấp tồn/pipeline; các lượng đó tự đặt.
+  Cố định lấy r/Q từ train tại d_1605; lịch sử cập nhật mỗi ngày;
+  phân vị tổng dùng đúng origin/cutoff từng ngày. Không chọn chính
+  sách/tham số bằng kết quả mô phỏng mới hay bảng chọn cả validation.
+- [Giữ thông tin nhân quả] Planner cắt lịch sử tới t; khi chạy sau t,
+  lịch sử chỉ nhận prefix đã quan sát của simulator, gồm nhu cầu mất
+  theo giả định quan sát đầy đủ đã chốt. Không đưa nhãn tương lai vào
+  quyết định. Giữ tồn/pipeline qua mốc refit; ngày đóng cửa không đặt
+  hoặc phát sinh nhu cầu, vẫn nhận hàng và đếm ngày.
+- [Chi phí] Giữ giá bán tại d_1605 làm giá trị đại diện, lưu kho
+  20%/năm và phí đặt 0 theo thiết lập cũ. Metric gốc tính t+1..cuối;
+  phí đơn mới tại t ghi riêng và cộng vào `decision_and_future_total_cost`.
+  Không tính phí cho đơn đã có trước quyết định hoặc thêm lưu kho t.
+  Kiểm thử phí dương bảo đảm đơn ban đầu không bị bỏ hoặc đếm đôi.
+- [Đã kiểm tra cục bộ, chờ sinh viên] Run
+  `76d2f5f528064bd68554ec2eefc5993e`: 84 dòng nhật ký, 87 quyết định.
+  Ba đơn ban đầu 0/0/15; cùng nhu cầu 21 và đáp ứng 21 trong 28 ngày.
+  Chi phí 0,318663013699 / 0,284887671233 / 0,599145205479 USD theo
+  giả định đã nêu. Đã đối chiếu độc lập pipeline, ngưỡng và chi phí.
+  Chưa kết luận tổng thể, chưa ghép service nhiều chuỗi, chưa làm UI
+  hoặc test tồn kho chính. Chờ output trước commit mục 2.
+- [Kiểm thử] 33 tests mới và Ruff đạt; toàn repo 571 passed trong
+  90,29 giây, hai cảnh báo cũ MLflow/cache pytest trong sandbox.
+  Ca đổi nhu cầu sau một ngày không đổi quyết định trước ngày đó;
+  có ca tính tay, no-demand, đóng cửa/nhận hàng, refit và phí đặt dương.
+
+[Giao thức và lệnh chạy mục 2](week8_planning.md).
+
+- [Đã xác nhận] Run sinh viên `1cd78628bb794db5988970ed41351af3` khớp
+  ba file kết quả/snapshot từng byte; metadata chỉ khác run_id.
+  33 tests đạt (4,73 giây), toàn repo 571 passed (55,72 giây), một
+  cảnh báo deprecation MLflow. Mục 2 đã xác nhận.

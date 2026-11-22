@@ -1,6 +1,6 @@
 # Tuần 8 — Ghép dự báo, đặt hàng và demo tối thiểu
 
-**Mục 1 đã được sinh viên xác nhận; tiếp theo là mục 2.**
+**Mục 1 đã commit `3c4735d`; mục 2 đã được sinh viên xác nhận.**
 Đọc [mục tiêu](project_objectives.md), [giả định](assumptions.md),
 [bàn giao tuần 7](week8_handoff.md) và file tiến độ sinh viên cung cấp
 ở `D:\Downloads\do_an_3_tien_do.md`.
@@ -130,3 +130,5 @@ giống từng byte tham chiếu; manifest chỉ khác `bundle_id`. Kiểm thử
 41 passed (5,06 giây), toàn repo 538 passed (55,05 giây), một cảnh báo
 deprecation MLflow đã biết. Mục 1 được xác nhận, commit tiếng Anh
 trước khi triển khai mục 2.
+
+[Mục 2: quyết định đặt hàng, mô phỏng và lệnh xác nhận](week8_planning.md).
