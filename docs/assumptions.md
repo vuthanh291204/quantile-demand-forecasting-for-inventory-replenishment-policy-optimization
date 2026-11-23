@@ -1,4 +1,4 @@
-# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 8, mục 4)
+# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 8, mục 5)
 
 Định hướng cập nhật ngày 18/11/2026: **ưu tiên sản phẩm hỗ trợ bổ sung
 hàng chạy ổn và có hiệu quả được kiểm chứng**. Vai trò PyTorch và ưu tiên
@@ -1485,3 +1485,38 @@ trạng thái kiểm tra ở [tài liệu tuần 5](week5_simulation.md).
   run_id. Sinh viên đã xem hình; không cần gửi lại ảnh. 17 tests đạt
   (3,48 giây), toàn repo 613 passed (79,53 giây), một cảnh báo MLflow.
   Mục 4 được xác nhận, có biên bản riêng, không sửa artifact cũ.
+
+## 51. Bảng so sánh tổng hợp (Tuần 8, mục 5)
+
+- [Nguồn đã xác nhận] Mục 4 commit `c66f0c6`. Ghép nguồn sinh viên
+  mục 3 `e096f815d616436290d860909d7f536f` và liên kết review mục 4
+  `05f34781b07d4c55af54359505f9cc0d`. Kiểm tra checksum, trạng thái
+  nguồn và biên bản đã xem hình. Không huấn luyện/mô phỏng/chọn tham
+  số mới hoặc đọc lại nhãn test; chỉ tính lại tổng hợp để đối chiếu.
+- [Ba phần] Ghép đúng 264; dung sai 0,005 trên 269; dung sai trên cùng
+  nhóm 264. Không trộn nhóm, kỳ hoặc trạng thái đầu. Ngay cả trên cùng
+  tập chuỗi, mức đáp ứng vẫn có thể đổi khi cho dung sai, không gọi
+  giảm chi phí là cải thiện mô hình. Giữ riêng ví dụ 28 ngày mục 4.
+- [Cách tổng hợp] Phần chính: service trung bình theo chuỗi 97,783363%,
+  gộp theo lượng 98,999898%, đều bằng nhau giữa ba cách. Giá trị/chi
+  phí/mẫu nguồn giữ đúng mục 3. Cố định/lịch sử không có backend mô
+  hình dự báo; GRU ngày chưa có dòng chi phí kho vì thiếu đích tổng.
+- [Không bỏ thất bại] 594 dòng rộng giữ đủ chuỗi/dung sai; cấu hình,
+  fill rate hoặc chi phí chưa xác định vẫn null, không thay bằng 0.
+  Có bảng độ bao phủ và ghép cặp, chi phí USD/chuỗi/cả 168 ngày.
+- [Đã kiểm tra cục bộ, chờ sinh viên] Run
+  `4b355c9d6efa445e98e8366bfd30aefb`: bốn CSV 9/8/6/594 dòng và HTML.
+  Tính lại số liệu khớp JSON nguồn, kiểm tra đủ dòng/cột/liên kết của
+  bốn bảng HTML, không sửa lịch sử. 15 tests mới và Ruff đạt; toàn
+  repo 628 passed (96,98 giây), hai cảnh báo cũ MLflow/cache pytest.
+- [Giới hạn] Đây là tổng hợp đối chiếu hậu kiểm validation, không
+  phải khuyến nghị sinh ra trước kỳ hoặc test độc lập. Chưa có demo
+  Streamlit nên Mốc 2 sản phẩm chưa hoàn tất. Chờ output sinh viên
+  trước commit mục 5, chưa triển khai mục 6.
+
+[Bảng HTML/CSV, phạm vi và lệnh xác nhận](week8_comparison.md).
+
+- [Đã xác nhận] Run sinh viên `daceb4362aa04535ac455b88df36a966` khớp
+  bốn CSV, HTML và snapshot từng byte; metadata chỉ khác run_id.
+  15 tests đạt (4,25 giây), toàn repo 628 passed (79,41 giây), một
+  cảnh báo MLflow. Ngày 23/11/2026, sinh viên yêu cầu tiếp tục mục 6.

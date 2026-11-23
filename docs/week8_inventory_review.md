@@ -1,7 +1,7 @@
 # Tuần 8, mục 4 — Kiểm tra vài sản phẩm bằng hình và nhật ký
 
-**Mục 4 đã được sinh viên xác nhận output và đã xem cả ba hình.**
-Commit mục 4 trước khi làm mục 5. Mục 3 đã xác nhận và commit `0343c1c`
+**Mục 4 đã được sinh viên xác nhận output/hình và commit `c66f0c6`.**
+Mục 3 đã xác nhận và commit `0343c1c`
 (`Compare inventory costs at matched attained service levels`).
 [Kế hoạch tuần 8](week8_integration.md), [mục tiêu](project_objectives.md),
 [giả định](assumptions.md).

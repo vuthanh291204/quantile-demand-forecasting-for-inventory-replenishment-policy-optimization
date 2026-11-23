@@ -1,0 +1,162 @@
+<!doctype html><html lang='vi'><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Bảng tổng hợp tồn kho tuần 8</title><style>body{font:16px/1.55 'Segoe UI',sans-serif;max-width:1350px;margin:32px auto;padding:0 20px;color:#20252b}h1,h2{font-weight:600}section{margin:32px 0}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #d7dce1}th{background:#f3f5f7}li{margin:8px 0}.note{border-left:3px solid #2364AA;padding-left:14px}</style><h1>So sánh ba cách đặt hàng trên validation</h1><p class='note'>Đây là đối chiếu hậu kiểm trong lưới đã thử, chưa là khuyến nghị có thể sinh ra ở đầu kỳ và chưa là đánh giá test độc lập. Trên nhóm ghép đúng, nhánh phân vị có tổng chi phí cao hơn cả hai baseline.</p><p>Nguồn: M5, d_1606–d_1773; mục tiêu tối thiểu 95%. Mỗi chuỗi được giữ cùng nhu cầu/trạng thái đầu/pipeline/thời gian chờ/định giá giữa ba cách.</p><section><h2>So sánh chính: cùng mức đáp ứng thực tế</h2><p>Cùng 264 chuỗi giữa ba cách; tổng tập con 297 chuỗi.</p><div class='scroll'><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Cách đặt hàng</th>
+      <th>Nguồn dự báo</th>
+      <th>Chi phí TB (USD/chuỗi/168 ngày)</th>
+      <th>Tổng chi phí (USD)</th>
+      <th>Đáp ứng TB theo chuỗi</th>
+      <th>Đáp ứng gộp theo lượng</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Ngưỡng cố định</td>
+      <td>Không dùng mô hình dự báo</td>
+      <td>3.363218</td>
+      <td>887.889507</td>
+      <td>97.783363%</td>
+      <td>98.999898%</td>
+    </tr>
+    <tr>
+      <td>Thống kê lịch sử (s,S)</td>
+      <td>Không dùng mô hình dự báo</td>
+      <td>3.498021</td>
+      <td>923.477595</td>
+      <td>97.783363%</td>
+      <td>98.999898%</td>
+    </tr>
+    <tr>
+      <td>Theo phân vị tổng</td>
+      <td>LightGBM phân vị tổng</td>
+      <td>3.689457</td>
+      <td>974.016778</td>
+      <td>97.783363%</td>
+      <td>98.999898%</td>
+    </tr>
+  </tbody>
+</table></div></section><section><h2>Đối chiếu bổ sung: cho phép chênh tối đa 0.5 điểm phần trăm</h2><p>Cùng 269 chuỗi giữa ba cách; tổng tập con 297 chuỗi.</p><div class='scroll'><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Cách đặt hàng</th>
+      <th>Nguồn dự báo</th>
+      <th>Chi phí TB (USD/chuỗi/168 ngày)</th>
+      <th>Tổng chi phí (USD)</th>
+      <th>Đáp ứng TB theo chuỗi</th>
+      <th>Đáp ứng gộp theo lượng</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Ngưỡng cố định</td>
+      <td>Không dùng mô hình dự báo</td>
+      <td>2.836701</td>
+      <td>763.072488</td>
+      <td>97.002196%</td>
+      <td>97.104638%</td>
+    </tr>
+    <tr>
+      <td>Thống kê lịch sử (s,S)</td>
+      <td>Không dùng mô hình dự báo</td>
+      <td>3.076866</td>
+      <td>827.677019</td>
+      <td>96.994899%</td>
+      <td>97.135683%</td>
+    </tr>
+    <tr>
+      <td>Theo phân vị tổng</td>
+      <td>LightGBM phân vị tổng</td>
+      <td>3.204176</td>
+      <td>861.923359</td>
+      <td>97.022999%</td>
+      <td>97.192294%</td>
+    </tr>
+  </tbody>
+</table></div></section><section><h2>Đối chiếu bổ sung trên nhóm chuỗi cố định của phần chính</h2><p>Cùng 264 chuỗi giữa ba cách; tổng tập con 297 chuỗi.</p><div class='scroll'><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Cách đặt hàng</th>
+      <th>Nguồn dự báo</th>
+      <th>Chi phí TB (USD/chuỗi/168 ngày)</th>
+      <th>Tổng chi phí (USD)</th>
+      <th>Đáp ứng TB theo chuỗi</th>
+      <th>Đáp ứng gộp theo lượng</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Ngưỡng cố định</td>
+      <td>Không dùng mô hình dự báo</td>
+      <td>2.828167</td>
+      <td>746.636115</td>
+      <td>97.002433%</td>
+      <td>97.103890%</td>
+    </tr>
+    <tr>
+      <td>Thống kê lịch sử (s,S)</td>
+      <td>Không dùng mô hình dự báo</td>
+      <td>3.075765</td>
+      <td>812.001874</td>
+      <td>97.000991%</td>
+      <td>97.142033%</td>
+    </tr>
+    <tr>
+      <td>Theo phân vị tổng</td>
+      <td>LightGBM phân vị tổng</td>
+      <td>3.212218</td>
+      <td>848.025474</td>
+      <td>97.023871%</td>
+      <td>97.195062%</td>
+    </tr>
+  </tbody>
+</table></div></section><h2>Độ bao phủ và trường hợp không so được</h2><div class='scroll'><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Dung sai (tỷ lệ)</th>
+      <th>Trạng thái</th>
+      <th>Số chuỗi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0.000</td>
+      <td>Ghép được</td>
+      <td>264</td>
+    </tr>
+    <tr>
+      <td>0.000</td>
+      <td>Chưa đủ cách đạt mục tiêu</td>
+      <td>21</td>
+    </tr>
+    <tr>
+      <td>0.000</td>
+      <td>Chưa ghép được mức đáp ứng</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <td>0.000</td>
+      <td>Không có nhu cầu</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <td>0.005</td>
+      <td>Ghép được</td>
+      <td>269</td>
+    </tr>
+    <tr>
+      <td>0.005</td>
+      <td>Chưa đủ cách đạt mục tiêu</td>
+      <td>21</td>
+    </tr>
+    <tr>
+      <td>0.005</td>
+      <td>Chưa ghép được mức đáp ứng</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>0.005</td>
+      <td>Không có nhu cầu</td>
+      <td>6</td>
+    </tr>
+  </tbody>
+</table></div><p>Không có nhu cầu: fill rate không xác định. Chưa đủ đạt hoặc chưa ghép được: không gán chi phí so sánh bằng 0. Nhóm ghép có thể thiên về chuỗi dễ ghép; không đại diện cho mọi sản phẩm.</p><h2>Đọc kết quả chính</h2><ul><li>Phân vị so với Ngưỡng cố định: chênh tổng chi phí +9.700224%; rẻ hơn 98, bằng 3, đắt hơn 163 chuỗi.</li><li>Phân vị so với Thống kê lịch sử (s,S): chênh tổng chi phí +5.472703%; rẻ hơn 124, bằng 3, đắt hơn 137 chuỗi.</li></ul><p>Trung bình theo chuỗi: mỗi chuỗi có trọng số ngang nhau. Gộp theo lượng: tổng lượng đáp ứng chia tổng nhu cầu, nên chuỗi bán nhiều có ảnh hưởng lớn hơn. Không so trung bình giữa hai nhóm khác nhau như một cải thiện mô hình.</p><h2>Giả định và phạm vi chi phí</h2><p>L=3 ngày; lưu kho 20%/năm, 365 ngày/năm; phí đặt 0.0 USD/lần. Dùng giá bán M5 tại d_1605 làm giá trị hàng đại diện, không phải giá vốn. Chỉ tính lưu kho; chưa phải tổng chi phí kinh doanh. Doanh số đại diện nhu cầu là giả định.</p><p>GRU hiện chỉ có phân vị ngày, chưa có phân vị tổng cho chính sách đặt hàng nên không có dòng chi phí GRU. Cố định/lịch sử không dùng mô hình dự báo; không nhân bản hai cách này thành các cặp mô hình giả.</p><p>Nhóm chẩn đoán ba sản phẩm ở mục 4 dùng trạng thái đầu và kỳ 28 ngày riêng; <a href='../../week8_inventory_review/05f34781b07d4c55af54359505f9cc0d/report.html'>xem hình và nhật ký đã xác nhận</a>. Không gộp các ví dụ đó vào bảng so sánh chính.</p><p><a href='comparison_costs.csv'>Bảng chi phí đầy đủ</a> · <a href='coverage.csv'>Độ bao phủ</a> · <a href='paired_costs.csv'>Đối chiếu ghép cặp</a> · <a href='series_comparison.csv'>Trạng thái từng chuỗi</a></p><p>Bước tiếp theo là demo Streamlit tối thiểu; Mốc 2 sản phẩm chưa hoàn tất ở bảng này.</p></html>

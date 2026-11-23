@@ -1,0 +1,9 @@
+matching_tolerance,status,status_label,n_series,n_series_total
+0.0,matched,Ghép được,264,297
+0.0,unmatched_target,Chưa đủ cách đạt mục tiêu,21,297
+0.0,unmatched_service,Chưa ghép được mức đáp ứng,6,297
+0.0,no_demand,Không có nhu cầu,6,297
+0.005,matched,Ghép được,269,297
+0.005,unmatched_target,Chưa đủ cách đạt mục tiêu,21,297
+0.005,unmatched_service,Chưa ghép được mức đáp ứng,1,297
+0.005,no_demand,Không có nhu cầu,6,297

@@ -1,0 +1,7 @@
+population,matching_tolerance,baseline_policy,n_series,sum_cost_change_usd,relative_sum_cost_change,quantile_cheaper,equal_cost,quantile_more_expensive
+exact,0.0,fixed,264,86.12727123287672,0.09700224022074573,98,3,163
+exact,0.0,historical,264,50.53918356164383,0.054727027338311134,124,3,137
+within_tolerance,0.005,fixed,269,98.8508712328767,0.1295432253553692,102,3,164
+within_tolerance,0.005,historical,269,34.24633972602736,0.04137645353502191,131,3,135
+within_tolerance_on_exact_cohort,0.005,fixed,264,101.38935890410957,0.13579487632313172,99,3,162
+within_tolerance_on_exact_cohort,0.005,historical,264,36.02359999999997,0.04436393702364217,128,3,133

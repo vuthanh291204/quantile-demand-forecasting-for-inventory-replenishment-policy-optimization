@@ -1,7 +1,8 @@
 # Tuần 8 — Tiến độ ghép mô hình và demo
 
 **Mục 1 đã commit `3c4735d`, mục 2 commit `5239573`;
-mục 3 commit `0343c1c`; mục 4 đã được sinh viên xác nhận.**
+mục 3 commit `0343c1c`, mục 4 commit `c66f0c6`;
+mục 5 đã được sinh viên xác nhận; tiếp theo là Streamlit.**
 
 Đã có phần nền tuần 1–7: tập con 297 chuỗi FOODS tại CA_3/TX_2/WI_1,
 baseline, LightGBM ngày/phân vị tổng, GRU ngày, ba chính sách, simulator,
@@ -192,8 +193,6 @@ Sau chỉnh trình bày hình và ghép bảng, đã chạy lại lệnh xuất 
 cả ba PNG cuối; không có cảnh báo concat mới. Cờ manual review lúc
 xuất được giữ nguyên, việc xem thực tế ghi trong biên bản riêng.
 
-## Phần chưa thực hiện
-
 Run sinh viên
 [`05f34781b07d4c55af54359505f9cc0d`](simulation/week8_inventory_review/05f34781b07d4c55af54359505f9cc0d/run_info.json)
 khớp mọi CSV/JSON/HTML, ba PNG và snapshot từng byte; metadata chỉ khác
@@ -201,7 +200,49 @@ run_id. Sinh viên đã xem hình, xác nhận trong hội thoại. 17 tests m�
 đạt (3,48 giây), toàn repo **613 passed, 1 warning in 79.53s**; cảnh báo
 MLflow đã biết. Mục 4 đã xác nhận; commit trước khi làm mục 5.
 
-Chưa hoàn
-thiện bảng tổng hợp Mốc 2 hoặc Streamlit; chưa đánh giá test tồn kho
-chính. Lịch sử tuần 6–7 được giữ nguyên. Kiểm tra số học và hình chưa
-chứng minh chính sách đã tối ưu hoặc được kiểm chứng ngoài thực tế.
+Mục 4 commit `c66f0c6`: `Review inventory decisions with train-selected diagnostic cases`.
+
+## Mục 5 — Bảng tổng hợp từ nguồn đã xác nhận
+
+Run tham chiếu
+[`4b355c9d6efa445e98e8366bfd30aefb`](simulation/week8_comparison/4b355c9d6efa445e98e8366bfd30aefb/run_info.json),
+[báo cáo HTML](simulation/week8_comparison/4b355c9d6efa445e98e8366bfd30aefb/report.html),
+[hướng dẫn xác nhận](../docs/week8_comparison.md).
+
+Nguồn ghép service mục 3 và review mục 4 đều dùng run sinh viên đã
+xác nhận. Tái tính tổng hợp từ bảng lựa chọn và đối chiếu JSON nguồn,
+không mở lưới, học/chạy mô phỏng mới hoặc đọc nhãn test.
+
+Đã xuất bốn CSV: bảng chi phí 9 dòng (ba cách × ba phần), độ bao phủ
+8 dòng, ghép cặp 6 dòng, trạng thái rộng từng chuỗi 594 dòng. Bốn
+bảng HTML cùng giải thích tiếng Việt cho phần ghép đúng, phần dung
+sai và phần dung sai trên nhóm cố định, giữ đủ lý do không so được.
+Liên kết tới hình/nhật ký mục 4 nhưng không gộp các ví dụ 28 ngày vào
+chi phí 168 ngày. Giữ số đầy đủ ở CSV, chỉ định dạng trong HTML.
+
+Phần chính vẫn 264 chuỗi chung, service trung bình 97,783363% và gộp
+theo lượng 98,999898%, giống nhau giữa ba cách. Chi phí trung bình
+3,363218 / 3,498021 / 3,689457 USD/chuỗi/168 ngày; các kết quả mục 3
+không thay đổi. Chưa có dòng chi phí GRU vì GRU chỉ xuất phân vị ngày,
+không có phân vị tổng; không nhân bản hai baseline thành cặp mô hình giả.
+
+Giả định/giới hạn vẫn giữ: L=3, lưu kho 20%/năm, giá bán đại diện giá
+trị hàng, phí đặt 0, chỉ chi phí lưu kho; đối chiếu hậu kiểm validation
+trong lưới, chưa là test độc lập hay khuyến nghị trước kỳ. Giữ cùng
+nhóm chuỗi vẫn chưa nghĩa mức đáp ứng giữ nguyên khi đổi dung sai.
+
+Đã kiểm tra nguồn, checksum, số dòng/cột và liên kết bốn bảng HTML;
+giữ null cho trường hợp không so được. 15 tests mới và Ruff đạt;
+toàn repo **628 passed, 2 warnings in 96.98s**.
+
+## Phần chưa thực hiện
+
+Run sinh viên
+[`daceb4362aa04535ac455b88df36a966`](simulation/week8_comparison/daceb4362aa04535ac455b88df36a966/run_info.json)
+khớp bốn CSV/HTML/snapshot từng byte; metadata chỉ khác run_id. 15 tests
+mới đạt (4,25 giây), toàn repo **628 passed, 1 warning in 79.41s**,
+cảnh báo MLflow đã biết. Ngày 23/11/2026, mục 5 được xác nhận.
+
+Commit mục 5 trước khi làm mục 6. Demo Streamlit tối thiểu chưa
+triển khai; chưa hoàn tất Mốc 2 sản phẩm hoặc test tồn kho chính.
+Các kết quả lịch sử được giữ nguyên.

@@ -1,7 +1,8 @@
 # Tuần 8 — Ghép dự báo, đặt hàng và demo tối thiểu
 
 **Mục 1 commit `3c4735d`, mục 2 commit `5239573`;
-mục 3 commit `0343c1c`; mục 4 đã được sinh viên xác nhận.**
+mục 3 commit `0343c1c`, mục 4 commit `c66f0c6`;
+mục 5 đã được sinh viên xác nhận; tiếp theo là Streamlit.**
 Đọc [mục tiêu](project_objectives.md), [giả định](assumptions.md),
 [bàn giao tuần 7](week8_handoff.md) và file tiến độ sinh viên cung cấp
 ở `D:\Downloads\do_an_3_tien_do.md`.
@@ -137,3 +138,5 @@ trước khi triển khai mục 2.
 [Mục 3: ghép đúng mức đáp ứng thực tế và đối chiếu chi phí](week8_matching.md).
 
 [Mục 4: ba sản phẩm, biểu đồ và nhật ký để kiểm tra bằng tay](week8_inventory_review.md).
+
+[Mục 5: bảng tổng hợp và báo cáo HTML từ nguồn đã xác nhận](week8_comparison.md).

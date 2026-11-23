@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "status": "FINISHED",
+  "run_id": "4b355c9d6efa445e98e8366bfd30aefb",
+  "sources": {
+    "matching_run": "e096f815d616436290d860909d7f536f",
+    "inventory_review_run": "05f34781b07d4c55af54359505f9cc0d"
+  },
+  "source_protocol": {
+    "calibration": {
+      "lead_time_days": 3,
+      "model_refit_days": 28,
+      "initial_history_days": 56,
+      "initial_cover_days": 7,
+      "initial_safety_multiplier": 2.0,
+      "history_days": [
+        28,
+        56,
+        112
+      ],
+      "safety_multipliers": [
+        0.0,
+        1.0,
+        2.0,
+        4.0
+      ],
+      "order_cover_days": [
+        1,
+        3,
+        7
+      ],
+      "quantiles": [
+        0.5,
+        0.9,
+        0.95
+      ],
+      "forecast_scales": [
+        0.5,
+        1.0,
+        1.5,
+        2.0
+      ]
+    },
+    "split": {
+      "first_day": 1,
+      "train_end": 1605,
+      "valid_end": 1773,
+      "last_day": 1941,
+      "horizon": 28,
+      "closed_month": 12,
+      "closed_day": 25
+    },
+    "costs": {
+      "holding": {
+        "annual_holding_rate": 0.2,
+        "days_per_year": 365
+      },
+      "fixed_order_cost": 0.0
+    },
+    "service": {
+      "metric": "unit_fill_rate",
+      "primary_target": 0.95,
+      "sensitivity_targets": [
+        0.9,
+        0.95,
+        0.98
+      ]
+    },
+    "input_sha256": "3324375dc69ef1594b6818adc18131190a84c9b493ce7ae531955c9536c571f3",
+    "selection_rule": "minimum cost feasible; ties lower fill, fewer orders, candidate id",
+    "initial_orders": {},
+    "test_evaluated": false,
+    "initial_rule": "ceil(train_mean_daily*(L+cover)+initial_k*train_std_L)"
+  },
+  "source_rows": {
+    "selected": 1782,
+    "statuses": 594
+  },
+  "source_metadata_sha256": {
+    "matching": "a2bde224be1fe60144c294d84193847e4df20be0a63df08e5966dfcff73762bc",
+    "review": "c22d21ef9b354c246251a0a000773441a851bdee047dd3b84608ae29179a748e",
+    "review_confirmation": "0af9a7dfb7f7dd6526b9c1542be751c55210dc62d23c6d966d739631e191a801"
+  },
+  "model_trained": false,
+  "inventory_simulated": false,
+  "test_evaluated": false,
+  "new_parameter_selection": false,
+  "product_milestone_complete": false,
+  "scope": "confirmed_retrospective_validation_comparison_tables",
+  "table_rows": {
+    "comparison_costs.csv": 9,
+    "coverage.csv": 8,
+    "paired_costs.csv": 6,
+    "series_comparison.csv": 594
+  },
+  "artifact_sha256": {
+    "comparison_costs.csv": "e908f6560a1c83d84808e2f8c25e1c86339028271224a79f73f436a468f16f6a",
+    "coverage.csv": "3409d3deccea473c304c48e4e652558fa5ec627d5e1fbbd8a281918c08c0fc3e",
+    "paired_costs.csv": "f4863bc8815f8effb00e4cb7f6e696efb6c52d396425894ef0b21935ed0fa509",
+    "series_comparison.csv": "9451d40e129e50ec0645ca8050a88394583d73b2831ff838ccec4779efb5e0be",
+    "report.html": "f51d9f22bf1ae9280bde82326b339e890755629ee6221b95a042e972ec2c20fc"
+  },
+  "snapshot_sha256": {
+    "snapshot/configs/inventory_comparison.toml": "43b5a4ef2c972e4eb9978a9c01e78ac5f9f6f40d3fb036d6d5c5bbf4d903a6a5",
+    "snapshot/src/simulation/comparison_report.py": "9c735ee1f158f9484c8fa89f3f430eeeab6186a8fccaff9791d41fec358b2673",
+    "snapshot/src/simulation/run_comparison_report.py": "0f211e48bce834177a4f82ffcd3bef5854604e1d9f75d93ecde0cb2814757a44"
+  }
+}
