@@ -21,6 +21,8 @@ trước khi tiếp tục phát triển. PyTorch là ứng viên cải thiện c
 - [Tuần 8, mục 4: kiểm tra vài sản phẩm bằng hình và nhật ký](docs/week8_inventory_review.md).
 - [Tuần 8, mục 5: bảng so sánh tổng hợp](docs/week8_comparison.md).
 - [Tuần 8, mục 6: chạy demo Streamlit và xác nhận](docs/week8_streamlit.md).
+- [Báo cáo Mốc 2 tuần 8](reports/week8_milestone2.md).
+- [Tuần 8, mục 7: kịch bản trình bày và theo dõi góp ý](docs/week8_milestone2.md).
 
 Các file thư viện:
 
@@ -52,5 +54,7 @@ python -m streamlit run app/streamlit_app.py
 ```
 
 Cần dữ liệu đã xử lý và bundle đã chuẩn bị như hướng dẫn mục 6;
-không cần mở MLflow hoặc huấn luyện khi dùng demo. Tiếp theo là
-báo cáo Mốc 2; đóng gói Docker/môi trường sạch ở tuần 11.
+không cần mở MLflow hoặc huấn luyện khi dùng demo. Mục 6 commit
+`ff7dfcc`; báo cáo Mốc 2 đã chuẩn bị ở mục 7, chờ sinh viên tự gửi
+hoặc trình bày và ghi nhận phản hồi. Đóng gói Docker/môi trường sạch
+ở tuần 11; chưa triển khai tuần 9 trong mục 7.

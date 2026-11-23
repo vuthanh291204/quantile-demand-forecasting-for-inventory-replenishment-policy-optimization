@@ -3,6 +3,7 @@
 Mục 5 đã commit `938fecc`. **Mục 6 đã được sinh viên xác nhận ngày
 24/11/2026:** cài thư viện, 26 tests riêng và 654 tests toàn dự án
 đạt; sinh viên đã xem được giao diện và yêu cầu commit, tiếp tục mục 7.
+Commit mục 6: `ff7dfcc` — `Add the validated Streamlit inventory planning demo`.
 
 ## Chạy từ thư mục gốc dự án
 

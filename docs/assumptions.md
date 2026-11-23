@@ -1557,3 +1557,23 @@ trạng thái kiểm tra ở [tài liệu tuần 5](week5_simulation.md).
   một cảnh báo MLflow cũ. Sinh viên đã xem được giao diện và yêu cầu
   commit mục 6, tiếp tục mục 7. Không suy ra đã thử hết các ca thủ
   công hoặc agent đã trực tiếp xem UI từ lời xác nhận này.
+
+## 53. Chuẩn bị báo cáo Mốc 2 (Tuần 8, mục 7)
+
+- [Đã xác nhận] Mục 6 commit `ff7dfcc`. Đã chuẩn bị báo cáo ngắn cho
+  giảng viên, ví dụ demo, kết quả chính, giới hạn và câu hỏi xin góp ý.
+  Tài liệu nối tới nguồn đã xác nhận; không đổi code, huấn luyện,
+  chọn tham số hoặc tạo kết quả thí nghiệm mới.
+- [Giữ đúng kết luận] 264 chuỗi ghép đúng service, chi phí phân vị
+  cao hơn lịch sử khoảng 5,47%; chưa kết luận độ nhạy, lợi ích kho
+  thực tế hoặc ưu thế GRU cho đặt hàng. Demo tối thiểu đã có, quy
+  tắc lựa chọn/dự phòng đã kiểm chứng và môi trường sạch còn thiếu.
+- [Trạng thái giao tiếp] Phần chuẩn bị đã xong; chưa xác nhận sinh
+  viên đã gửi/trình bày hoặc có phản hồi giảng viên. Không tự đánh
+  dấu Mốc 2 đã báo cáo từ checkbox trong tài liệu tiến độ nguồn.
+  Sinh viên tự gửi/trình bày và bổ sung nhận xét thực tế sau đó.
+- [Phạm vi] Kịch bản 5–7 phút chỉ là gợi ý. Các kịch bản độ nhạy
+  tuần 9 cần chốt riêng; tài liệu này không mở thêm thí nghiệm.
+
+[Báo cáo Mốc 2](../reports/week8_milestone2.md),
+[kịch bản và theo dõi phản hồi](week8_milestone2.md).

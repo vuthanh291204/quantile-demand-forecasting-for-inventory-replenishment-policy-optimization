@@ -2,7 +2,8 @@
 
 **Mục 1 commit `3c4735d`, mục 2 commit `5239573`;
 mục 3 commit `0343c1c`, mục 4 commit `c66f0c6`;
-mục 5 commit `938fecc`; mục 6 Streamlit đã được sinh viên xác nhận.**
+mục 5 commit `938fecc`; mục 6 commit `ff7dfcc`.
+Mục 7 đã chuẩn bị báo cáo, chờ sinh viên gửi/trình bày và ghi nhận góp ý.**
 Đọc [mục tiêu](project_objectives.md), [giả định](assumptions.md),
 [bàn giao tuần 7](week8_handoff.md) và file tiến độ sinh viên cung cấp
 ở `D:\Downloads\do_an_3_tien_do.md`.
@@ -34,8 +35,10 @@ Giữ validation trong tuần 8–9; test tồn kho chính sau đóng băng tu�
 
 Mục 6: [demo Streamlit và lệnh xác nhận](week8_streamlit.md).
 Đã triển khai luồng cục bộ, kiểm tra AppTest và HTTP; việc xem giao
-diện được sinh viên xác nhận ngày 24/11/2026. Tiếp theo là chuẩn bị
-báo cáo Mốc 2 ở mục 7; sinh viên tự gửi giảng viên và xin góp ý.
+diện được sinh viên xác nhận ngày 24/11/2026. Mục 7 có
+[báo cáo Mốc 2](../reports/week8_milestone2.md) và
+[kịch bản trình bày/theo dõi phản hồi](week8_milestone2.md).
+Phần chuẩn bị đã xong; sinh viên tự gửi giảng viên và xin góp ý.
 
 ## Mục 1 — Đóng gói dự báo có sẵn
 

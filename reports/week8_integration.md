@@ -267,12 +267,12 @@ kiểm tra thay nhãn tương lai không đổi đề xuất ban đầu, báo l�
 Toàn repo **654 passed, 1 warning in 99.07s**; cảnh báo deprecation
 MLflow đã biết. Không đổi thuật toán planner hoặc artifact cũ.
 
-Chưa xem giao diện bằng mắt: browser host không khả dụng, công cụ
-desktop bị dừng vì không xác định được URL đủ tin cậy. Không có
-ảnh chụp UI. Chờ sinh viên thử các ca trong
-[hướng dẫn mục 6](../docs/week8_streamlit.md) và gửi xác nhận trước
-commit. Chưa làm mục 7/Mốc 2, môi trường sạch/Docker hoặc test tồn
-kho chính. Thời gian đề xuất/replay hiển thị tại từng lần chạy;
+Ở lần kiểm tra cục bộ trước khi sinh viên xác nhận, agent chưa xem
+giao diện bằng mắt: browser host không khả dụng, công cụ desktop bị
+dừng vì không xác định được URL đủ tin cậy. Không có ảnh chụp UI;
+khi đó chờ sinh viên thử các ca trong
+[hướng dẫn mục 6](../docs/week8_streamlit.md) và xác nhận trước commit.
+Thời gian đề xuất/replay hiển thị tại từng lần chạy;
 chưa đo độ trễ thao tác toàn luồng trong trình duyệt.
 
 Ngày 24/11/2026, sinh viên gửi output cài thư viện thành công,
@@ -283,3 +283,26 @@ cầu commit mục 6 rồi làm mục 7. Biên bản ở
 Xác nhận này không tự bao gồm mọi ca thủ công hoặc kiểm tra trực quan
 do agent thực hiện. Phần triển khai demo tối thiểu đã xác nhận;
 phần gửi báo cáo và xin phản hồi giảng viên còn lại ở mục 7.
+
+Mục 6 commit `ff7dfcc`: `Add the validated Streamlit inventory planning demo`.
+
+## Mục 7 — Chuẩn bị báo cáo Mốc 2
+
+Đã soạn [báo cáo cho giảng viên](week8_milestone2.md) và
+[kịch bản demo/theo dõi phản hồi](../docs/week8_milestone2.md). Nội
+dung giữ số liệu mục 3/5 và ví dụ mục 2/6, nêu rõ hai phạm vi khác
+nhau, giả định cơ sở và giới hạn; không tạo kết quả mới. Câu hỏi xin
+góp ý tập trung vào so cùng service, kịch bản độ nhạy, ưu tiên cải
+tiến và tiêu chí demo. Checklist sản phẩm cập nhật các phần đã có
+bằng chứng, giữ mở quy tắc lựa chọn/dự phòng và môi trường sạch.
+
+Phần chuẩn bị mục 7 đã hoàn tất. **Chưa ghi nhận sinh viên đã gửi/
+trình bày hoặc có phản hồi giảng viên**; cần sinh viên thực hiện và
+bổ sung sau. Chưa đóng toàn bộ bước giao tiếp Mốc 2 hoặc triển khai
+tuần 9. Chỉ thay tài liệu, không chạy lại mô hình, simulator hoặc
+bộ kiểm thử phần mềm khi không có thay đổi code.
+
+Đã đối chiếu số liệu báo cáo với nguồn mục 5 đã kiểm tra checksum;
+biên bản mục 6 khớp hash chín file nguồn. 100 liên kết nội bộ trong
+tám tài liệu liên quan trỏ tới file có thật; kiểm tra UTF-8, code
+fence và `git diff --check` đạt.

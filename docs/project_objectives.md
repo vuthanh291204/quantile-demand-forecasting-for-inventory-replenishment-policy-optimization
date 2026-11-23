@@ -34,24 +34,29 @@ mô hình và mức đáp ứng đạt thực tế; so sánh ba cách đặt hà
 đề xuất chính sách phù hợp theo sản phẩm/kịch bản cần được kiểm chứng
 trước khi coi là tính năng đã đạt hiệu quả.
 
-Các tiêu chí nghiệm thu sản phẩm còn phải thực hiện/kiểm tra:
+Trạng thái tiêu chí sản phẩm cập nhật ngày 24/11/2026. Các mục đánh
+dấu đã đạt trong phạm vi demo cục bộ/validation, có kiểm thử và sinh
+viên xác nhận xem được UI; chưa là nghiệm thu kho doanh nghiệp.
 
-- [ ] Chạy được luồng trên từ đầu đến cuối bằng Streamlit, với đầu vào
+- [x] Chạy được luồng trên từ đầu đến cuối bằng Streamlit, với đầu vào
   và thông báo lỗi rõ ràng, không phải tự chạy chuỗi script để dùng demo.
-- [ ] Đề xuất lượng đặt nguyên, không âm; xét cả hàng đang về và thời
+- [x] Đề xuất lượng đặt nguyên, không âm; xét cả hàng đang về và thời
   gian chờ; không dùng nhu cầu tương lai để ra quyết định.
-- [ ] Giải thích được một quyết định đặt hàng cụ thể và hiển thị diễn
+- [x] Giải thích được một quyết định đặt hàng cụ thể và hiển thị diễn
   biến nhu cầu, nhận hàng, đặt hàng, tồn và thiếu trong mô phỏng.
-- [ ] So sánh chính sách trên cùng điều kiện; hiển thị mức đáp ứng
+- [x] So sánh chính sách trên cùng điều kiện; hiển thị mức đáp ứng
   thực tế, phạm vi chi phí và trường hợp không đạt/không có nhu cầu.
 - [ ] Có quy tắc lựa chọn hoặc phương án dự phòng rõ ràng, đã kiểm tra;
   không trình bày cấu hình chưa đạt ràng buộc như một khuyến nghị hợp lệ.
-- [ ] Nạp mô hình/dự báo đã chuẩn bị, không huấn luyện trong lúc demo;
+- [x] Nạp mô hình/dự báo đã chuẩn bị, không huấn luyện trong lúc demo;
   chỉ cho chọn các kịch bản/thời gian chờ mà backend thực sự hỗ trợ.
 - [ ] Cùng đầu vào tạo lại được kết quả; có hướng dẫn cài/chạy, Docker
   và bằng chứng demo hoạt động trên môi trường sạch.
 
-Đây là checklist định hướng, không khẳng định các tính năng đã có.
+Nguồn xác nhận ở [demo tuần 8](week8_streamlit.md),
+[kiểm tra quyết định](week8_inventory_review.md) và
+[so sánh cùng mức đáp ứng](week8_comparison.md). Quy tắc tự chọn/
+dự phòng và đóng gói/môi trường sạch vẫn chưa hoàn tất.
 Ngưỡng tốc độ phản hồi, phần cứng nghiệm thu và thời gian huấn luyện
 chấp nhận được chưa chốt; cần đo trên môi trường thực tế của sinh viên.
 
