@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "confirmation_date": "2026-11-24",
+  "timezone": "Asia/Saigon",
+  "week": 8,
+  "item": 6,
+  "student_statement": "t?i xem ???c giao di?n streamlit r?i",
+  "student_authorized_commit": true,
+  "student_authorized_next_item": 7,
+  "test_results_reported_by_student": [
+    {
+      "command": "python -m pytest tests/test_streamlit_app.py -q",
+      "passed": 26,
+      "warnings": 0,
+      "elapsed_seconds": 21.6
+    },
+    {
+      "command": "python -m pytest -q",
+      "passed": 654,
+      "warnings": 1,
+      "elapsed_seconds": 67.91,
+      "warning": "Known SQLAlchemy noload deprecation through MLflow"
+    }
+  ],
+  "submitted_output_sha256": "daa110ee41c0f56b239d39feb41a2c5a6342236a61e5bbc17d02633ff0a2f313",
+  "ui_confirmation_scope": "Student confirmed the Streamlit interface could be viewed; no claim that every manual case was checked.",
+  "agent_visual_review_completed": false,
+  "all_manual_cases_confirmed": false,
+  "source_sha256": {
+    "app/__init__.py": "62b9bad75e421b7815e17dfbde2377014772a40a4eff9380d872f35696964ab2",
+    "app/service.py": "37d4c2a385686cd387f9b4c18eea13080e94679bc73f1f84979e1a8846ceae17",
+    "app/charts.py": "40c493a71607148fd636575bb11c3f347f37e3d28efb563a7d3dbbdfaa86dfb6",
+    "app/streamlit_app.py": "c4198133e840e2bcc7e0649d94896368155428b13b632c6bcbb55efae690237a",
+    "configs/demo.toml": "5a0c7f2f3e8f9bfe0509ff8060a7004885f35c2a2357e2e7fdf42d310b3864e1",
+    ".streamlit/config.toml": "9dcfd409226d089cd10dde6a868e0a54e8e32fde9165b2a36f3ed3483e7bf4e9",
+    "requirements-lock.txt": "02bff9b89940b5584751e231e83fbf1ae56577bd323e2b9976584d0dd4abe392",
+    "requirements.txt": "bb7f992dde249d04e9b29905992a0e36169fdb8f531ca9566d47012081d9d7d5",
+    "tests/test_streamlit_app.py": "feb6bbfb1ee4d8527003a580367f4ff5063748145f7fba529b3fc14af9d54720"
+  }
+}

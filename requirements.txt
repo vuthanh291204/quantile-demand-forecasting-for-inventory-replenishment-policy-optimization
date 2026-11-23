@@ -198,3 +198,9 @@ widgetsnbextension
 wrapt
 yarl
 zipp
+altair
+pydeck
+python-multipart
+streamlit
+watchdog
+websockets

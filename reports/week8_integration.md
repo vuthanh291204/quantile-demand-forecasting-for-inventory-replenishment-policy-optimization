@@ -235,7 +235,7 @@ nhóm chuỗi vẫn chưa nghĩa mức đáp ứng giữ nguyên khi đổi dung
 giữ null cho trường hợp không so được. 15 tests mới và Ruff đạt;
 toàn repo **628 passed, 2 warnings in 96.98s**.
 
-## Phần chưa thực hiện
+## Sinh viên xác nhận mục 5
 
 Run sinh viên
 [`daceb4362aa04535ac455b88df36a966`](simulation/week8_comparison/daceb4362aa04535ac455b88df36a966/run_info.json)
@@ -243,6 +243,43 @@ khớp bốn CSV/HTML/snapshot từng byte; metadata chỉ khác run_id. 15 test
 mới đạt (4,25 giây), toàn repo **628 passed, 1 warning in 79.41s**,
 cảnh báo MLflow đã biết. Ngày 23/11/2026, mục 5 được xác nhận.
 
-Commit mục 5 trước khi làm mục 6. Demo Streamlit tối thiểu chưa
-triển khai; chưa hoàn tất Mốc 2 sản phẩm hoặc test tồn kho chính.
-Các kết quả lịch sử được giữ nguyên.
+Mục 5 commit `938fecc`: `Export consolidated inventory comparison tables for week 8`.
+
+## Mục 6 — Demo Streamlit tối thiểu, đã xác nhận
+
+[Ứng dụng](../app/streamlit_app.py) nối nguồn đã chuẩn bị với planner
+và replay mục 2: chọn cửa hàng/sản phẩm/ngày, xem dự báo, nhập tồn
+cuối ngày và nhiều đơn đang về, nhận ba đề xuất/ngày về/giải thích,
+xem bảng chi phí–đáp ứng, biểu đồ và tải nhật ký. Không tự chọn cách
+rẻ nhất bằng nhu cầu tương lai. Bảng hậu kiểm mục 5 ở tab riêng,
+giữ số liệu và phạm vi 168 ngày.
+
+Giữ LightGBM tổng cho đặt hàng, GRU chỉ so dự báo ngày. Chỉ mở các
+mốc/kịch bản đã có dữ liệu, không huấn luyện trong demo; hash nguồn
+được kiểm tra khi nạp, cache theo file. Không ghi kết quả mới đè
+lịch sử. Chi phí và trạng thái kho đầu vẫn là giả định đã công bố.
+
+26 tests mới đạt (11,89 giây), Ruff/pip check đạt; máy chủ trả HTTP
+200. Ví dụ mặc định tái tạo lượng đặt 0/0/15 và chi phí mục 2;
+kiểm tra thay nhãn tương lai không đổi đề xuất ban đầu, báo lỗi
+đầu vào và không dùng nhãn test. Các phiên bản cũ của môi trường
+được giữ nguyên khi bổ sung Streamlit và phụ thuộc còn thiếu.
+Toàn repo **654 passed, 1 warning in 99.07s**; cảnh báo deprecation
+MLflow đã biết. Không đổi thuật toán planner hoặc artifact cũ.
+
+Chưa xem giao diện bằng mắt: browser host không khả dụng, công cụ
+desktop bị dừng vì không xác định được URL đủ tin cậy. Không có
+ảnh chụp UI. Chờ sinh viên thử các ca trong
+[hướng dẫn mục 6](../docs/week8_streamlit.md) và gửi xác nhận trước
+commit. Chưa làm mục 7/Mốc 2, môi trường sạch/Docker hoặc test tồn
+kho chính. Thời gian đề xuất/replay hiển thị tại từng lần chạy;
+chưa đo độ trễ thao tác toàn luồng trong trình duyệt.
+
+Ngày 24/11/2026, sinh viên gửi output cài thư viện thành công,
+**26 passed in 21.60s**, toàn repo **654 passed, 1 warning in 67.91s**;
+cảnh báo MLflow cũ. Sinh viên xác nhận đã xem được giao diện và yêu
+cầu commit mục 6 rồi làm mục 7. Biên bản ở
+[student_confirmation.json](demo/week8_streamlit/student_confirmation.json).
+Xác nhận này không tự bao gồm mọi ca thủ công hoặc kiểm tra trực quan
+do agent thực hiện. Phần triển khai demo tối thiểu đã xác nhận;
+phần gửi báo cáo và xin phản hồi giảng viên còn lại ở mục 7.

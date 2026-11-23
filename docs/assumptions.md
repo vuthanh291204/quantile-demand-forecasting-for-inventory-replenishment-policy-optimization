@@ -1520,3 +1520,40 @@ trạng thái kiểm tra ở [tài liệu tuần 5](week5_simulation.md).
   bốn CSV, HTML và snapshot từng byte; metadata chỉ khác run_id.
   15 tests đạt (4,25 giây), toàn repo 628 passed (79,41 giây), một
   cảnh báo MLflow. Ngày 23/11/2026, sinh viên yêu cầu tiếp tục mục 6.
+
+## 52. Demo Streamlit tối thiểu (Tuần 8, mục 6)
+
+- [Nguồn] Mục 5 commit `938fecc`. App ghim nguồn đã xác nhận, kiểm
+  tra hash lúc nạp, cache theo file nguồn; không tự lấy run mới nhất,
+  huấn luyện hoặc thay thế dữ liệu thiếu. Không ghi đè lịch sử.
+- [Phạm vi] 297 chuỗi, năm mốc đã lưu; L=3, cover=1/3/7,
+  q tổng=0,50/0,90/0,95; replay 1–28 ngày validation. Tầng planning
+  app không nhận nhãn test; metadata chỉ có định danh sản phẩm/cửa hàng.
+- [Nhập kho] Tồn cuối ngày và pipeline do người dùng giả định.
+  Ngày nhận phải sau quyết định, lượng nguyên không âm, cùng ngày
+  cộng lại, đến sau kỳ vẫn giữ trong pipeline. Không cắt phần lẻ.
+- [Đề xuất] Tính từ lịch sử/dự báo tại mốc; replay kiểm tra sau đó.
+  Không dùng kết quả để tự chọn chính sách. GRU chỉ đối chiếu ngày,
+  ngưỡng đặt hàng luôn LightGBM tổng; không cộng phân vị ngày.
+- [Diễn giải] Giữ chi phí cơ sở và quy tắc mục 2. Cùng vượt 95%
+  chưa là cùng service thực tế; q=0,95 không bảo đảm fill rate 95%.
+  Không nhu cầu → tỷ lệ không xác định. Chưa đạt thì cảnh báo;
+  chưa có bộ tự tìm phương án thay thế đã kiểm chứng.
+- [Hiển thị] Không sửa crossing ngày; cảnh báo và bỏ tô dải khi
+  q05 > q95. Đổi chuỗi/ngày hoặc gửi đầu vào lỗi xóa kết quả trước.
+  Form ghi rõ đầu vào lần gửi; sửa chưa gửi không phải đã tính lại.
+- [Đã kiểm tra, chờ sinh viên] 26 tests mới đạt, Ruff/pip check đạt,
+  máy chủ HTTP 200. Công cụ trình duyệt/desktop không dùng được nên
+  chưa xác nhận hình thức UI bằng mắt; chờ sinh viên chạy/xem trước
+  commit mục 6. AppTest không thay kiểm tra trực quan. Chưa hoàn tất
+  Mốc 2, Docker/môi trường sạch hoặc test tồn kho chính.
+- [Hồi quy] Toàn repo 654 passed (99,07 giây), một cảnh báo
+  SQLAlchemy/MLflow cũ. Không thay đổi artifact hoặc kết quả lịch sử.
+
+[Hướng dẫn dùng, ca xác nhận và giới hạn](week8_streamlit.md).
+
+- [Sinh viên xác nhận ngày 24/11/2026] Cài thư viện thành công;
+  26 tests riêng đạt (21,60 giây), toàn repo 654 passed (67,91 giây),
+  một cảnh báo MLflow cũ. Sinh viên đã xem được giao diện và yêu cầu
+  commit mục 6, tiếp tục mục 7. Không suy ra đã thử hết các ca thủ
+  công hoặc agent đã trực tiếp xem UI từ lời xác nhận này.

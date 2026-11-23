@@ -20,6 +20,7 @@ trước khi tiếp tục phát triển. PyTorch là ứng viên cải thiện c
 - [Tuần 8, mục 3: so chi phí ở cùng mức đáp ứng thực tế](docs/week8_matching.md).
 - [Tuần 8, mục 4: kiểm tra vài sản phẩm bằng hình và nhật ký](docs/week8_inventory_review.md).
 - [Tuần 8, mục 5: bảng so sánh tổng hợp](docs/week8_comparison.md).
+- [Tuần 8, mục 6: chạy demo Streamlit và xác nhận](docs/week8_streamlit.md).
 
 Các file thư viện:
 
@@ -41,8 +42,15 @@ Tuần 1–7 đã hoàn thành; mục xuất/nạp dự báo tuần 8 đã đư�
 xác nhận và commit. Phần ghép đặt hàng/mô phỏng ở mục 2 cũng đã được
 sinh viên xác nhận và commit. Mục 3 ghép mức đáp ứng thực tế cũng đã
 được xác nhận và commit. Mục 4 đã xác nhận output/hình và commit;
-bảng tổng hợp mục 5 cũng đã được sinh viên xác nhận.
+bảng tổng hợp mục 5 cũng đã được sinh viên xác nhận và commit `938fecc`.
 Giữ LightGBM cho demo ban đầu; GRU là ứng viên
-cải tiến đã được so sánh, chưa thay backend đặt hàng. Luồng demo
-Streamlit và hướng dẫn chạy sản phẩm đầy đủ thuộc phần triển khai
-tiếp theo; xem các tiêu chí nghiệm thu và ưu tiên trong tài liệu mục tiêu.
+cải tiến đã được so sánh, chưa thay backend đặt hàng. Demo Streamlit
+tối thiểu đã được sinh viên chạy kiểm thử và xác nhận xem được giao diện:
+
+```powershell
+python -m streamlit run app/streamlit_app.py
+```
+
+Cần dữ liệu đã xử lý và bundle đã chuẩn bị như hướng dẫn mục 6;
+không cần mở MLflow hoặc huấn luyện khi dùng demo. Tiếp theo là
+báo cáo Mốc 2; đóng gói Docker/môi trường sạch ở tuần 11.

@@ -1,0 +1,4 @@
+# Local, offline week 8 demo. References are pinned, never 'latest'.
+[sources]
+planning_config = "configs/inventory_planning.toml"
+comparison = "reports/simulation/week8_comparison/daceb4362aa04535ac455b88df36a966"
