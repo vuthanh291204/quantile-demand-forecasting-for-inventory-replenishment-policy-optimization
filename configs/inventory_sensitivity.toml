@@ -1,0 +1,22 @@
+# Week 9 item 1: declare assumptions before evaluating new outcomes.
+# These values are illustrative scenarios, not measured Walmart operations.
+[experiment]
+split = "valid"
+
+[grid]
+annual_holding_rates = [0.10, 0.20, 0.30]
+lead_time_days = [3, 7, 14]
+target_fill_rates = [0.90, 0.95, 0.98]
+# USD per positive SKU-location placement, not a consolidated supplier order.
+# 0 omits ordering cost; positive values explore ordering/holding tradeoffs.
+fixed_order_costs = [0.0, 0.10, 1.0]
+
+[matching]
+# Same rule as week 8: exact fulfilled units primary; bounded gap secondary.
+tolerances = [0.0, 0.005]
+
+[reference]
+# Confirmed historical sources for the base-case reproduction in item 2.
+# Do not overwrite them or treat these IDs as new sensitivity results.
+calibration_run = "6be854e71682474087dd3a4cb24f825b"
+matching_run = "e096f815d616436290d860909d7f536f"

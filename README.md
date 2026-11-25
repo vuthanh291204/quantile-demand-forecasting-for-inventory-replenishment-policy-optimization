@@ -23,6 +23,7 @@ trước khi tiếp tục phát triển. PyTorch là ứng viên cải thiện c
 - [Tuần 8, mục 6: chạy demo Streamlit và xác nhận](docs/week8_streamlit.md).
 - [Báo cáo Mốc 2 tuần 8](reports/week8_milestone2.md).
 - [Tuần 8, mục 7: kịch bản trình bày và theo dõi góp ý](docs/week8_milestone2.md).
+- [Tuần 9, mục 1: lưới giả định và kiểm tra kế hoạch độ nhạy](docs/week9_sensitivity.md).
 
 Các file thư viện:
 
@@ -58,3 +59,11 @@ không cần mở MLflow hoặc huấn luyện khi dùng demo. Mục 6 commit
 `ff7dfcc`; báo cáo Mốc 2 đã chuẩn bị ở mục 7, chờ sinh viên tự gửi
 hoặc trình bày và ghi nhận phản hồi. Đóng gói Docker/môi trường sạch
 ở tuần 11; chưa triển khai tuần 9 trong mục 7.
+
+Tuần 9 đã bắt đầu riêng ở mục 1: khai báo lưới giả định và kiểm tra
+tương thích trước chạy, sinh viên đã xác nhận output/670 tests đạt.
+Chưa chạy hàng loạt hoặc có kết quả độ nhạy:
+
+```powershell
+python -m src.simulation.sensitivity_plan
+```

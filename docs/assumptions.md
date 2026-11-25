@@ -1,4 +1,4 @@
-# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 8, mục 5)
+# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 9, mục 1)
 
 Định hướng cập nhật ngày 18/11/2026: **ưu tiên sản phẩm hỗ trợ bổ sung
 hàng chạy ổn và có hiệu quả được kiểm chứng**. Vai trò PyTorch và ưu tiên
@@ -1577,3 +1577,39 @@ trạng thái kiểm tra ở [tài liệu tuần 5](week5_simulation.md).
 
 [Báo cáo Mốc 2](../reports/week8_milestone2.md),
 [kịch bản và theo dõi phản hồi](week8_milestone2.md).
+
+## 54. Lưới độ nhạy trước thí nghiệm (Tuần 9, mục 1)
+
+- [Giả định tự chọn, chưa có kết quả] Lưu kho 10/20/30% mỗi năm,
+  thời gian chờ 3/7/14 ngày lịch, mục tiêu unit fill rate 90/95/98%,
+  phí đặt 0/0,10/1 USD mỗi lần một SKU–cửa hàng đặt lượng dương.
+  Có 81 kịch bản; phí dương để khảo sát đánh đổi tồn/số đơn, không
+  phải chi phí được đo từ M5 hoặc ước lượng chuẩn ngành.
+- [Giữ quy ước] 365 ngày/năm, giá bán tại d_1605 đại diện giá trị
+  hàng, lost sales, quan sát đủ nhu cầu, giao đủ hàng, khởi tạo từ
+  train56 theo cùng công thức phụ thuộc L và pipeline đầu rỗng.
+  Tồn đầu đổi theo L, nên chưa tách riêng tác động thuần của độ trễ.
+- [Giữ lưới ứng viên] 36 mỗi cách, refit 28 ngày, LightGBM tổng
+  500 cây/seed 29. Các bộ kỳ tổng cho L=3/7/14 là 3/4/6/10,
+  7/8/10/14, 14/15/17/21 ngày; L=7/14 cần dự báo/cache mới. Không
+  cộng phân vị ngày hoặc dùng cache sai kỳ. GRU chưa thay backend.
+- [Quy tắc phân tích] Validation d_1606–d_1773; ghép đúng service
+  làm phần chính, dung sai 0,005 làm bổ sung, giữ ca không ghép/không
+  nhu cầu. Chọn/ghép lại toàn bộ ứng viên mỗi kịch bản; không chỉ
+  tính lại chi phí cấu hình thắng ở cơ sở. Không dùng nhãn test.
+- [Hệ quả toán học] Khi phí đặt 0, nhân chung tỷ lệ lưu kho dương
+  chỉ đổi thang chi phí, không đổi thứ hạng trên cùng đường mô phỏng.
+  Phí đặt dương có thể tạo đánh đổi nhưng chưa biết kết quả thực tế.
+- [Trạng thái] Đã chuẩn bị cấu hình/giao thức và lệnh kiểm tra lưới;
+  chờ sinh viên chạy/xác nhận trước commit mục 1. Chưa chạy batch,
+  chưa có kết luận độ nhạy và không sửa lịch sử tuần 6–8.
+- [Kiểm tra cục bộ ngày 25/11/2026] Lệnh kế hoạch khớp số dự kiến;
+  16 tests mới, Ruff đạt; toàn repo 670 passed (113,00 giây), hai
+  cảnh báo cũ MLflow/cache pytest trong sandbox. Chưa thay xác nhận
+  sinh viên hoặc tạo bằng chứng hiệu quả đặt hàng mới.
+- [Sinh viên xác nhận ngày 25/11/2026] Output kế hoạch khớp; 16
+  tests mới đạt (3,65 giây), toàn repo 670 passed (65,10 giây), một
+  cảnh báo MLflow cũ. Sinh viên yêu cầu chạy đủ 81 kịch bản và tiếp
+  tục mục 2 sau commit mục 1. Chưa có kết quả batch tại xác nhận này.
+
+[Lưới, lý do, quy tắc so sánh và lệnh kiểm tra](week9_sensitivity.md).
