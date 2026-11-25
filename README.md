@@ -24,6 +24,7 @@ trước khi tiếp tục phát triển. PyTorch là ứng viên cải thiện c
 - [Báo cáo Mốc 2 tuần 8](reports/week8_milestone2.md).
 - [Tuần 8, mục 7: kịch bản trình bày và theo dõi góp ý](docs/week8_milestone2.md).
 - [Tuần 9, mục 1: lưới giả định và kiểm tra kế hoạch độ nhạy](docs/week9_sensitivity.md).
+- [Tuần 9, mục 2: chạy đủ 81 kịch bản và lưu kết quả](docs/week9_batch.md).
 
 Các file thư viện:
 
@@ -62,8 +63,20 @@ hoặc trình bày và ghi nhận phản hồi. Đóng gói Docker/môi trườn
 
 Tuần 9 đã bắt đầu riêng ở mục 1: khai báo lưới giả định và kiểm tra
 tương thích trước chạy, sinh viên đã xác nhận output/670 tests đạt.
-Chưa chạy hàng loạt hoặc có kết quả độ nhạy:
+Lệnh kiểm tra lưới (không chạy mô phỏng):
 
 ```powershell
 python -m src.simulation.sensitivity_plan
 ```
+
+Mục 1 đã commit `c804ce4`. Runner mục 2 tự chạy toàn bộ lưới trên
+validation, tạo run mới và kiểm tra tái tạo kết quả cơ sở:
+
+```powershell
+python -m src.simulation.run_sensitivity
+```
+
+Mục 2 đã được sinh viên xác nhận: run
+`3e40465ccffa4361b773822d313f623e` FINISHED, 68 artifact khớp
+tham chiếu, 14 tests mới và toàn repo 684 tests đạt.
+Biểu đồ và phần phân tích/viết kết quả tiếp tục ở các mục sau.

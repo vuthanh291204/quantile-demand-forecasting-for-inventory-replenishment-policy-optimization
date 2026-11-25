@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "status": "FAILED",
+  "run_id": "acd63b7476c741009447f0dee601ed7a",
+  "test_evaluated": false,
+  "base_reproduced": true,
+  "completed_lead_times": [
+    3
+  ],
+  "error": "ValueError: Forecast provenance differs from the validation protocol",
+  "elapsed_seconds": 199.44003949998296
+}

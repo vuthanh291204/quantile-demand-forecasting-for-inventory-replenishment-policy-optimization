@@ -1,4 +1,4 @@
-# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 9, mục 1)
+# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 9, mục 2)
 
 Định hướng cập nhật ngày 18/11/2026: **ưu tiên sản phẩm hỗ trợ bổ sung
 hàng chạy ổn và có hiệu quả được kiểm chứng**. Vai trò PyTorch và ưu tiên
@@ -1613,3 +1613,46 @@ trạng thái kiểm tra ở [tài liệu tuần 5](week5_simulation.md).
   tục mục 2 sau commit mục 1. Chưa có kết quả batch tại xác nhận này.
 
 [Lưới, lý do, quy tắc so sánh và lệnh kiểm tra](week9_sensitivity.md).
+
+## 55. Runner cho toàn bộ lưới độ nhạy (Tuần 9, mục 2)
+
+- [Phạm vi] Mục 1 đã commit `c804ce4` sau xác nhận sinh viên.
+  Mục 2 chạy đủ 81 kịch bản/162 lượt ghép trên validation, không
+  chọn riêng kịch bản và không mở lưới sau kết quả. Backend/demo
+  Streamlit vẫn giữ phạm vi đã xác nhận; chưa mở L=7/14 trong UI.
+- [Thông tin đầu vào] Chỉ đọc cột được cho phép; xóa nhãn doanh số/
+  giá test, giữ lịch ngày đích theo giả định biết trước. Chấm dự báo
+  tổng chỉ khi đích kết thúc trong validation. Giá trị hàng vẫn cố
+  định tại d_1605, không dùng giá tương lai.
+- [Chấm lại chi phí] Dùng các đường chuỗi–ứng viên trong từng L
+  để chấm toàn bộ lưới chi phí, rồi chọn lại trong cửa sổ service
+  của matcher tuần 8. Cửa sổ không phụ thuộc tiền; tests so cách
+  tái dùng cửa sổ với gọi lại matcher ở mỗi kịch bản.
+- [Kiểm chứng] Tái tạo cơ sở bằng số chưa làm tròn, replay mọi
+  đường được chọn không lặp qua simulator/metric gốc ở cùng ngưỡng,
+  kiểm tra nhân tỷ lệ lưu kho khi phí đặt 0. Giữ thất bại/no-demand,
+  nhóm ghép riêng và nhóm giao với cơ sở; không đánh tráo nhóm.
+- [Lưu/truy vết] Mỗi run có protocol, snapshot, nguồn/hash, bảng
+  toàn bộ đường/nhóm/kết quả và nhật ký. Cache lỗi không tự ghi đè;
+  run lỗi giữ FAILED. Chỉ FINISHED sau kiểm tra và tải lại toàn bộ
+  artifact MLflow khớp checksum. Chưa dùng kết quả này làm quy tắc
+  khuyến nghị trước kỳ hoặc bằng chứng trên test độc lập.
+
+[Giao thức, file đầu ra và lệnh xác nhận mục 2](week9_batch.md).
+
+- [Kiểm tra cục bộ, chờ sinh viên ngày 25/11/2026] Run
+  `71c5bf3586404bd898eca563e3654682` FINISHED: 81 kịch bản/162 lượt
+  ghép, 96.228 đường chuỗi–ứng viên, 9.771 replay khớp simulator
+  gốc; 27 kiểm tra nhân tỷ lệ lưu kho đạt. Cơ sở khớp toàn bộ bảng
+  ứng viên và bảng ghép tuần 8. 69 file tải lại từ MLflow khớp byte.
+  Kiểm tra riêng đủ khóa, mẫu số, ngưỡng mục tiêu/dung sai của 41.724
+  bộ ba được ghép; giữ null và tổng nhu cầu 0 đúng quy ước.
+- [Kiểm thử] 14 tests mới đạt, Ruff đạt; toàn repo 684 passed
+  (115,36 giây), hai cảnh báo cũ SQLAlchemy/MLflow và cache pytest.
+  Run đầu lỗi định dạng metadata giữ FAILED; dự báo nguồn không
+  sửa. Chưa commit mục 2, chưa làm biểu đồ hoặc kết luận độ nhạy.
+- [Sinh viên xác nhận ngày 25/11/2026] Run
+  `3e40465ccffa4361b773822d313f623e` FINISHED, 68 artifact khớp
+  từng byte tham chiếu và đủ số lượt. 14 tests mới đạt (11,58 giây),
+  toàn repo 684 passed (98,96 giây), một cảnh báo MLflow cũ. Chốt
+  mục 2 để commit tiếng Anh, rồi dùng đúng run này cho biểu đồ mục 3.

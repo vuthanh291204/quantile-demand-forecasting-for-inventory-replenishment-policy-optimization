@@ -1,7 +1,8 @@
 # Tuần 9 — Phân tích độ nhạy
 
-**Bắt đầu ngày 25/11/2026. Mục 1 đã được sinh viên xác nhận output;
-commit trước khi triển khai mục 2.**
+**Bắt đầu ngày 25/11/2026. Mục 1 đã được sinh viên xác nhận và
+commit `c804ce4`; mục 2 đã được sinh viên xác nhận output/artifact,
+commit trước khi triển khai mục 3.**
 
 Đọc [mục tiêu sản phẩm](project_objectives.md),
 [giả định](assumptions.md) và [báo cáo Mốc 2](../reports/week8_milestone2.md).
@@ -37,7 +38,8 @@ validation dùng phát triển, chưa phải test độc lập hay tiền tiết
    tương thích trước khi chạy; sinh viên đã xác nhận output.
 2. **Chạy hàng loạt và lưu:** viết runner, chuẩn bị dự báo tổng còn
    thiếu, mô phỏng/chấm/ghép validation, kiểm tra tái tạo cơ sở và
-   ghi MLflow/nguồn/checksum trong thư mục run mới.
+   ghi MLflow/nguồn/checksum trong thư mục run mới; triển khai ở
+   [mục 2](week9_batch.md), sau commit mục 1 `c804ce4`.
 3. **Vẽ chi phí theo tham số:** trình bày cùng mức đáp ứng thực tế,
    nhóm chuỗi so được và số trường hợp thất bại; không trộn các nhóm
    khác nhau thành hiệu ứng riêng của một tham số.
