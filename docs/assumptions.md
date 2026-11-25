@@ -1,4 +1,4 @@
-# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 9, mục 3)
+# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 9, mục 4)
 
 Định hướng cập nhật ngày 18/11/2026: **ưu tiên sản phẩm hỗ trợ bổ sung
 hàng chạy ổn và có hiệu quả được kiểm chứng**. Vai trò PyTorch và ưu tiên
@@ -1693,3 +1693,39 @@ trạng thái kiểm tra ở [tài liệu tuần 5](week5_simulation.md).
   9 tests đạt (19,10 giây), toàn repo 693 passed (146,18 giây),
   một cảnh báo MLflow cũ. Có biên bản riêng, không sửa metadata
   lịch sử. Chốt mục 3 để commit rồi chuyển mục 4.
+
+## 57. Phân rã chi phí và ca minh họa hậu kiểm (Tuần 9, mục 4)
+
+- [Nguồn] Mục 3 commit `53deb0e`. Ghim batch sinh viên
+  `3e40465ccffa4361b773822d313f623e` và bản hình đã xác nhận
+  `f238d1c7d22a4a5594b750916e954935`; kiểm tra giao thức/checksum,
+  chỉ đọc nhật ký/dự báo đã lưu, không huấn luyện hoặc mô phỏng mới.
+- [Phép kiểm chứng] Tách chênh lưu kho theo tồn đơn vị-ngày và
+  chênh phí đặt theo số lần đặt dương; đối chiếu toàn bộ cặp/tổng hợp
+  với nguồn. Đây là giải thích kế toán, chưa xác định nguyên nhân
+  gốc do mô hình hoặc chính sách. Chi phí vận hành vẫn là giả định.
+- [Chọn ca] Sáu quy tắc lấy chênh USD tuyệt đối lớn nhất theo
+  hướng/kịch bản/baseline khai báo, hòa theo id. Chọn sau khi biết
+  validation, không là mẫu đại diện hoặc quy tắc đề xuất trước kỳ.
+  Giữ cả một ca rẻ hơn và đủ coverage các ca không so được.
+- [Causality] Kiểm tra s/S, r/Q, vị thế trước đặt, mọi quyết định
+  và dự báo đúng mốc. Tổng nhu cầu tương lai chỉ để xem lại trong
+  validation; kỳ vượt d_1773 để null, không lấy nhãn test. Cùng tỷ
+  lệ lượng không bảo đảm cùng số ngày thiếu. Giữ tồn đầu theo L,
+  pipeline cuối và giới hạn không thanh lý cuối kỳ.
+- [Kiểm tra cục bộ, chờ sinh viên] Run
+  `31a4f797f26c455a9027e838d25b0154` FINISHED: 83.448 cặp,
+  324 dòng tổng hợp, sáu ca, không skipped; nguồn không đổi. 15 tests
+  mới đạt; toàn repo 708 passed (126,67 giây), hai cảnh báo cũ
+  SQLAlchemy/MLflow và cache pytest trong sandbox. Ruff đạt cho
+  ba file code/test mới; quét cả repo còn 14 lỗi cũ ngoài mục này
+  (notebook, evaluation và snapshot), giữ lịch sử bất biến.
+
+[Ca đã đo, giới hạn và lệnh xác nhận mục 4](week9_loss_analysis.md).
+
+- [Sinh viên xác nhận ngày 25/11/2026] Run
+  `db79ffdd998e49bf942c19e4bd86c232` FINISHED, đủ số lượt và
+  42 artifact khớp từng byte bản đã xem. Sinh viên xem được báo cáo;
+  15 tests đạt (5,52 giây), toàn repo 708 passed (97,10 giây), một
+  cảnh báo SQLAlchemy/MLflow cũ. Biên bản riêng, không sửa metadata
+  run; chốt mục 4 để commit rồi viết phần kết quả mục 5.

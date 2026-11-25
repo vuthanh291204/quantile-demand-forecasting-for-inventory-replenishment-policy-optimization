@@ -151,3 +151,6 @@ in 146.18s**, cảnh báo deprecation SQLAlchemy/MLflow đã biết.
 Xác nhận lưu ở [biên bản riêng](../reports/simulation/week9_plot_student_confirmation.json).
 Trường pending trong metadata run giữ đúng thời điểm xuất ban đầu;
 không sửa artifact bất biến để cập nhật xác nhận về sau.
+
+Mục 3 commit `53deb0e` — `Export validated sensitivity figures on
+common series cohorts`. Phần tiếp theo ở [mục 4](week9_loss_analysis.md).

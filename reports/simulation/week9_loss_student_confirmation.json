@@ -1,0 +1,15 @@
+{
+  "student_run": "db79ffdd998e49bf942c19e4bd86c232",
+  "reference_run": "31a4f797f26c455a9027e838d25b0154",
+  "confirmation_date": "2026-11-25",
+  "student_confirmed_report_viewable": true,
+  "artifact_count": 42,
+  "all_artifacts_identical_to_reviewed_reference": true,
+  "new_tests_passed": 15,
+  "new_tests_seconds": 5.52,
+  "full_suite_passed": 708,
+  "full_suite_seconds": 97.1,
+  "full_suite_warnings": 1,
+  "warning": "Known SQLAlchemy/MLflow SADeprecationWarning",
+  "original_run_metadata_unchanged": true
+}

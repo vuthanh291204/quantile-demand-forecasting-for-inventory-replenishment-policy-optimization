@@ -1,0 +1,2128 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>Tuần 9 — Chẩn đoán ca phân vị tốn hơn</title>
+<style>body{font:16px/1.6 system-ui;max-width:1250px;margin:32px auto;padding:0 20px;color:#26343c}img{width:100%;height:auto}section{margin-top:32px;padding-top:20px;border-top:1px solid #ddd}table{border-collapse:collapse;font-size:13px}th,td{padding:7px;border:1px solid #ddd;text-align:right}.scroll{overflow:auto}.note{padding:16px;background:#f1f4f6}</style>
+<h1>Tuần 9, mục 4 — Các trường hợp nhánh phân vị tốn chi phí hơn</h1>
+<p>Nguồn đã xác nhận: <code>3e40465ccffa4361b773822d313f623e</code>. Chỉ đọc kết quả đã lưu; không học/mô phỏng/chọn tham số mới.</p>
+<div class="note">Validation d_1606–d_1773, 168 ngày. Chi phí/lưu kho/L/phí đặt/giá trị hàng là giả định;
+đây không phải tiền tiết kiệm ở doanh nghiệp. Phần chính ghép đúng lượng đáp ứng trong từng chuỗi.
+Các ca được chọn sau khi biết kết quả để giải thích, không dùng làm khuyến nghị ở đầu kỳ hoặc kết luận đại diện toàn tập.</div>
+<h2>Phạm vi kết quả</h2><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Baseline</th>
+      <th>Kịch bản có nhóm ghép</th>
+      <th>Phân vị đắt hơn (tổng nhóm)</th>
+      <th>Rẻ hơn</th>
+      <th>Bằng</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Ngưỡng cố định</td>
+      <td>81</td>
+      <td>38</td>
+      <td>43</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>Thống kê lịch sử</td>
+      <td>81</td>
+      <td>59</td>
+      <td>22</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>Mỗi kịch bản dùng nhóm ghép riêng. Không cộng chi phí 81 kịch bản thành một hóa đơn;
+các lượt chuỗi/kịch bản lặp lại không phải các mẫu độc lập. Dung sai bổ sung có dữ liệu riêng trong CSV.</p>
+<h2>Phần chênh được kiểm chứng bằng công thức</h2><p>ΔC = Δ(tồn đơn vị-ngày) × giá trị hàng × tỷ lệ lưu kho / 365
++ Δ(số lần đặt dương) × phí đặt. Phí đặt 0: phần chênh chỉ từ giữ hàng. Phí đặt dương:
+giữ ít hàng hơn vẫn có thể tốn hơn nếu phải đặt nhiều lần; giữ nhiều hàng hơn có thể rẻ hơn nếu tiết kiệm phí đặt đủ lớn.
+Các dấu và số tiền ở từng ca bên dưới được tính từ nhật ký thật của mô phỏng đã lưu.</p>
+<section><h2>base_vs_history · FOODS_3_090_CA_3_evaluation</h2>
+<p>scenario_010; so với Thống kê lịch sử; cùng đáp ứng
+19783/19783 đơn vị. Nhánh phân vị có chi phí
+92.780186 USD, baseline 55.201973 USD trong cả kỳ.</p>
+<p><b>Quan sát kế toán:</b> chênh 37.578214 USD = phần giữ hàng
+37.578214 + phần đặt hàng 0.000000.
+Chi phí giữ hàng cao hơn. Tồn trung bình phân vị/baseline 681.000/405.179;
+số lần đặt 49/47. Đây là phân rã chi phí, chưa quy nguyên nhân gốc cho mô hình.</p>
+<p><b>Một quyết định đã lưu:</b> cuối d_1638, vị thế trước đặt 610,
+s=1264, S=1541; đặt 931, về d_1641. Quy tắc kiểm tra trên đủ mọi ngày.</p>
+<p>Ứng viên phân vị: q=0.5, scale=1.5, bù=1 ngày.
+Scale không phải thay đổi xác suất phân vị. 7 tổng nhu cầu vượt ranh giới validation không được chấm.</p>
+<p>Nhu cầu bằng 0: 3/168 ngày (1.8%);
+thiếu hàng phân vị/baseline 0/0 đơn vị,
+trong 0/0 ngày có thiếu.
+Tồn cuối kỳ 963/971; hàng còn đang về 0/0.
+Không có thanh lý cuối kỳ; chưa tách riêng tác động của tồn đầu.</p>
+<a href="base_vs_history.png"><img src="base_vs_history.png" alt="Nhật ký và phân rã chi phí base_vs_history"></a>
+<p><a href="base_vs_history.svg">SVG</a> · <a href="base_vs_history_daily.csv">Nhật ký hai cách</a> ·
+<a href="base_vs_history_forecasts.csv">Dự báo/nhãn validation dùng chẩn đoán</a></p></section><section><h2>base_vs_fixed · FOODS_3_090_CA_3_evaluation</h2>
+<p>scenario_010; so với Ngưỡng cố định; cùng đáp ứng
+19783/19783 đơn vị. Nhánh phân vị có chi phí
+92.780186 USD, baseline 70.189304 USD trong cả kỳ.</p>
+<p><b>Quan sát kế toán:</b> chênh 22.590882 USD = phần giữ hàng
+22.590882 + phần đặt hàng 0.000000.
+Chi phí giữ hàng cao hơn. Tồn trung bình phân vị/baseline 681.000/515.185;
+số lần đặt 49/42. Đây là phân rã chi phí, chưa quy nguyên nhân gốc cho mô hình.</p>
+<p><b>Một quyết định đã lưu:</b> cuối d_1638, vị thế trước đặt 610,
+s=1264, S=1541; đặt 931, về d_1641. Quy tắc kiểm tra trên đủ mọi ngày.</p>
+<p>Ứng viên phân vị: q=0.5, scale=1.5, bù=1 ngày.
+Scale không phải thay đổi xác suất phân vị. 7 tổng nhu cầu vượt ranh giới validation không được chấm.</p>
+<p>Nhu cầu bằng 0: 3/168 ngày (1.8%);
+thiếu hàng phân vị/baseline 0/0 đơn vị,
+trong 0/0 ngày có thiếu.
+Tồn cuối kỳ 963/665; hàng còn đang về 0/0.
+Không có thanh lý cuối kỳ; chưa tách riêng tác động của tồn đầu.</p>
+<a href="base_vs_fixed.png"><img src="base_vs_fixed.png" alt="Nhật ký và phân rã chi phí base_vs_fixed"></a>
+<p><a href="base_vs_fixed.svg">SVG</a> · <a href="base_vs_fixed_daily.csv">Nhật ký hai cách</a> ·
+<a href="base_vs_fixed_forecasts.csv">Dự báo/nhãn validation dùng chẩn đoán</a></p></section><section><h2>order_fee_vs_history · FOODS_2_299_CA_3_evaluation</h2>
+<p>scenario_016; so với Thống kê lịch sử; cùng đáp ứng
+623/645 đơn vị. Nhánh phân vị có chi phí
+104.925479 USD, baseline 21.412603 USD trong cả kỳ.</p>
+<p><b>Quan sát kế toán:</b> chênh 83.512877 USD = phần giữ hàng
+-1.487123 + phần đặt hàng 85.000000.
+Phí đặt tăng nhiều hơn phần tiết kiệm giữ hàng. Tồn trung bình phân vị/baseline 10.458/18.536;
+số lần đặt 103/18. Đây là phân rã chi phí, chưa quy nguyên nhân gốc cho mô hình.</p>
+<p><b>Một quyết định đã lưu:</b> cuối d_1668, vị thế trước đặt 7,
+s=22, S=24; đặt 17, về d_1671. Quy tắc kiểm tra trên đủ mọi ngày.</p>
+<p>Ứng viên phân vị: q=0.5, scale=1, bù=1 ngày.
+Scale không phải thay đổi xác suất phân vị. 7 tổng nhu cầu vượt ranh giới validation không được chấm.</p>
+<p>Nhu cầu bằng 0: 16/168 ngày (9.5%);
+thiếu hàng phân vị/baseline 22/22 đơn vị,
+trong 11/6 ngày có thiếu.
+Tồn cuối kỳ 21/15; hàng còn đang về 0/0.
+Không có thanh lý cuối kỳ; chưa tách riêng tác động của tồn đầu.</p>
+<a href="order_fee_vs_history.png"><img src="order_fee_vs_history.png" alt="Nhật ký và phân rã chi phí order_fee_vs_history"></a>
+<p><a href="order_fee_vs_history.svg">SVG</a> · <a href="order_fee_vs_history_daily.csv">Nhật ký hai cách</a> ·
+<a href="order_fee_vs_history_forecasts.csv">Dự báo/nhãn validation dùng chẩn đoán</a></p></section><section><h2>long_lead_vs_history · FOODS_3_090_CA_3_evaluation</h2>
+<p>scenario_064; so với Thống kê lịch sử; cùng đáp ứng
+19783/19783 đơn vị. Nhánh phân vị có chi phí
+171.346696 USD, baseline 110.107134 USD trong cả kỳ.</p>
+<p><b>Quan sát kế toán:</b> chênh 61.239562 USD = phần giữ hàng
+61.239562 + phần đặt hàng 0.000000.
+Chi phí giữ hàng cao hơn. Tồn trung bình phân vị/baseline 1,257.673/808.179;
+số lần đặt 67/24. Đây là phân rã chi phí, chưa quy nguyên nhân gốc cho mô hình.</p>
+<p><b>Một quyết định đã lưu:</b> cuối d_1763, vị thế trước đặt 2516,
+s=3594, S=3640; đặt 1124, về d_1777. Quy tắc kiểm tra trên đủ mọi ngày.</p>
+<p>Ứng viên phân vị: q=0.5, scale=1.5, bù=1 ngày.
+Scale không phải thay đổi xác suất phân vị. 29 tổng nhu cầu vượt ranh giới validation không được chấm.</p>
+<p>Nhu cầu bằng 0: 3/168 ngày (1.8%);
+thiếu hàng phân vị/baseline 0/0 đơn vị,
+trong 0/0 ngày có thiếu.
+Tồn cuối kỳ 1372/950; hàng còn đang về 1833/1099.
+Không có thanh lý cuối kỳ; chưa tách riêng tác động của tồn đầu.</p>
+<a href="long_lead_vs_history.png"><img src="long_lead_vs_history.png" alt="Nhật ký và phân rã chi phí long_lead_vs_history"></a>
+<p><a href="long_lead_vs_history.svg">SVG</a> · <a href="long_lead_vs_history_daily.csv">Nhật ký hai cách</a> ·
+<a href="long_lead_vs_history_forecasts.csv">Dự báo/nhãn validation dùng chẩn đoán</a></p></section><section><h2>stress_costlier_series · FOODS_3_668_TX_2_evaluation</h2>
+<p>scenario_071; so với Thống kê lịch sử; cùng đáp ứng
+680/682 đơn vị. Nhánh phân vị có chi phí
+105.269786 USD, baseline 24.743584 USD trong cả kỳ.</p>
+<p><b>Quan sát kế toán:</b> chênh 80.526203 USD = phần giữ hàng
+-1.473797 + phần đặt hàng 82.000000.
+Phí đặt tăng nhiều hơn phần tiết kiệm giữ hàng. Tồn trung bình phân vị/baseline 21.143/30.673;
+số lần đặt 102/20. Đây là phân rã chi phí, chưa quy nguyên nhân gốc cho mô hình.</p>
+<p><b>Một quyết định đã lưu:</b> cuối d_1710, vị thế trước đặt 72,
+s=86, S=89; đặt 17, về d_1724. Quy tắc kiểm tra trên đủ mọi ngày.</p>
+<p>Ứng viên phân vị: q=0.9, scale=1, bù=1 ngày.
+Scale không phải thay đổi xác suất phân vị. 29 tổng nhu cầu vượt ranh giới validation không được chấm.</p>
+<p>Nhu cầu bằng 0: 6/168 ngày (3.6%);
+thiếu hàng phân vị/baseline 2/2 đơn vị,
+trong 2/1 ngày có thiếu.
+Tồn cuối kỳ 29/20; hàng còn đang về 43/56.
+Không có thanh lý cuối kỳ; chưa tách riêng tác động của tồn đầu.</p>
+<a href="stress_costlier_series.png"><img src="stress_costlier_series.png" alt="Nhật ký và phân rã chi phí stress_costlier_series"></a>
+<p><a href="stress_costlier_series.svg">SVG</a> · <a href="stress_costlier_series_daily.csv">Nhật ký hai cách</a> ·
+<a href="stress_costlier_series_forecasts.csv">Dự báo/nhãn validation dùng chẩn đoán</a></p></section><section><h2>stress_cheaper_counterexample · FOODS_3_441_CA_3_evaluation</h2>
+<p>scenario_071; so với Thống kê lịch sử; cùng đáp ứng
+831/831 đơn vị. Nhánh phân vị có chi phí
+214.739759 USD, baseline 307.828559 USD trong cả kỳ.</p>
+<p><b>Quan sát kế toán:</b> chênh -93.088800 USD = phần giữ hàng
+-81.088800 + phần đặt hàng -12.000000.
+Không thuộc ca tốn chi phí hơn. Tồn trung bình phân vị/baseline 359.208/506.512;
+số lần đặt 17/29. Đây là phân rã chi phí, chưa quy nguyên nhân gốc cho mô hình.</p>
+<p><b>Một quyết định đã lưu:</b> cuối d_1699, vị thế trước đặt 280,
+s=370, S=381; đặt 101, về d_1713. Quy tắc kiểm tra trên đủ mọi ngày.</p>
+<p>Ứng viên phân vị: q=0.5, scale=2, bù=1 ngày.
+Scale không phải thay đổi xác suất phân vị. 29 tổng nhu cầu vượt ranh giới validation không được chấm.</p>
+<p>Nhu cầu bằng 0: 103/168 ngày (61.3%);
+thiếu hàng phân vị/baseline 0/0 đơn vị,
+trong 0/0 ngày có thiếu.
+Tồn cuối kỳ 463/660; hàng còn đang về 0/0.
+Không có thanh lý cuối kỳ; chưa tách riêng tác động của tồn đầu.</p>
+<a href="stress_cheaper_counterexample.png"><img src="stress_cheaper_counterexample.png" alt="Nhật ký và phân rã chi phí stress_cheaper_counterexample"></a>
+<p><a href="stress_cheaper_counterexample.svg">SVG</a> · <a href="stress_cheaper_counterexample_daily.csv">Nhật ký hai cách</a> ·
+<a href="stress_cheaper_counterexample_forecasts.csv">Dự báo/nhãn validation dùng chẩn đoán</a></p></section><h2>Giả thuyết cần thử ở thí nghiệm mới</h2>
+<p>Ngưỡng phân vị/hệ số/bù hàng và việc ghép tại mức service chung có thể góp phần tạo tồn hoặc tần suất đặt khác.
+Quan sát ngưỡng cao chưa chứng minh mô hình dự báo sai: phân vị, scale, quy tắc chính sách và ràng buộc service cùng tác động.
+Muốn phân biệt cần thay từng yếu tố trên validation, giữ nguồn cũ và đo lại; không chọn bằng test.</p>
+<h2>Hàm ý cho sản phẩm</h2><ul><li>Hiển thị riêng lưu kho, số lần đặt và phí đặt theo giả định để người dùng thấy nguồn chênh chi phí.</li>
+<li>Giữ cảnh báo chưa đạt/chưa so được/không nhu cầu. Không biến cấu hình thua hậu kiểm thành kết luận rằng mọi SKU phải bỏ phân vị.</li>
+<li>Ưu tiên thử có đo lường hiệu chỉnh ngưỡng hoặc quy tắc chọn chính sách trên validation trước đóng băng tuần 10.
+PyTorch vẫn là ứng viên; chỉ tích hợp đặt hàng sau khi có phân vị tổng và đánh giá kho tương ứng.</li></ul>
+<h2>Toàn bộ bảng phần chính</h2><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>scenario_id</th>
+      <th>baseline_policy</th>
+      <th>n_series</th>
+      <th>n_more_expensive</th>
+      <th>n_cheaper</th>
+      <th>n_equal</th>
+      <th>holding_change_usd</th>
+      <th>ordering_change_usd</th>
+      <th>cost_change_usd</th>
+      <th>relative_cost_change</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>scenario_000</td>
+      <td>Ngưỡng cố định</td>
+      <td>266</td>
+      <td>169</td>
+      <td>92</td>
+      <td>5</td>
+      <td>40.7263</td>
+      <td>0</td>
+      <td>40.7263</td>
+      <td>0.0964906</td>
+    </tr>
+    <tr>
+      <td>scenario_000</td>
+      <td>Thống kê lịch sử</td>
+      <td>266</td>
+      <td>135</td>
+      <td>125</td>
+      <td>6</td>
+      <td>24.8482</td>
+      <td>0</td>
+      <td>24.8482</td>
+      <td>0.056737</td>
+    </tr>
+    <tr>
+      <td>scenario_001</td>
+      <td>Ngưỡng cố định</td>
+      <td>264</td>
+      <td>163</td>
+      <td>98</td>
+      <td>3</td>
+      <td>43.0636</td>
+      <td>0</td>
+      <td>43.0636</td>
+      <td>0.0970022</td>
+    </tr>
+    <tr>
+      <td>scenario_001</td>
+      <td>Thống kê lịch sử</td>
+      <td>264</td>
+      <td>137</td>
+      <td>124</td>
+      <td>3</td>
+      <td>25.2696</td>
+      <td>0</td>
+      <td>25.2696</td>
+      <td>0.054727</td>
+    </tr>
+    <tr>
+      <td>scenario_002</td>
+      <td>Ngưỡng cố định</td>
+      <td>259</td>
+      <td>178</td>
+      <td>79</td>
+      <td>2</td>
+      <td>54.6206</td>
+      <td>0</td>
+      <td>54.6206</td>
+      <td>0.11909</td>
+    </tr>
+    <tr>
+      <td>scenario_002</td>
+      <td>Thống kê lịch sử</td>
+      <td>259</td>
+      <td>148</td>
+      <td>110</td>
+      <td>1</td>
+      <td>33.2299</td>
+      <td>0</td>
+      <td>33.2299</td>
+      <td>0.0692229</td>
+    </tr>
+    <tr>
+      <td>scenario_003</td>
+      <td>Ngưỡng cố định</td>
+      <td>266</td>
+      <td>126</td>
+      <td>140</td>
+      <td>0</td>
+      <td>44.8732</td>
+      <td>-146.2</td>
+      <td>-101.327</td>
+      <td>-0.0687078</td>
+    </tr>
+    <tr>
+      <td>scenario_003</td>
+      <td>Thống kê lịch sử</td>
+      <td>266</td>
+      <td>154</td>
+      <td>112</td>
+      <td>0</td>
+      <td>4.76754</td>
+      <td>100.7</td>
+      <td>105.468</td>
+      <td>0.0831792</td>
+    </tr>
+    <tr>
+      <td>scenario_004</td>
+      <td>Ngưỡng cố định</td>
+      <td>264</td>
+      <td>133</td>
+      <td>131</td>
+      <td>0</td>
+      <td>45.3673</td>
+      <td>-141.7</td>
+      <td>-96.3327</td>
+      <td>-0.0666585</td>
+    </tr>
+    <tr>
+      <td>scenario_004</td>
+      <td>Thống kê lịch sử</td>
+      <td>264</td>
+      <td>142</td>
+      <td>122</td>
+      <td>0</td>
+      <td>-0.323408</td>
+      <td>94.2</td>
+      <td>93.8766</td>
+      <td>0.0748045</td>
+    </tr>
+    <tr>
+      <td>scenario_005</td>
+      <td>Ngưỡng cố định</td>
+      <td>259</td>
+      <td>111</td>
+      <td>148</td>
+      <td>0</td>
+      <td>71.4158</td>
+      <td>-197.4</td>
+      <td>-125.984</td>
+      <td>-0.0914012</td>
+    </tr>
+    <tr>
+      <td>scenario_005</td>
+      <td>Thống kê lịch sử</td>
+      <td>259</td>
+      <td>113</td>
+      <td>146</td>
+      <td>0</td>
+      <td>18.4215</td>
+      <td>13.8</td>
+      <td>32.2215</td>
+      <td>0.0264077</td>
+    </tr>
+    <tr>
+      <td>scenario_006</td>
+      <td>Ngưỡng cố định</td>
+      <td>266</td>
+      <td>108</td>
+      <td>158</td>
+      <td>0</td>
+      <td>147.138</td>
+      <td>-1801</td>
+      <td>-1653.86</td>
+      <td>-0.15772</td>
+    </tr>
+    <tr>
+      <td>scenario_006</td>
+      <td>Thống kê lịch sử</td>
+      <td>266</td>
+      <td>141</td>
+      <td>125</td>
+      <td>0</td>
+      <td>87.2903</td>
+      <td>747</td>
+      <td>834.29</td>
+      <td>0.104314</td>
+    </tr>
+    <tr>
+      <td>scenario_007</td>
+      <td>Ngưỡng cố định</td>
+      <td>264</td>
+      <td>116</td>
+      <td>148</td>
+      <td>0</td>
+      <td>167.676</td>
+      <td>-1831</td>
+      <td>-1663.32</td>
+      <td>-0.167208</td>
+    </tr>
+    <tr>
+      <td>scenario_007</td>
+      <td>Thống kê lịch sử</td>
+      <td>264</td>
+      <td>131</td>
+      <td>133</td>
+      <td>0</td>
+      <td>100.921</td>
+      <td>608</td>
+      <td>708.921</td>
+      <td>0.093582</td>
+    </tr>
+    <tr>
+      <td>scenario_008</td>
+      <td>Ngưỡng cố định</td>
+      <td>259</td>
+      <td>82</td>
+      <td>177</td>
+      <td>0</td>
+      <td>234.642</td>
+      <td>-2509</td>
+      <td>-2274.36</td>
+      <td>-0.250251</td>
+    </tr>
+    <tr>
+      <td>scenario_008</td>
+      <td>Thống kê lịch sử</td>
+      <td>259</td>
+      <td>98</td>
+      <td>161</td>
+      <td>0</td>
+      <td>156.631</td>
+      <td>-301</td>
+      <td>-144.369</td>
+      <td>-0.0207476</td>
+    </tr>
+    <tr>
+      <td>scenario_009</td>
+      <td>Ngưỡng cố định</td>
+      <td>266</td>
+      <td>169</td>
+      <td>92</td>
+      <td>5</td>
+      <td>81.4526</td>
+      <td>0</td>
+      <td>81.4526</td>
+      <td>0.0964906</td>
+    </tr>
+    <tr>
+      <td>scenario_009</td>
+      <td>Thống kê lịch sử</td>
+      <td>266</td>
+      <td>135</td>
+      <td>125</td>
+      <td>6</td>
+      <td>49.6963</td>
+      <td>0</td>
+      <td>49.6963</td>
+      <td>0.056737</td>
+    </tr>
+    <tr>
+      <td>scenario_010</td>
+      <td>Ngưỡng cố định</td>
+      <td>264</td>
+      <td>163</td>
+      <td>98</td>
+      <td>3</td>
+      <td>86.1273</td>
+      <td>0</td>
+      <td>86.1273</td>
+      <td>0.0970022</td>
+    </tr>
+    <tr>
+      <td>scenario_010</td>
+      <td>Thống kê lịch sử</td>
+      <td>264</td>
+      <td>137</td>
+      <td>124</td>
+      <td>3</td>
+      <td>50.5392</td>
+      <td>0</td>
+      <td>50.5392</td>
+      <td>0.054727</td>
+    </tr>
+    <tr>
+      <td>scenario_011</td>
+      <td>Ngưỡng cố định</td>
+      <td>259</td>
+      <td>178</td>
+      <td>79</td>
+      <td>2</td>
+      <td>109.241</td>
+      <td>0</td>
+      <td>109.241</td>
+      <td>0.11909</td>
+    </tr>
+    <tr>
+      <td>scenario_011</td>
+      <td>Thống kê lịch sử</td>
+      <td>259</td>
+      <td>148</td>
+      <td>110</td>
+      <td>1</td>
+      <td>66.4598</td>
+      <td>0</td>
+      <td>66.4598</td>
+      <td>0.0692229</td>
+    </tr>
+    <tr>
+      <td>scenario_012</td>
+      <td>Ngưỡng cố định</td>
+      <td>266</td>
+      <td>132</td>
+      <td>133</td>
+      <td>1</td>
+      <td>77.8059</td>
+      <td>-140</td>
+      <td>-62.1941</td>
+      <td>-0.0321912</td>
+    </tr>
+    <tr>
+      <td>scenario_012</td>
+      <td>Thống kê lịch sử</td>
+      <td>266</td>
+      <td>163</td>
+      <td>103</td>
+      <td>0</td>
+      <td>26.8096</td>
+      <td>86.6</td>
+      <td>113.41</td>
+      <td>0.0645688</td>
+    </tr>
+    <tr>
+      <td>scenario_013</td>
+      <td>Ngưỡng cố định</td>
+      <td>264</td>
+      <td>136</td>
+      <td>128</td>
+      <td>0</td>
+      <td>78.4039</td>
+      <td>-135.7</td>
+      <td>-57.2961</td>
+      <td>-0.0296943</td>
+    </tr>
+    <tr>
+      <td>scenario_013</td>
+      <td>Thống kê lịch sử</td>
+      <td>264</td>
+      <td>151</td>
+      <td>113</td>
+      <td>0</td>
+      <td>18.3021</td>
+      <td>78.8</td>
+      <td>97.1021</td>
+      <td>0.0547013</td>
+    </tr>
+    <tr>
+      <td>scenario_014</td>
+      <td>Ngưỡng cố định</td>
+      <td>259</td>
+      <td>120</td>
+      <td>139</td>
+      <td>0</td>
+      <td>115.35</td>
+      <td>-179.7</td>
+      <td>-64.3495</td>
+      <td>-0.0341762</td>
+    </tr>
+    <tr>
+      <td>scenario_014</td>
+      <td>Thống kê lịch sử</td>
+      <td>259</td>
+      <td>129</td>
+      <td>130</td>
+      <td>0</td>
+      <td>41.9602</td>
+      <td>8.5</td>
+      <td>50.4602</td>
+      <td>0.0285397</td>
+    </tr>
+    <tr>
+      <td>scenario_015</td>
+      <td>Ngưỡng cố định</td>
+      <td>266</td>
+      <td>111</td>
+      <td>155</td>
+      <td>0</td>
+      <td>223.684</td>
+      <td>-1752</td>
+      <td>-1528.32</td>
+      <td>-0.139269</td>
+    </tr>
+    <tr>
+      <td>scenario_015</td>
+      <td>Thống kê lịch sử</td>
+      <td>266</td>
+      <td>143</td>
+      <td>123</td>
+      <td>0</td>
+      <td>121.599</td>
+      <td>782</td>
+      <td>903.599</td>
+      <td>0.105784</td>
+    </tr>
+    <tr>
+      <td>scenario_016</td>
+      <td>Ngưỡng cố định</td>
+      <td>264</td>
+      <td>119</td>
+      <td>145</td>
+      <td>0</td>
+      <td>252.732</td>
+      <td>-1773</td>
+      <td>-1520.27</td>
+      <td>-0.145313</td>
+    </tr>
+    <tr>
+      <td>scenario_016</td>
+      <td>Thống kê lịch sử</td>
+      <td>264</td>
+      <td>134</td>
+      <td>130</td>
+      <td>0</td>
+      <td>136.766</td>
+      <td>652</td>
+      <td>788.766</td>
+      <td>0.0967453</td>
+    </tr>
+    <tr>
+      <td>scenario_017</td>
+      <td>Ngưỡng cố định</td>
+      <td>259</td>
+      <td>85</td>
+      <td>174</td>
+      <td>0</td>
+      <td>354.088</td>
+      <td>-2429</td>
+      <td>-2074.91</td>
+      <td>-0.215567</td>
+    </tr>
+    <tr>
+      <td>scenario_017</td>
+      <td>Thống kê lịch sử</td>
+      <td>259</td>
+      <td>100</td>
+      <td>159</td>
+      <td>0</td>
+      <td>218.958</td>
+      <td>-237</td>
+      <td>-18.0417</td>
+      <td>-0.00238379</td>
+    </tr>
+    <tr>
+      <td>scenario_018</td>
+      <td>Ngưỡng cố định</td>
+      <td>266</td>
+      <td>169</td>
+      <td>92</td>
+      <td>5</td>
+      <td>122.179</td>
+      <td>0</td>
+      <td>122.179</td>
+      <td>0.0964906</td>
+    </tr>
+    <tr>
+      <td>scenario_018</td>
+      <td>Thống kê lịch sử</td>
+      <td>266</td>
+      <td>135</td>
+      <td>125</td>
+      <td>6</td>
+      <td>74.5445</td>
+      <td>0</td>
+      <td>74.5445</td>
+      <td>0.056737</td>
+    </tr>
+    <tr>
+      <td>scenario_019</td>
+      <td>Ngưỡng cố định</td>
+      <td>264</td>
+      <td>163</td>
+      <td>98</td>
+      <td>3</td>
+      <td>129.191</td>
+      <td>0</td>
+      <td>129.191</td>
+      <td>0.0970022</td>
+    </tr>
+    <tr>
+      <td>scenario_019</td>
+      <td>Thống kê lịch sử</td>
+      <td>264</td>
+      <td>137</td>
+      <td>124</td>
+      <td>3</td>
+      <td>75.8088</td>
+      <td>0</td>
+      <td>75.8088</td>
+      <td>0.054727</td>
+    </tr>
+    <tr>
+      <td>scenario_020</td>
+      <td>Ngưỡng cố định</td>
+      <td>259</td>
+      <td>178</td>
+      <td>79</td>
+      <td>2</td>
+      <td>163.862</td>
+      <td>0</td>
+      <td>163.862</td>
+      <td>0.11909</td>
+    </tr>
+    <tr>
+      <td>scenario_020</td>
+      <td>Thống kê lịch sử</td>
+      <td>259</td>
+      <td>148</td>
+      <td>110</td>
+      <td>1</td>
+      <td>99.6896</td>
+      <td>0</td>
+      <td>99.6896</td>
+      <td>0.0692229</td>
+    </tr>
+    <tr>
+      <td>scenario_021</td>
+      <td>Ngưỡng cố định</td>
+      <td>266</td>
+      <td>133</td>
+      <td>132</td>
+      <td>1</td>
+      <td>119.947</td>
+      <td>-141.7</td>
+      <td>-21.7533</td>
+      <td>-0.00914572</td>
+    </tr>
+    <tr>
+      <td>scenario_021</td>
+      <td>Thống kê lịch sử</td>
+      <td>266</td>
+      <td>164</td>
+      <td>101</td>
+      <td>1</td>
+      <td>48.7154</td>
+      <td>80.4</td>
+      <td>129.115</td>
+      <td>0.0579603</td>
+    </tr>
+    <tr>
+      <td>scenario_022</td>
+      <td>Ngưỡng cố định</td>
+      <td>264</td>
+      <td>136</td>
+      <td>128</td>
+      <td>0</td>
+      <td>121.486</td>
+      <td>-137.5</td>
+      <td>-16.0144</td>
+      <td>-0.00666763</td>
+    </tr>
+    <tr>
+      <td>scenario_022</td>
+      <td>Thống kê lịch sử</td>
+      <td>264</td>
+      <td>152</td>
+      <td>112</td>
+      <td>0</td>
+      <td>35.993</td>
+      <td>72.9</td>
+      <td>108.893</td>
+      <td>0.047825</td>
+    </tr>
+    <tr>
+      <td>scenario_023</td>
+      <td>Ngưỡng cố định</td>
+      <td>259</td>
+      <td>133</td>
+      <td>126</td>
+      <td>0</td>
+      <td>176.635</td>
+      <td>-181.7</td>
+      <td>-5.06515</td>
+      <td>-0.00213357</td>
+    </tr>
+    <tr>
+      <td>scenario_023</td>
+      <td>Thống kê lịch sử</td>
+      <td>259</td>
+      <td>140</td>
+      <td>119</td>
+      <td>0</td>
+      <td>68.8174</td>
+      <td>4.5</td>
+      <td>73.3174</td>
+      <td>0.0319376</td>
+    </tr>
+    <tr>
+      <td>scenario_024</td>
+      <td>Ngưỡng cố định</td>
+      <td>266</td>
+      <td>112</td>
+      <td>154</td>
+      <td>0</td>
+      <td>271.273</td>
+      <td>-1701</td>
+      <td>-1429.73</td>
+      <td>-0.124782</td>
+    </tr>
+    <tr>
+      <td>scenario_024</td>
+      <td>Thống kê lịch sử</td>
+      <td>266</td>
+      <td>145</td>
+      <td>121</td>
+      <td>0</td>
+      <td>133.046</td>
+      <td>817</td>
+      <td>950.046</td>
+      <td>0.104654</td>
+    </tr>
+    <tr>
+      <td>scenario_025</td>
+      <td>Ngưỡng cố định</td>
+      <td>264</td>
+      <td>120</td>
+      <td>144</td>
+      <td>0</td>
+      <td>297.682</td>
+      <td>-1708</td>
+      <td>-1410.32</td>
+      <td>-0.128532</td>
+    </tr>
+    <tr>
+      <td>scenario_025</td>
+      <td>Thống kê lịch sử</td>
+      <td>264</td>
+      <td>136</td>
+      <td>128</td>
+      <td>0</td>
+      <td>141.748</td>
+      <td>698</td>
+      <td>839.748</td>
+      <td>0.0962741</td>
+    </tr>
+    <tr>
+      <td>scenario_026</td>
+      <td>Ngưỡng cố định</td>
+      <td>259</td>
+      <td>92</td>
+      <td>167</td>
+      <td>0</td>
+      <td>413.276</td>
+      <td>-2333</td>
+      <td>-1919.72</td>
+      <td>-0.188988</td>
+    </tr>
+    <tr>
+      <td>scenario_026</td>
+      <td>Thống kê lịch sử</td>
+      <td>259</td>
+      <td>101</td>
+      <td>158</td>
+      <td>0</td>
+      <td>230.612</td>
+      <td>-162</td>
+      <td>68.6117</td>
+      <td>0.00839844</td>
+    </tr>
+    <tr>
+      <td>scenario_027</td>
+      <td>Ngưỡng cố định</td>
+      <td>263</td>
+      <td>190</td>
+      <td>72</td>
+      <td>1</td>
+      <td>102.486</td>
+      <td>0</td>
+      <td>102.486</td>
+      <td>0.171112</td>
+    </tr>
+    <tr>
+      <td>scenario_027</td>
+      <td>Thống kê lịch sử</td>
+      <td>263</td>
+      <td>139</td>
+      <td>123</td>
+      <td>1</td>
+      <td>8.84431</td>
+      <td>0</td>
+      <td>8.84431</td>
+      <td>0.01277</td>
+    </tr>
+    <tr>
+      <td>scenario_028</td>
+      <td>Ngưỡng cố định</td>
+      <td>258</td>
+      <td>194</td>
+      <td>64</td>
+      <td>0</td>
+      <td>116.51</td>
+      <td>0</td>
+      <td>116.51</td>
+      <td>0.19014</td>
+    </tr>
+    <tr>
+      <td>scenario_028</td>
+      <td>Thống kê lịch sử</td>
+      <td>258</td>
+      <td>142</td>
+      <td>116</td>
+      <td>0</td>
+      <td>15.1067</td>
+      <td>0</td>
+      <td>15.1067</td>
+      <td>0.0211531</td>
+    </tr>
+    <tr>
+      <td>scenario_029</td>
+      <td>Ngưỡng cố định</td>
+      <td>250</td>
+      <td>193</td>
+      <td>57</td>
+      <td>0</td>
+      <td>128.498</td>
+      <td>0</td>
+      <td>128.498</td>
+      <td>0.20927</td>
+    </tr>
+    <tr>
+      <td>scenario_029</td>
+      <td>Thống kê lịch sử</td>
+      <td>250</td>
+      <td>138</td>
+      <td>111</td>
+      <td>1</td>
+      <td>26.5362</td>
+      <td>0</td>
+      <td>26.5362</td>
+      <td>0.0370619</td>
+    </tr>
+    <tr>
+      <td>scenario_030</td>
+      <td>Ngưỡng cố định</td>
+      <td>263</td>
+      <td>106</td>
+      <td>157</td>
+      <td>0</td>
+      <td>108.831</td>
+      <td>-316.6</td>
+      <td>-207.769</td>
+      <td>-0.12368</td>
+    </tr>
+    <tr>
+      <td>scenario_030</td>
+      <td>Thống kê lịch sử</td>
+      <td>263</td>
+      <td>135</td>
+      <td>128</td>
+      <td>0</td>
+      <td>14.8404</td>
+      <td>-23.6</td>
+      <td>-8.75965</td>
+      <td>-0.00591518</td>
+    </tr>
+    <tr>
+      <td>scenario_031</td>
+      <td>Ngưỡng cố định</td>
+      <td>258</td>
+      <td>110</td>
+      <td>148</td>
+      <td>0</td>
+      <td>121.854</td>
+      <td>-251.7</td>
+      <td>-129.846</td>
+      <td>-0.0823813</td>
+    </tr>
+    <tr>
+      <td>scenario_031</td>
+      <td>Thống kê lịch sử</td>
+      <td>258</td>
+      <td>124</td>
+      <td>134</td>
+      <td>0</td>
+      <td>23.3411</td>
+      <td>-28.9</td>
+      <td>-5.55892</td>
+      <td>-0.00382881</td>
+    </tr>
+    <tr>
+      <td>scenario_032</td>
+      <td>Ngưỡng cố định</td>
+      <td>250</td>
+      <td>108</td>
+      <td>142</td>
+      <td>0</td>
+      <td>142.154</td>
+      <td>-191.2</td>
+      <td>-49.0464</td>
+      <td>-0.0338105</td>
+    </tr>
+    <tr>
+      <td>scenario_032</td>
+      <td>Thống kê lịch sử</td>
+      <td>250</td>
+      <td>110</td>
+      <td>140</td>
+      <td>0</td>
+      <td>38.6357</td>
+      <td>-28.6</td>
+      <td>10.0357</td>
+      <td>0.00721191</td>
+    </tr>
+    <tr>
+      <td>scenario_033</td>
+      <td>Ngưỡng cố định</td>
+      <td>263</td>
+      <td>77</td>
+      <td>186</td>
+      <td>0</td>
+      <td>220.9</td>
+      <td>-3376</td>
+      <td>-3155.1</td>
+      <td>-0.296414</td>
+    </tr>
+    <tr>
+      <td>scenario_033</td>
+      <td>Thống kê lịch sử</td>
+      <td>263</td>
+      <td>109</td>
+      <td>154</td>
+      <td>0</td>
+      <td>116.574</td>
+      <td>-381</td>
+      <td>-264.426</td>
+      <td>-0.0341037</td>
+    </tr>
+    <tr>
+      <td>scenario_034</td>
+      <td>Ngưỡng cố định</td>
+      <td>258</td>
+      <td>78</td>
+      <td>180</td>
+      <td>0</td>
+      <td>250.83</td>
+      <td>-2799</td>
+      <td>-2548.17</td>
+      <td>-0.271007</td>
+    </tr>
+    <tr>
+      <td>scenario_034</td>
+      <td>Thống kê lịch sử</td>
+      <td>258</td>
+      <td>90</td>
+      <td>168</td>
+      <td>0</td>
+      <td>144.657</td>
+      <td>-512</td>
+      <td>-367.343</td>
+      <td>-0.0508659</td>
+    </tr>
+    <tr>
+      <td>scenario_035</td>
+      <td>Ngưỡng cố định</td>
+      <td>250</td>
+      <td>58</td>
+      <td>192</td>
+      <td>0</td>
+      <td>334.644</td>
+      <td>-2365</td>
+      <td>-2030.36</td>
+      <td>-0.251342</td>
+    </tr>
+    <tr>
+      <td>scenario_035</td>
+      <td>Thống kê lịch sử</td>
+      <td>250</td>
+      <td>62</td>
+      <td>188</td>
+      <td>0</td>
+      <td>221.456</td>
+      <td>-680</td>
+      <td>-458.544</td>
+      <td>-0.0704774</td>
+    </tr>
+    <tr>
+      <td>scenario_036</td>
+      <td>Ngưỡng cố định</td>
+      <td>263</td>
+      <td>190</td>
+      <td>72</td>
+      <td>1</td>
+      <td>204.973</td>
+      <td>0</td>
+      <td>204.973</td>
+      <td>0.171112</td>
+    </tr>
+    <tr>
+      <td>scenario_036</td>
+      <td>Thống kê lịch sử</td>
+      <td>263</td>
+      <td>139</td>
+      <td>123</td>
+      <td>1</td>
+      <td>17.6886</td>
+      <td>0</td>
+      <td>17.6886</td>
+      <td>0.01277</td>
+    </tr>
+    <tr>
+      <td>scenario_037</td>
+      <td>Ngưỡng cố định</td>
+      <td>258</td>
+      <td>194</td>
+      <td>64</td>
+      <td>0</td>
+      <td>233.02</td>
+      <td>0</td>
+      <td>233.02</td>
+      <td>0.19014</td>
+    </tr>
+    <tr>
+      <td>scenario_037</td>
+      <td>Thống kê lịch sử</td>
+      <td>258</td>
+      <td>142</td>
+      <td>116</td>
+      <td>0</td>
+      <td>30.2134</td>
+      <td>0</td>
+      <td>30.2134</td>
+      <td>0.0211531</td>
+    </tr>
+    <tr>
+      <td>scenario_038</td>
+      <td>Ngưỡng cố định</td>
+      <td>250</td>
+      <td>193</td>
+      <td>57</td>
+      <td>0</td>
+      <td>256.997</td>
+      <td>0</td>
+      <td>256.997</td>
+      <td>0.20927</td>
+    </tr>
+    <tr>
+      <td>scenario_038</td>
+      <td>Thống kê lịch sử</td>
+      <td>250</td>
+      <td>138</td>
+      <td>111</td>
+      <td>1</td>
+      <td>53.0724</td>
+      <td>0</td>
+      <td>53.0724</td>
+      <td>0.0370619</td>
+    </tr>
+    <tr>
+      <td>scenario_039</td>
+      <td>Ngưỡng cố định</td>
+      <td>263</td>
+      <td>119</td>
+      <td>144</td>
+      <td>0</td>
+      <td>199.765</td>
+      <td>-307.5</td>
+      <td>-107.735</td>
+      <td>-0.0462247</td>
+    </tr>
+    <tr>
+      <td>scenario_039</td>
+      <td>Thống kê lịch sử</td>
+      <td>263</td>
+      <td>137</td>
+      <td>126</td>
+      <td>0</td>
+      <td>-8.17231</td>
+      <td>2</td>
+      <td>-6.17231</td>
+      <td>-0.00276896</td>
+    </tr>
+    <tr>
+      <td>scenario_040</td>
+      <td>Ngưỡng cố định</td>
+      <td>258</td>
+      <td>123</td>
+      <td>135</td>
+      <td>0</td>
+      <td>223.068</td>
+      <td>-241.1</td>
+      <td>-18.0318</td>
+      <td>-0.0080187</td>
+    </tr>
+    <tr>
+      <td>scenario_040</td>
+      <td>Thống kê lịch sử</td>
+      <td>258</td>
+      <td>132</td>
+      <td>126</td>
+      <td>0</td>
+      <td>7.53801</td>
+      <td>-2.7</td>
+      <td>4.83801</td>
+      <td>0.00217355</td>
+    </tr>
+    <tr>
+      <td>scenario_041</td>
+      <td>Ngưỡng cố định</td>
+      <td>250</td>
+      <td>126</td>
+      <td>124</td>
+      <td>0</td>
+      <td>253.532</td>
+      <td>-174.9</td>
+      <td>78.6322</td>
+      <td>0.0369351</td>
+    </tr>
+    <tr>
+      <td>scenario_041</td>
+      <td>Thống kê lịch sử</td>
+      <td>250</td>
+      <td>121</td>
+      <td>129</td>
+      <td>0</td>
+      <td>29.9123</td>
+      <td>1.9</td>
+      <td>31.8123</td>
+      <td>0.0146213</td>
+    </tr>
+    <tr>
+      <td>scenario_042</td>
+      <td>Ngưỡng cố định</td>
+      <td>263</td>
+      <td>81</td>
+      <td>182</td>
+      <td>0</td>
+      <td>320.149</td>
+      <td>-3291</td>
+      <td>-2970.85</td>
+      <td>-0.261715</td>
+    </tr>
+    <tr>
+      <td>scenario_042</td>
+      <td>Thống kê lịch sử</td>
+      <td>263</td>
+      <td>116</td>
+      <td>147</td>
+      <td>0</td>
+      <td>90.4029</td>
+      <td>-282</td>
+      <td>-191.597</td>
+      <td>-0.0223509</td>
+    </tr>
+    <tr>
+      <td>scenario_043</td>
+      <td>Ngưỡng cố định</td>
+      <td>258</td>
+      <td>84</td>
+      <td>174</td>
+      <td>0</td>
+      <td>366.453</td>
+      <td>-2705</td>
+      <td>-2338.55</td>
+      <td>-0.230742</td>
+    </tr>
+    <tr>
+      <td>scenario_043</td>
+      <td>Thống kê lịch sử</td>
+      <td>258</td>
+      <td>97</td>
+      <td>161</td>
+      <td>0</td>
+      <td>131.732</td>
+      <td>-403</td>
+      <td>-271.268</td>
+      <td>-0.0336243</td>
+    </tr>
+    <tr>
+      <td>scenario_044</td>
+      <td>Ngưỡng cố định</td>
+      <td>250</td>
+      <td>66</td>
+      <td>184</td>
+      <td>0</td>
+      <td>479.686</td>
+      <td>-2236</td>
+      <td>-1756.31</td>
+      <td>-0.199155</td>
+    </tr>
+    <tr>
+      <td>scenario_044</td>
+      <td>Thống kê lịch sử</td>
+      <td>250</td>
+      <td>69</td>
+      <td>181</td>
+      <td>0</td>
+      <td>231.647</td>
+      <td>-536</td>
+      <td>-304.353</td>
+      <td>-0.0413138</td>
+    </tr>
+    <tr>
+      <td>scenario_045</td>
+      <td>Ngưỡng cố định</td>
+      <td>263</td>
+      <td>190</td>
+      <td>72</td>
+      <td>1</td>
+      <td>307.459</td>
+      <td>0</td>
+      <td>307.459</td>
+      <td>0.171112</td>
+    </tr>
+    <tr>
+      <td>scenario_045</td>
+      <td>Thống kê lịch sử</td>
+      <td>263</td>
+      <td>139</td>
+      <td>123</td>
+      <td>1</td>
+      <td>26.5329</td>
+      <td>0</td>
+      <td>26.5329</td>
+      <td>0.01277</td>
+    </tr>
+    <tr>
+      <td>scenario_046</td>
+      <td>Ngưỡng cố định</td>
+      <td>258</td>
+      <td>194</td>
+      <td>64</td>
+      <td>0</td>
+      <td>349.529</td>
+      <td>0</td>
+      <td>349.529</td>
+      <td>0.19014</td>
+    </tr>
+    <tr>
+      <td>scenario_046</td>
+      <td>Thống kê lịch sử</td>
+      <td>258</td>
+      <td>142</td>
+      <td>116</td>
+      <td>0</td>
+      <td>45.3201</td>
+      <td>0</td>
+      <td>45.3201</td>
+      <td>0.0211531</td>
+    </tr>
+    <tr>
+      <td>scenario_047</td>
+      <td>Ngưỡng cố định</td>
+      <td>250</td>
+      <td>193</td>
+      <td>57</td>
+      <td>0</td>
+      <td>385.495</td>
+      <td>0</td>
+      <td>385.495</td>
+      <td>0.20927</td>
+    </tr>
+    <tr>
+      <td>scenario_047</td>
+      <td>Thống kê lịch sử</td>
+      <td>250</td>
+      <td>138</td>
+      <td>111</td>
+      <td>1</td>
+      <td>79.6085</td>
+      <td>0</td>
+      <td>79.6085</td>
+      <td>0.0370619</td>
+    </tr>
+    <tr>
+      <td>scenario_048</td>
+      <td>Ngưỡng cố định</td>
+      <td>263</td>
+      <td>126</td>
+      <td>137</td>
+      <td>0</td>
+      <td>284.047</td>
+      <td>-293.5</td>
+      <td>-9.453</td>
+      <td>-0.00318668</td>
+    </tr>
+    <tr>
+      <td>scenario_048</td>
+      <td>Thống kê lịch sử</td>
+      <td>263</td>
+      <td>143</td>
+      <td>120</td>
+      <td>0</td>
+      <td>-7.40086</td>
+      <td>-0.3</td>
+      <td>-7.70086</td>
+      <td>-0.00259756</td>
+    </tr>
+    <tr>
+      <td>scenario_049</td>
+      <td>Ngưỡng cố định</td>
+      <td>258</td>
+      <td>138</td>
+      <td>120</td>
+      <td>0</td>
+      <td>320.485</td>
+      <td>-228.2</td>
+      <td>92.2855</td>
+      <td>0.031768</td>
+    </tr>
+    <tr>
+      <td>scenario_049</td>
+      <td>Thống kê lịch sử</td>
+      <td>258</td>
+      <td>140</td>
+      <td>118</td>
+      <td>0</td>
+      <td>16.3581</td>
+      <td>-5.3</td>
+      <td>11.0581</td>
+      <td>0.00370308</td>
+    </tr>
+    <tr>
+      <td>scenario_050</td>
+      <td>Ngưỡng cố định</td>
+      <td>250</td>
+      <td>146</td>
+      <td>104</td>
+      <td>0</td>
+      <td>364.739</td>
+      <td>-161.1</td>
+      <td>203.639</td>
+      <td>0.0729771</td>
+    </tr>
+    <tr>
+      <td>scenario_050</td>
+      <td>Thống kê lịch sử</td>
+      <td>250</td>
+      <td>129</td>
+      <td>121</td>
+      <td>0</td>
+      <td>51.6255</td>
+      <td>-1.9</td>
+      <td>49.7255</td>
+      <td>0.0168884</td>
+    </tr>
+    <tr>
+      <td>scenario_051</td>
+      <td>Ngưỡng cố định</td>
+      <td>263</td>
+      <td>89</td>
+      <td>174</td>
+      <td>0</td>
+      <td>374.062</td>
+      <td>-3198</td>
+      <td>-2823.94</td>
+      <td>-0.234343</td>
+    </tr>
+    <tr>
+      <td>scenario_051</td>
+      <td>Thống kê lịch sử</td>
+      <td>263</td>
+      <td>118</td>
+      <td>145</td>
+      <td>0</td>
+      <td>37.0533</td>
+      <td>-196</td>
+      <td>-158.947</td>
+      <td>-0.0169354</td>
+    </tr>
+    <tr>
+      <td>scenario_052</td>
+      <td>Ngưỡng cố định</td>
+      <td>258</td>
+      <td>93</td>
+      <td>165</td>
+      <td>0</td>
+      <td>444.117</td>
+      <td>-2613</td>
+      <td>-2168.88</td>
+      <td>-0.199762</td>
+    </tr>
+    <tr>
+      <td>scenario_052</td>
+      <td>Thống kê lịch sử</td>
+      <td>258</td>
+      <td>101</td>
+      <td>157</td>
+      <td>0</td>
+      <td>92.6262</td>
+      <td>-312</td>
+      <td>-219.374</td>
+      <td>-0.0246271</td>
+    </tr>
+    <tr>
+      <td>scenario_053</td>
+      <td>Ngưỡng cố định</td>
+      <td>250</td>
+      <td>78</td>
+      <td>172</td>
+      <td>0</td>
+      <td>554.855</td>
+      <td>-2095</td>
+      <td>-1540.14</td>
+      <td>-0.161273</td>
+    </tr>
+    <tr>
+      <td>scenario_053</td>
+      <td>Thống kê lịch sử</td>
+      <td>250</td>
+      <td>74</td>
+      <td>176</td>
+      <td>0</td>
+      <td>190.462</td>
+      <td>-402</td>
+      <td>-211.538</td>
+      <td>-0.0257303</td>
+    </tr>
+    <tr>
+      <td>scenario_054</td>
+      <td>Ngưỡng cố định</td>
+      <td>252</td>
+      <td>207</td>
+      <td>45</td>
+      <td>0</td>
+      <td>242.904</td>
+      <td>0</td>
+      <td>242.904</td>
+      <td>0.299468</td>
+    </tr>
+    <tr>
+      <td>scenario_054</td>
+      <td>Thống kê lịch sử</td>
+      <td>252</td>
+      <td>138</td>
+      <td>113</td>
+      <td>1</td>
+      <td>56.3216</td>
+      <td>0</td>
+      <td>56.3216</td>
+      <td>0.0564514</td>
+    </tr>
+    <tr>
+      <td>scenario_055</td>
+      <td>Ngưỡng cố định</td>
+      <td>246</td>
+      <td>203</td>
+      <td>43</td>
+      <td>0</td>
+      <td>247.42</td>
+      <td>0</td>
+      <td>247.42</td>
+      <td>0.299885</td>
+    </tr>
+    <tr>
+      <td>scenario_055</td>
+      <td>Thống kê lịch sử</td>
+      <td>246</td>
+      <td>133</td>
+      <td>112</td>
+      <td>1</td>
+      <td>61.6633</td>
+      <td>0</td>
+      <td>61.6633</td>
+      <td>0.061004</td>
+    </tr>
+    <tr>
+      <td>scenario_056</td>
+      <td>Ngưỡng cố định</td>
+      <td>239</td>
+      <td>199</td>
+      <td>40</td>
+      <td>0</td>
+      <td>256.465</td>
+      <td>0</td>
+      <td>256.465</td>
+      <td>0.304342</td>
+    </tr>
+    <tr>
+      <td>scenario_056</td>
+      <td>Thống kê lịch sử</td>
+      <td>239</td>
+      <td>131</td>
+      <td>107</td>
+      <td>1</td>
+      <td>55.6605</td>
+      <td>0</td>
+      <td>55.6605</td>
+      <td>0.0533407</td>
+    </tr>
+    <tr>
+      <td>scenario_057</td>
+      <td>Ngưỡng cố định</td>
+      <td>252</td>
+      <td>112</td>
+      <td>140</td>
+      <td>0</td>
+      <td>239.002</td>
+      <td>-238.2</td>
+      <td>0.802123</td>
+      <td>0.000457197</td>
+    </tr>
+    <tr>
+      <td>scenario_057</td>
+      <td>Thống kê lịch sử</td>
+      <td>252</td>
+      <td>124</td>
+      <td>128</td>
+      <td>0</td>
+      <td>38.1278</td>
+      <td>19.3</td>
+      <td>57.4278</td>
+      <td>0.0338246</td>
+    </tr>
+    <tr>
+      <td>scenario_058</td>
+      <td>Ngưỡng cố định</td>
+      <td>246</td>
+      <td>113</td>
+      <td>133</td>
+      <td>0</td>
+      <td>244.724</td>
+      <td>-223.9</td>
+      <td>20.824</td>
+      <td>0.0122201</td>
+    </tr>
+    <tr>
+      <td>scenario_058</td>
+      <td>Thống kê lịch sử</td>
+      <td>246</td>
+      <td>116</td>
+      <td>130</td>
+      <td>0</td>
+      <td>45.6253</td>
+      <td>-4.1</td>
+      <td>41.5253</td>
+      <td>0.0246678</td>
+    </tr>
+    <tr>
+      <td>scenario_059</td>
+      <td>Ngưỡng cố định</td>
+      <td>239</td>
+      <td>102</td>
+      <td>137</td>
+      <td>0</td>
+      <td>259.807</td>
+      <td>-271.6</td>
+      <td>-11.7934</td>
+      <td>-0.00716977</td>
+    </tr>
+    <tr>
+      <td>scenario_059</td>
+      <td>Thống kê lịch sử</td>
+      <td>239</td>
+      <td>92</td>
+      <td>147</td>
+      <td>0</td>
+      <td>42.7438</td>
+      <td>-59.1</td>
+      <td>-16.3562</td>
+      <td>-0.00991621</td>
+    </tr>
+    <tr>
+      <td>scenario_060</td>
+      <td>Ngưỡng cố định</td>
+      <td>252</td>
+      <td>69</td>
+      <td>183</td>
+      <td>0</td>
+      <td>349.826</td>
+      <td>-2635</td>
+      <td>-2285.17</td>
+      <td>-0.239914</td>
+    </tr>
+    <tr>
+      <td>scenario_060</td>
+      <td>Thống kê lịch sử</td>
+      <td>252</td>
+      <td>94</td>
+      <td>158</td>
+      <td>0</td>
+      <td>148.751</td>
+      <td>-111</td>
+      <td>37.7509</td>
+      <td>0.00524169</td>
+    </tr>
+    <tr>
+      <td>scenario_061</td>
+      <td>Ngưỡng cố định</td>
+      <td>246</td>
+      <td>62</td>
+      <td>184</td>
+      <td>0</td>
+      <td>383.545</td>
+      <td>-2554</td>
+      <td>-2170.45</td>
+      <td>-0.245887</td>
+    </tr>
+    <tr>
+      <td>scenario_061</td>
+      <td>Thống kê lịch sử</td>
+      <td>246</td>
+      <td>80</td>
+      <td>166</td>
+      <td>0</td>
+      <td>181.273</td>
+      <td>-407</td>
+      <td>-225.727</td>
+      <td>-0.0327982</td>
+    </tr>
+    <tr>
+      <td>scenario_062</td>
+      <td>Ngưỡng cố định</td>
+      <td>239</td>
+      <td>34</td>
+      <td>205</td>
+      <td>0</td>
+      <td>487.299</td>
+      <td>-3263</td>
+      <td>-2775.7</td>
+      <td>-0.34889</td>
+    </tr>
+    <tr>
+      <td>scenario_062</td>
+      <td>Thống kê lịch sử</td>
+      <td>239</td>
+      <td>47</td>
+      <td>192</td>
+      <td>0</td>
+      <td>267.726</td>
+      <td>-1188</td>
+      <td>-920.274</td>
+      <td>-0.150855</td>
+    </tr>
+    <tr>
+      <td>scenario_063</td>
+      <td>Ngưỡng cố định</td>
+      <td>252</td>
+      <td>207</td>
+      <td>45</td>
+      <td>0</td>
+      <td>485.808</td>
+      <td>0</td>
+      <td>485.808</td>
+      <td>0.299468</td>
+    </tr>
+    <tr>
+      <td>scenario_063</td>
+      <td>Thống kê lịch sử</td>
+      <td>252</td>
+      <td>138</td>
+      <td>113</td>
+      <td>1</td>
+      <td>112.643</td>
+      <td>0</td>
+      <td>112.643</td>
+      <td>0.0564514</td>
+    </tr>
+    <tr>
+      <td>scenario_064</td>
+      <td>Ngưỡng cố định</td>
+      <td>246</td>
+      <td>203</td>
+      <td>43</td>
+      <td>0</td>
+      <td>494.84</td>
+      <td>0</td>
+      <td>494.84</td>
+      <td>0.299885</td>
+    </tr>
+    <tr>
+      <td>scenario_064</td>
+      <td>Thống kê lịch sử</td>
+      <td>246</td>
+      <td>133</td>
+      <td>112</td>
+      <td>1</td>
+      <td>123.327</td>
+      <td>0</td>
+      <td>123.327</td>
+      <td>0.061004</td>
+    </tr>
+    <tr>
+      <td>scenario_065</td>
+      <td>Ngưỡng cố định</td>
+      <td>239</td>
+      <td>199</td>
+      <td>40</td>
+      <td>0</td>
+      <td>512.93</td>
+      <td>0</td>
+      <td>512.93</td>
+      <td>0.304342</td>
+    </tr>
+    <tr>
+      <td>scenario_065</td>
+      <td>Thống kê lịch sử</td>
+      <td>239</td>
+      <td>131</td>
+      <td>107</td>
+      <td>1</td>
+      <td>111.321</td>
+      <td>0</td>
+      <td>111.321</td>
+      <td>0.0533407</td>
+    </tr>
+    <tr>
+      <td>scenario_066</td>
+      <td>Ngưỡng cố định</td>
+      <td>252</td>
+      <td>131</td>
+      <td>121</td>
+      <td>0</td>
+      <td>469.985</td>
+      <td>-231</td>
+      <td>238.985</td>
+      <td>0.0914428</td>
+    </tr>
+    <tr>
+      <td>scenario_066</td>
+      <td>Thống kê lịch sử</td>
+      <td>252</td>
+      <td>134</td>
+      <td>118</td>
+      <td>0</td>
+      <td>80.3985</td>
+      <td>12.8</td>
+      <td>93.1985</td>
+      <td>0.0337763</td>
+    </tr>
+    <tr>
+      <td>scenario_067</td>
+      <td>Ngưỡng cố định</td>
+      <td>246</td>
+      <td>131</td>
+      <td>115</td>
+      <td>0</td>
+      <td>478.437</td>
+      <td>-214.9</td>
+      <td>263.537</td>
+      <td>0.102008</td>
+    </tr>
+    <tr>
+      <td>scenario_067</td>
+      <td>Thống kê lịch sử</td>
+      <td>246</td>
+      <td>127</td>
+      <td>119</td>
+      <td>0</td>
+      <td>97.1475</td>
+      <td>-13</td>
+      <td>84.1475</td>
+      <td>0.0304563</td>
+    </tr>
+    <tr>
+      <td>scenario_068</td>
+      <td>Ngưỡng cố định</td>
+      <td>239</td>
+      <td>130</td>
+      <td>109</td>
+      <td>0</td>
+      <td>494.619</td>
+      <td>-253.1</td>
+      <td>241.519</td>
+      <td>0.0945721</td>
+    </tr>
+    <tr>
+      <td>scenario_068</td>
+      <td>Thống kê lịch sử</td>
+      <td>239</td>
+      <td>108</td>
+      <td>131</td>
+      <td>0</td>
+      <td>90.4238</td>
+      <td>-69.3</td>
+      <td>21.1238</td>
+      <td>0.00761435</td>
+    </tr>
+    <tr>
+      <td>scenario_069</td>
+      <td>Ngưỡng cố định</td>
+      <td>252</td>
+      <td>75</td>
+      <td>177</td>
+      <td>0</td>
+      <td>550.654</td>
+      <td>-2520</td>
+      <td>-1969.35</td>
+      <td>-0.18847</td>
+    </tr>
+    <tr>
+      <td>scenario_069</td>
+      <td>Thống kê lịch sử</td>
+      <td>252</td>
+      <td>97</td>
+      <td>155</td>
+      <td>0</td>
+      <td>166.906</td>
+      <td>-5</td>
+      <td>161.906</td>
+      <td>0.0194648</td>
+    </tr>
+    <tr>
+      <td>scenario_070</td>
+      <td>Ngưỡng cố định</td>
+      <td>246</td>
+      <td>70</td>
+      <td>176</td>
+      <td>0</td>
+      <td>574.441</td>
+      <td>-2407</td>
+      <td>-1832.56</td>
+      <td>-0.187514</td>
+    </tr>
+    <tr>
+      <td>scenario_070</td>
+      <td>Thống kê lịch sử</td>
+      <td>246</td>
+      <td>84</td>
+      <td>162</td>
+      <td>0</td>
+      <td>193.009</td>
+      <td>-272</td>
+      <td>-78.9911</td>
+      <td>-0.00985007</td>
+    </tr>
+    <tr>
+      <td>scenario_071</td>
+      <td>Ngưỡng cố định</td>
+      <td>239</td>
+      <td>46</td>
+      <td>193</td>
+      <td>0</td>
+      <td>666.392</td>
+      <td>-3035</td>
+      <td>-2368.61</td>
+      <td>-0.265122</td>
+    </tr>
+    <tr>
+      <td>scenario_071</td>
+      <td>Thống kê lịch sử</td>
+      <td>239</td>
+      <td>53</td>
+      <td>186</td>
+      <td>0</td>
+      <td>249.815</td>
+      <td>-972</td>
+      <td>-722.185</td>
+      <td>-0.0990977</td>
+    </tr>
+    <tr>
+      <td>scenario_072</td>
+      <td>Ngưỡng cố định</td>
+      <td>252</td>
+      <td>207</td>
+      <td>45</td>
+      <td>0</td>
+      <td>728.712</td>
+      <td>0</td>
+      <td>728.712</td>
+      <td>0.299468</td>
+    </tr>
+    <tr>
+      <td>scenario_072</td>
+      <td>Thống kê lịch sử</td>
+      <td>252</td>
+      <td>138</td>
+      <td>113</td>
+      <td>1</td>
+      <td>168.965</td>
+      <td>0</td>
+      <td>168.965</td>
+      <td>0.0564514</td>
+    </tr>
+    <tr>
+      <td>scenario_073</td>
+      <td>Ngưỡng cố định</td>
+      <td>246</td>
+      <td>203</td>
+      <td>43</td>
+      <td>0</td>
+      <td>742.26</td>
+      <td>0</td>
+      <td>742.26</td>
+      <td>0.299885</td>
+    </tr>
+    <tr>
+      <td>scenario_073</td>
+      <td>Thống kê lịch sử</td>
+      <td>246</td>
+      <td>133</td>
+      <td>112</td>
+      <td>1</td>
+      <td>184.99</td>
+      <td>0</td>
+      <td>184.99</td>
+      <td>0.061004</td>
+    </tr>
+    <tr>
+      <td>scenario_074</td>
+      <td>Ngưỡng cố định</td>
+      <td>239</td>
+      <td>199</td>
+      <td>40</td>
+      <td>0</td>
+      <td>769.394</td>
+      <td>0</td>
+      <td>769.394</td>
+      <td>0.304342</td>
+    </tr>
+    <tr>
+      <td>scenario_074</td>
+      <td>Thống kê lịch sử</td>
+      <td>239</td>
+      <td>131</td>
+      <td>107</td>
+      <td>1</td>
+      <td>166.982</td>
+      <td>0</td>
+      <td>166.982</td>
+      <td>0.0533407</td>
+    </tr>
+    <tr>
+      <td>scenario_075</td>
+      <td>Ngưỡng cố định</td>
+      <td>252</td>
+      <td>147</td>
+      <td>105</td>
+      <td>0</td>
+      <td>692.219</td>
+      <td>-220.8</td>
+      <td>471.419</td>
+      <td>0.136083</td>
+    </tr>
+    <tr>
+      <td>scenario_075</td>
+      <td>Thống kê lịch sử</td>
+      <td>252</td>
+      <td>138</td>
+      <td>114</td>
+      <td>0</td>
+      <td>128.022</td>
+      <td>6.5</td>
+      <td>134.522</td>
+      <td>0.0353902</td>
+    </tr>
+    <tr>
+      <td>scenario_076</td>
+      <td>Ngưỡng cố định</td>
+      <td>246</td>
+      <td>150</td>
+      <td>96</td>
+      <td>0</td>
+      <td>705.538</td>
+      <td>-205.2</td>
+      <td>500.338</td>
+      <td>0.144897</td>
+    </tr>
+    <tr>
+      <td>scenario_076</td>
+      <td>Thống kê lịch sử</td>
+      <td>246</td>
+      <td>132</td>
+      <td>114</td>
+      <td>0</td>
+      <td>149.155</td>
+      <td>-15.7</td>
+      <td>133.455</td>
+      <td>0.0349365</td>
+    </tr>
+    <tr>
+      <td>scenario_077</td>
+      <td>Ngưỡng cố định</td>
+      <td>239</td>
+      <td>149</td>
+      <td>90</td>
+      <td>0</td>
+      <td>735.455</td>
+      <td>-247</td>
+      <td>488.455</td>
+      <td>0.141569</td>
+    </tr>
+    <tr>
+      <td>scenario_077</td>
+      <td>Thống kê lịch sử</td>
+      <td>239</td>
+      <td>120</td>
+      <td>119</td>
+      <td>0</td>
+      <td>135.852</td>
+      <td>-69.1</td>
+      <td>66.7524</td>
+      <td>0.0172397</td>
+    </tr>
+    <tr>
+      <td>scenario_078</td>
+      <td>Ngưỡng cố định</td>
+      <td>252</td>
+      <td>86</td>
+      <td>166</td>
+      <td>0</td>
+      <td>761.425</td>
+      <td>-2467</td>
+      <td>-1705.58</td>
+      <td>-0.150167</td>
+    </tr>
+    <tr>
+      <td>scenario_078</td>
+      <td>Thống kê lịch sử</td>
+      <td>252</td>
+      <td>102</td>
+      <td>150</td>
+      <td>0</td>
+      <td>187.244</td>
+      <td>40</td>
+      <td>227.244</td>
+      <td>0.0241106</td>
+    </tr>
+    <tr>
+      <td>scenario_079</td>
+      <td>Ngưỡng cố định</td>
+      <td>246</td>
+      <td>82</td>
+      <td>164</td>
+      <td>0</td>
+      <td>794.849</td>
+      <td>-2352</td>
+      <td>-1557.15</td>
+      <td>-0.14548</td>
+    </tr>
+    <tr>
+      <td>scenario_079</td>
+      <td>Thống kê lịch sử</td>
+      <td>246</td>
+      <td>87</td>
+      <td>159</td>
+      <td>0</td>
+      <td>224.143</td>
+      <td>-225</td>
+      <td>-0.857268</td>
+      <td>-9.37188e-05</td>
+    </tr>
+    <tr>
+      <td>scenario_080</td>
+      <td>Ngưỡng cố định</td>
+      <td>239</td>
+      <td>58</td>
+      <td>181</td>
+      <td>0</td>
+      <td>893.251</td>
+      <td>-2950</td>
+      <td>-2056.75</td>
+      <td>-0.207821</td>
+    </tr>
+    <tr>
+      <td>scenario_080</td>
+      <td>Thống kê lịch sử</td>
+      <td>239</td>
+      <td>60</td>
+      <td>179</td>
+      <td>0</td>
+      <td>268.739</td>
+      <td>-894</td>
+      <td>-625.261</td>
+      <td>-0.0738623</td>
+    </tr>
+  </tbody>
+</table></div>
+<p><a href="paired_decomposition.parquet">Từng cặp ở cả hai dung sai</a> · <a href="scenario_decomposition.csv">Tổng hợp</a> ·
+<a href="loss_drivers.csv">Số ca theo phần chi phí</a> · <a href="coverage.csv">Đủ trạng thái</a> ·
+<a href="case_manifest.csv">Quy tắc và ca được chọn</a> · <a href="protocol.json">Giao thức</a></p>
+<p>Quy tắc không có ca phù hợp: [].</p></html>

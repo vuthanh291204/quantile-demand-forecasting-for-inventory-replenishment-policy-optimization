@@ -1,0 +1,21 @@
+{
+  "run_id": "31a4f797f26c455a9027e838d25b0154",
+  "reviewer": "agent",
+  "review_date": "2026-11-25",
+  "png_sha256": {
+    "base_vs_fixed.png": "3f324cac7c5367b862bfd4571af871b0c3fc8e0e6b0d227607d0756534b7d85c",
+    "base_vs_history.png": "34ca92c5a55d70b948e549565f838034ec3564f817d86adfa3b1cbbc2c9bac60",
+    "long_lead_vs_history.png": "63269147652154b3b60ad8b13ecb93ae60b7109ad46ccf95e51fb1461dc9b00d",
+    "order_fee_vs_history.png": "7dbf56605f116365d0184e25ffdc34c10b906a89909c7866d908a13bbb1404d9",
+    "stress_cheaper_counterexample.png": "e0596acd33f949170071ecbcb7659738fb9a72d024573ab2a69801abef44bb3e",
+    "stress_costlier_series.png": "c565d7ea196b26a6a93963002a10b3227be7a25df339214805cfce93de8cd4fd"
+  },
+  "reviewed": [
+    "six case figures",
+    "units and assumptions",
+    "source and retrospective scope",
+    "no title overlap after layout adjustment",
+    "validation future-label tail left unscored"
+  ],
+  "student_confirmation": "pending"
+}

@@ -3,7 +3,8 @@
 **Bắt đầu ngày 25/11/2026. Mục 1 đã được sinh viên xác nhận và
 commit `c804ce4`; mục 2 đã được sinh viên xác nhận output/artifact,
 commit `16cb2e5`. Mục 3 đã được sinh viên xác nhận output và xem
-được report.html; commit trước khi triển khai mục 4.**
+được report.html, commit `53deb0e`. Mục 4 đã được sinh viên xác
+nhận output và xem được báo cáo; commit trước mục 5.**
 
 Đọc [mục tiêu sản phẩm](project_objectives.md),
 [giả định](assumptions.md) và [báo cáo Mốc 2](../reports/week8_milestone2.md).
@@ -50,6 +51,7 @@ validation dùng phát triển, chưa phải test độc lập hay tiền tiết
    nhật ký để kiểm tra tồn, số đơn, lượng thiếu, độ thưa, phân vị;
    phân biệt quan sát được với giả thuyết nguyên nhân. Rút ra điều
    kiện cần cảnh báo, chưa gọi là quy tắc tự chọn đã kiểm chứng.
+   Xem [giao thức, ca minh họa và lệnh mục 4](week9_loss_analysis.md).
 5. **Viết kết quả/độ nhạy:** số đo có nguồn, giới hạn, hàm ý cho sản
    phẩm và hướng cải tiến validation tuần 10 trước đóng băng/test.
 

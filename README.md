@@ -26,6 +26,7 @@ trước khi tiếp tục phát triển. PyTorch là ứng viên cải thiện c
 - [Tuần 9, mục 1: lưới giả định và kiểm tra kế hoạch độ nhạy](docs/week9_sensitivity.md).
 - [Tuần 9, mục 2: chạy đủ 81 kịch bản và lưu kết quả](docs/week9_batch.md).
 - [Tuần 9, mục 3: biểu đồ chi phí, mức đáp ứng và độ bao phủ](docs/week9_plots.md).
+- [Tuần 9, mục 4: phân rã chi phí và kiểm tra các ca phân vị thua](docs/week9_loss_analysis.md).
 
 Các file thư viện:
 
@@ -89,4 +90,14 @@ python -m src.simulation.run_sensitivity_plots
 Mục 3 đã được sinh viên xác nhận: run hình
 `f238d1c7d22a4a5594b750916e954935`, 27 artifact khớp tham chiếu,
 9 tests mới/toàn repo 693 tests đạt; sinh viên xem được report.html.
-Phân tích ca thua và viết kết quả thuộc các mục sau.
+Mục 3 commit `53deb0e`. Mục 4 chỉ đọc kết quả đã lưu để phân tích:
+
+```powershell
+python -m src.simulation.run_loss_analysis
+```
+
+Kiểm tra cục bộ đã đối chiếu 83.448 cặp, 324 dòng tổng hợp và sáu
+ca minh họa; [giao thức và lệnh xác nhận](docs/week9_loss_analysis.md).
+Mục 4 đã được sinh viên xác nhận run `db79ffdd998e49bf942c19e4bd86c232`,
+42 artifact khớp tham chiếu; 15 tests mới/toàn repo 708 tests đạt và
+xem được báo cáo. Commit mục 4 trước khi viết kết quả tổng hợp mục 5.
