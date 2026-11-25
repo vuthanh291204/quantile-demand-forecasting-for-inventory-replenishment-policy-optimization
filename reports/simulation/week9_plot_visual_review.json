@@ -1,0 +1,22 @@
+{
+  "plot_run": "fc4b72d5c22b4c9598934d23e503d8d3",
+  "source_run": "3e40465ccffa4361b773822d313f623e",
+  "date": "2026-11-25",
+  "reviewer": "assistant_visual_inspection",
+  "student_confirmation": "pending",
+  "notes": [
+    "Viewed all final PNGs; six are byte-identical to the reviewed preceding export.",
+    "Checked titles, units, held assumptions, cohort sizes, legends, clipping and source captions.",
+    "Checked final heatmap/coverage captions after adding the assumptions notice."
+  ],
+  "png_sha256": {
+    "cost_by_holding_rate.png": "6d7597b99286612b51a62051c0a61e3d23fff505126e92f80fba3a9e45bddaaa",
+    "cost_by_order_fee.png": "ee675f0ab69041cd89283de82dd104759a5ae3026f9217e1082ddcbd4dc34d2b",
+    "cost_by_lead_time.png": "e0529975647cb94a43b3393c53b80f0f2499d619c5d0ef6d4ef84207d70572be",
+    "service_by_lead_time.png": "b624af28379b18b2a53a6b149ffa461f209e84772f1def18568c23054d3e9087",
+    "cost_by_service_target.png": "e7a72f1a2568f22427a856fd2751f036f1ebd1869754ac4e5be4eca7dcb2332e",
+    "service_by_service_target.png": "38a4c400c202c318786b3e76486b37225eaeeda2be4ec54d7fc5e647a5e10967",
+    "cost_gap_all_scenarios.png": "103bca86b6eefeee9aad2ae52fe9bdc1a75558a450860dc98523951f59038e85",
+    "coverage_and_tolerance.png": "a990472dc13a741962fab93d129911bd9442d2145744a54f207770e749a5d778"
+  }
+}

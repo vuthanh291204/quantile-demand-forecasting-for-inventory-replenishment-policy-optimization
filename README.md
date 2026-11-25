@@ -25,6 +25,7 @@ trước khi tiếp tục phát triển. PyTorch là ứng viên cải thiện c
 - [Tuần 8, mục 7: kịch bản trình bày và theo dõi góp ý](docs/week8_milestone2.md).
 - [Tuần 9, mục 1: lưới giả định và kiểm tra kế hoạch độ nhạy](docs/week9_sensitivity.md).
 - [Tuần 9, mục 2: chạy đủ 81 kịch bản và lưu kết quả](docs/week9_batch.md).
+- [Tuần 9, mục 3: biểu đồ chi phí, mức đáp ứng và độ bao phủ](docs/week9_plots.md).
 
 Các file thư viện:
 
@@ -79,4 +80,13 @@ python -m src.simulation.run_sensitivity
 Mục 2 đã được sinh viên xác nhận: run
 `3e40465ccffa4361b773822d313f623e` FINISHED, 68 artifact khớp
 tham chiếu, 14 tests mới và toàn repo 684 tests đạt.
-Biểu đồ và phần phân tích/viết kết quả tiếp tục ở các mục sau.
+Mục 2 commit `16cb2e5`. Mục 3 xuất hình từ đúng run đã xác nhận:
+
+```powershell
+python -m src.simulation.run_sensitivity_plots
+```
+
+Mục 3 đã được sinh viên xác nhận: run hình
+`f238d1c7d22a4a5594b750916e954935`, 27 artifact khớp tham chiếu,
+9 tests mới/toàn repo 693 tests đạt; sinh viên xem được report.html.
+Phân tích ca thua và viết kết quả thuộc các mục sau.

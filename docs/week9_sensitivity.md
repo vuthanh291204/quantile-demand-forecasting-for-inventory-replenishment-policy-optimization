@@ -2,7 +2,8 @@
 
 **Bắt đầu ngày 25/11/2026. Mục 1 đã được sinh viên xác nhận và
 commit `c804ce4`; mục 2 đã được sinh viên xác nhận output/artifact,
-commit trước khi triển khai mục 3.**
+commit `16cb2e5`. Mục 3 đã được sinh viên xác nhận output và xem
+được report.html; commit trước khi triển khai mục 4.**
 
 Đọc [mục tiêu sản phẩm](project_objectives.md),
 [giả định](assumptions.md) và [báo cáo Mốc 2](../reports/week8_milestone2.md).
@@ -26,8 +27,9 @@ validation dùng phát triển, chưa phải test độc lập hay tiền tiết
 - GRU đã thử ở tuần 7, còn thiếu dự báo phân vị tổng và đánh giá kho
   tương ứng. Giữ LightGBM tổng làm backend hiện tại; việc đổi mô hình
   không nằm trong lưới giả định vận hành của mục 1 này.
-- Cache hiện có đúng các kỳ tổng 3/4/6/10 ngày, chỉ đủ L=3 với số
-  ngày bù 1/3/7. Demo hiện tại vẫn chỉ hỗ trợ phạm vi đã xác nhận.
+- Tại đầu tuần 9, cache chỉ có các kỳ tổng 3/4/6/10 cho L=3 với
+  số ngày bù 1/3/7. Mục 2 đã bổ sung bộ kỳ phù hợp L=7/14; demo
+  hiện tại vẫn chỉ hỗ trợ L=3 theo phạm vi đã xác nhận.
 - Báo cáo Mốc 2 đã chuẩn bị, chưa có thông tin sinh viên đã gửi/trình
   bày hay phản hồi giảng viên. Việc bắt đầu tuần 9 không thay trạng
   thái giao tiếp đó.
@@ -42,7 +44,8 @@ validation dùng phát triển, chưa phải test độc lập hay tiền tiết
    [mục 2](week9_batch.md), sau commit mục 1 `c804ce4`.
 3. **Vẽ chi phí theo tham số:** trình bày cùng mức đáp ứng thực tế,
    nhóm chuỗi so được và số trường hợp thất bại; không trộn các nhóm
-   khác nhau thành hiệu ứng riêng của một tham số.
+   khác nhau thành hiệu ứng riêng của một tham số. Xem
+   [giao thức và lệnh mục 3](week9_plots.md).
 4. **Phân tích trường hợp phân vị thua:** dùng kết quả đã lưu và
    nhật ký để kiểm tra tồn, số đơn, lượng thiếu, độ thưa, phân vị;
    phân biệt quan sát được với giả thuyết nguyên nhân. Rút ra điều

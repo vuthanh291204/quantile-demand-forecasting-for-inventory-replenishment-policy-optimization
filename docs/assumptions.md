@@ -1,4 +1,4 @@
-# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 9, mục 2)
+# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 9, mục 3)
 
 Định hướng cập nhật ngày 18/11/2026: **ưu tiên sản phẩm hỗ trợ bổ sung
 hàng chạy ổn và có hiệu quả được kiểm chứng**. Vai trò PyTorch và ưu tiên
@@ -1656,3 +1656,40 @@ trạng thái kiểm tra ở [tài liệu tuần 5](week5_simulation.md).
   từng byte tham chiếu và đủ số lượt. 14 tests mới đạt (11,58 giây),
   toàn repo 684 passed (98,96 giây), một cảnh báo MLflow cũ. Chốt
   mục 2 để commit tiếng Anh, rồi dùng đúng run này cho biểu đồ mục 3.
+
+## 56. Biểu đồ trên giao nhóm chuỗi (Tuần 9, mục 3)
+
+- [Nguồn] Mục 2 commit `16cb2e5`, run sinh viên ghim
+  `3e40465ccffa4361b773822d313f623e`. Exporter chỉ đọc artifact đã
+  kiểm tra checksum và tính lại tổng hợp, không học, mô phỏng,
+  chọn chính sách hoặc dùng nhu cầu test.
+- [Quy tắc hình] Chi phí chính ghép đúng. Mỗi khung đường cong lấy
+  giao id qua mọi giá trị x trước tính trung bình. Khi đổi lưu kho
+  giữ mục tiêu cơ sở 95%; ba họ còn lại giữ lưu kho cơ sở 20%.
+  Mức đáp ứng giữa các điểm x vẫn có thể đổi nên có hình service
+  đi kèm L và mục tiêu. Tồn đầu vẫn đổi theo L như giao thức.
+- [Đơn vị] Chi phí trung bình đều USD/chuỗi/168 ngày; service trên
+  hình là trung bình đều tỷ lệ lượng. Tỷ lệ gộp theo lượng lưu cột
+  riêng. Số chưa xác định không đổi thành 0; không giả định khoảng
+  tin cậy. Tham số vận hành tiếp tục là giả định.
+- [Phạm vi] Tám hình, bản đồ màu đủ 81 kịch bản, độ bao phủ giữ
+  thất bại/no-demand và dung sai bổ sung. Nhóm riêng giữa các ô
+  không được diễn giải thành tác động thuần của tham số. Exporter
+  giữ xác nhận xem hình là pending để sinh viên xác nhận riêng.
+
+[Cách đọc, hình đầu ra và lệnh xác nhận mục 3](week9_plots.md).
+
+- [Kiểm tra cục bộ, chờ sinh viên] Run xuất hình
+  `fc4b72d5c22b4c9598934d23e503d8d3` FINISHED: 8 PNG/8 SVG, đủ
+  81 ô kịch bản, 324 điểm đường cong, 36 khung với 9.023 dòng id
+  trong giao nhóm. Agent đã xem hình, có biên bản/hash riêng;
+  sinh viên chưa xác nhận xem hình. 9 tests mới, Ruff đạt; toàn
+  repo 693 passed (171,33 giây), hai cảnh báo cũ MLflow/cache.
+  Chỉ bổ sung nhãn ở lượt cuối và kiểm tra lại xuất hình/9 tests;
+  không thay dữ liệu nguồn hoặc các CSV tính số liệu.
+- [Sinh viên xác nhận ngày 25/11/2026] Run hình
+  `f238d1c7d22a4a5594b750916e954935` FINISHED, 27 artifact khớp
+  từng byte bản đã xem. Sinh viên xác nhận xem được report.html;
+  9 tests đạt (19,10 giây), toàn repo 693 passed (146,18 giây),
+  một cảnh báo MLflow cũ. Có biên bản riêng, không sửa metadata
+  lịch sử. Chốt mục 3 để commit rồi chuyển mục 4.

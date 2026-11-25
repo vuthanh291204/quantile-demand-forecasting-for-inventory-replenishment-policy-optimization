@@ -10,3 +10,5 @@ reports/simulation/week8_service_matching/** -text whitespace=cr-at-eol
 reports/simulation/week8_inventory_review/** -text whitespace=cr-at-eol
 reports/simulation/week8_comparison/** -text whitespace=cr-at-eol
 reports/simulation/week9_sensitivity/** -text whitespace=cr-at-eol
+reports/simulation/week9_sensitivity_plots/** -text whitespace=cr-at-eol
+reports/simulation/week9_sensitivity_plots/**/*.svg -whitespace

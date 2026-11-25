@@ -1,7 +1,8 @@
 # Tuần 9, mục 2 — Chạy đủ lưới và lưu kết quả
 
 **Sinh viên đã gửi output và xác nhận mục 2; đã đối chiếu artifact
-khớp tham chiếu. Commit mục 2 trước khi làm biểu đồ mục 3.**
+khớp tham chiếu. Đã commit mục 2 `16cb2e5` trước khi làm biểu đồ
+mục 3.**
 
 Mục 1 đã được sinh viên xác nhận và commit **`c804ce4`** —
 `Declare the validated week nine sensitivity scenario grid`.

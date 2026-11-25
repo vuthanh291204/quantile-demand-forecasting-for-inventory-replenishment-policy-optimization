@@ -1,0 +1,13 @@
+{
+  "plot_run": "f238d1c7d22a4a5594b750916e954935",
+  "source_run": "3e40465ccffa4361b773822d313f623e",
+  "date": "2026-11-25",
+  "student_statement": "Student confirmed that report.html was viewable.",
+  "artifact_comparison": "All 27 artifact hashes match the assistant-reviewed final export.",
+  "new_tests_passed": 9,
+  "new_tests_seconds": 19.10,
+  "full_tests_passed": 693,
+  "full_tests_seconds": 146.18,
+  "full_test_warnings": 1,
+  "scope": "Report-view confirmation only; no additional manual checklist is asserted."
+}
