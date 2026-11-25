@@ -27,6 +27,8 @@ trước khi tiếp tục phát triển. PyTorch là ứng viên cải thiện c
 - [Tuần 9, mục 2: chạy đủ 81 kịch bản và lưu kết quả](docs/week9_batch.md).
 - [Tuần 9, mục 3: biểu đồ chi phí, mức đáp ứng và độ bao phủ](docs/week9_plots.md).
 - [Tuần 9, mục 4: phân rã chi phí và kiểm tra các ca phân vị thua](docs/week9_loss_analysis.md).
+- [Tuần 9, mục 5: kết quả, độ nhạy và hàm ý cho sản phẩm](docs/week9_results.md).
+- [Phần viết kết quả và độ nhạy tuần 9](reports/week9_sensitivity.md).
 
 Các file thư viện:
 
@@ -100,4 +102,6 @@ Kiểm tra cục bộ đã đối chiếu 83.448 cặp, 324 dòng tổng hợp v
 ca minh họa; [giao thức và lệnh xác nhận](docs/week9_loss_analysis.md).
 Mục 4 đã được sinh viên xác nhận run `db79ffdd998e49bf942c19e4bd86c232`,
 42 artifact khớp tham chiếu; 15 tests mới/toàn repo 708 tests đạt và
-xem được báo cáo. Commit mục 4 trước khi viết kết quả tổng hợp mục 5.
+xem được báo cáo. Mục 4 commit `7d78fa3`. Mục 5 đã tổng hợp và
+đối chiếu số liệu trong [báo cáo tuần 9](reports/week9_sensitivity.md).
+Đã đủ năm đầu mục; phần viết chờ sinh viên đọc/góp ý trước tuần 10.

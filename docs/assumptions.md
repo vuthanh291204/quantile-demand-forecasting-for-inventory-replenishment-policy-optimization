@@ -1,4 +1,4 @@
-# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 9, mục 4)
+# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 9, mục 5)
 
 Định hướng cập nhật ngày 18/11/2026: **ưu tiên sản phẩm hỗ trợ bổ sung
 hàng chạy ổn và có hiệu quả được kiểm chứng**. Vai trò PyTorch và ưu tiên
@@ -1729,3 +1729,30 @@ trạng thái kiểm tra ở [tài liệu tuần 5](week5_simulation.md).
   15 tests đạt (5,52 giây), toàn repo 708 passed (97,10 giây), một
   cảnh báo SQLAlchemy/MLflow cũ. Biên bản riêng, không sửa metadata
   run; chốt mục 4 để commit rồi viết phần kết quả mục 5.
+
+## 58. Phần kết quả và độ nhạy (Tuần 9, mục 5)
+
+- [Nguồn] Mục 4 commit `7d78fa3`. Tổng hợp ba run sinh viên đã xác
+  nhận: batch `3e40465ccffa4361b773822d313f623e`, hình
+  `f238d1c7d22a4a5594b750916e954935`, chẩn đoán
+  `db79ffdd998e49bf942c19e4bd86c232`; đủ 137 artifact khớp hash.
+- [Kết quả ghép đúng] Cơ sở phân vị cao hơn lịch sử 5,472703%; phí
+  đặt 0 cao hơn ở 27/27 ô. Phí 0,10 rẻ hơn lịch sử ở 5/27 ô; phí
+  1 rẻ hơn ở 17/27 ô. Toàn lưới là 22/81 ô rẻ hơn, 59/81 ô đắt
+  hơn lịch sử. Đây là số ô tự chọn và phụ thuộc giao thức/nhóm,
+  không phải xác suất hiệu quả trong kho thật.
+- [Diễn giải] Không có ưu thế chi phí đồng nhất của phân vị. Khi
+  phí 0, đổi chung tỷ lệ lưu kho dương chỉ tái tỷ lệ chi phí. Phí
+  dương tạo đánh đổi; giữ ít hàng vẫn có thể tốn hơn do nhiều lần
+  đặt. Quan sát kế toán chưa quy nguyên nhân gốc cho mô hình.
+- [Giữ phạm vi] Validation phát triển, không thêm nhãn test; các
+  lát cắt giữ giao id nhưng service và tồn đầu theo L có thể khác.
+  Chưa có kiểm định độ chắc chắn, quy tắc tự chọn trước kỳ hoặc mở
+  rộng L trong demo. Chi phí/giá trị hàng/vận hành vẫn là giả định.
+- [Đầu ra tài liệu] Đã viết phần kết quả, bảng, liên kết đủ tám
+  hình/ca minh họa và số liệu truy vết; không thêm code ứng dụng.
+  Đủ năm mục tuần 9, phần viết chờ sinh viên đọc/góp ý; chưa bắt đầu
+  cải tiến tuần 10 hoặc tự ghi nhận đã báo giảng viên.
+
+[Báo cáo kết quả và độ nhạy](../reports/week9_sensitivity.md),
+[phạm vi kiểm tra mục 5](week9_results.md).

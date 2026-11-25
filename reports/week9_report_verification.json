@@ -1,0 +1,11 @@
+{
+  "report_numeric_tables_verified": 6,
+  "numeric_rows_verified": 24,
+  "internal_links_verified": 67,
+  "source_artifacts_reverified": 137,
+  "primary_rows": 162,
+  "secondary_rows": 162,
+  "app_code_changed": false,
+  "report_hash_spec": "SHA256 of UTF-8 report text with LF line endings",
+  "report_text_sha256": "610a25d4fbdb83d9929dc1986b67a7cc408ffb88ee94ed2187b59b1e1586fd28"
+}

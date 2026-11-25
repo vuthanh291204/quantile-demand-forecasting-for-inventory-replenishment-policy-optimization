@@ -182,3 +182,6 @@ bộ kiểm tra thủ công. **15 tests đạt (5,52 giây)**; toàn repo
 Xác nhận lưu ở [biên bản riêng](../reports/simulation/week9_loss_student_confirmation.json).
 Giữ nguyên metadata các run ở thời điểm xuất. Mục 4 được chốt để
 commit tiếng Anh trước khi viết kết quả tổng hợp mục 5.
+
+Mục 4 commit `7d78fa3` — `Explain inventory sensitivity losses
+from validated saved decisions`. Phần tiếp theo ở [mục 5](week9_results.md).

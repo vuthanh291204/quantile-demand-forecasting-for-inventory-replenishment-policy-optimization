@@ -4,7 +4,8 @@
 commit `c804ce4`; mục 2 đã được sinh viên xác nhận output/artifact,
 commit `16cb2e5`. Mục 3 đã được sinh viên xác nhận output và xem
 được report.html, commit `53deb0e`. Mục 4 đã được sinh viên xác
-nhận output và xem được báo cáo; commit trước mục 5.**
+nhận output/báo cáo và commit `7d78fa3`. Mục 5 đã viết, đối chiếu
+cục bộ; chờ sinh viên đọc/góp ý nội dung tổng hợp.**
 
 Đọc [mục tiêu sản phẩm](project_objectives.md),
 [giả định](assumptions.md) và [báo cáo Mốc 2](../reports/week8_milestone2.md).
@@ -54,6 +55,7 @@ validation dùng phát triển, chưa phải test độc lập hay tiền tiết
    Xem [giao thức, ca minh họa và lệnh mục 4](week9_loss_analysis.md).
 5. **Viết kết quả/độ nhạy:** số đo có nguồn, giới hạn, hàm ý cho sản
    phẩm và hướng cải tiến validation tuần 10 trước đóng băng/test.
+   Xem [mục 5](week9_results.md) và [phần viết báo cáo](../reports/week9_sensitivity.md).
 
 Mỗi mục có code: kiểm tra cục bộ → gửi lệnh → chờ sinh viên gửi
 output/xác nhận → commit tiếng Anh → mới bắt đầu mục kế tiếp. Tài
