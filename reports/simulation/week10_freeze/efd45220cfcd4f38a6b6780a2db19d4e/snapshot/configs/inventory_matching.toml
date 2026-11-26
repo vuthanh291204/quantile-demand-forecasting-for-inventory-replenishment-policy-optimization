@@ -1,0 +1,15 @@
+# Declared before running week 8 item 3; validation development analysis only.
+[sources]
+calibration_run = "6be854e71682474087dd3a4cb24f825b"
+sanity_run = "5802ea6a56ff4eecbd0e2cae9226889b"
+
+[matching]
+target_fill_rate = 0.95
+# Primary: exactly equal fulfilled units on the same SKU and demand denominator.
+# Secondary: at most 0.5 percentage points; never described as equal service.
+tolerances = [0.0, 0.005]
+
+# Per SKU: choose the smallest common upper fulfilled-unit count >= target
+# admitting one candidate per family within the tolerance. In that window,
+# each family minimizes cost; ties: fewer fulfilled units, fewer orders, id.
+# No interpolation, new candidate grid, model training or test selection.

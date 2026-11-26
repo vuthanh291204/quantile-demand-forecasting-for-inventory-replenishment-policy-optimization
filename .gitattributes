@@ -20,3 +20,4 @@ reports/simulation/week10_segmentation/** -text whitespace=cr-at-eol
 reports/simulation/week10_segmentation/**/*.svg -whitespace
 reports/simulation/week10_policy_selection/** -text whitespace=cr-at-eol
 reports/simulation/week10_service_buffer/** -text whitespace=cr-at-eol
+reports/simulation/week10_freeze/** -text whitespace=cr-at-eol

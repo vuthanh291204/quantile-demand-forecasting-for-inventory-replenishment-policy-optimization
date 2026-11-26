@@ -1,0 +1,19 @@
+# Step 4A only: validation replay and a candidate freeze, no test execution.
+[sources]
+sensitivity_run = "3e40465ccffa4361b773822d313f623e"
+calibration_run = "6be854e71682474087dd3a4cb24f825b"
+
+[freeze]
+stage = "candidate_before_fresh_training_reproduction"
+selection_split = "valid"
+selection_rule = "minimum_cost_feasible_per_policy"
+policies = ["fixed", "historical", "quantile"]
+no_demand_action = "no_recommendation"
+no_feasible_action = "no_recommendation"
+test_start = 1774
+test_end = 1941
+test_calendar_end = 1962
+test_valuation_origin = 1773
+test_initial_pipeline = "empty"
+model_seed = 29
+fresh_training_required = true

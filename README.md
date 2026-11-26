@@ -39,6 +39,7 @@ trước khi tiếp tục phát triển. PyTorch là ứng viên cải thiện c
 - [Thử cải tiến 2: kết quả, lệnh chạy và điểm dừng](docs/week10_service_buffer_results.md).
 - [Tuần 10, mục 3: kết luận validation và giới hạn](reports/week10_validation_conclusions.md).
 - [Kế hoạch đóng băng, tái tạo và test tồn kho chính](docs/week10_freeze_plan.md).
+- [Tuần 10, bước 4A: hồ sơ khóa dự kiến và lệnh xác nhận](docs/week10_freeze_preparation.md).
 
 Các file thư viện:
 

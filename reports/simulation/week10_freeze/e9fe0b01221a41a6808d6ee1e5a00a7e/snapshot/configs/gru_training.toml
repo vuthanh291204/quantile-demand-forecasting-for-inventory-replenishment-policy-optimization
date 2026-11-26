@@ -1,0 +1,9 @@
+# First controlled training budget. Not tuned using validation/test results.
+# Early stopping uses clipped macro pinball on the FIRST validation window.
+[training]
+max_epochs = 30
+patience_epochs = 5
+learning_rate = 0.001
+weight_decay = 0.0
+gradient_clip_norm = 1.0
+cpu_threads = 4

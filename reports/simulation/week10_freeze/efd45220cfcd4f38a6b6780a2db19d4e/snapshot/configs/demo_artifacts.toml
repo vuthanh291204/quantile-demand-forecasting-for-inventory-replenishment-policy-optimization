@@ -1,0 +1,5 @@
+# Confirmed sources, pinned explicitly; never select the newest run automatically.
+[sources]
+lightgbm_daily = "6677b9628294457fb1a3df04056875d1"
+gru_daily = "e056668ca0924c7c95fb9001604a2dc7"
+lightgbm_cumulative = "5dd90c9771d04ec29807af99957d1e57"

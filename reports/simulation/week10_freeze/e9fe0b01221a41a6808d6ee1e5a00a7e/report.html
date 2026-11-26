@@ -1,0 +1,151 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>Tuần 10 — Hồ sơ khóa trước test</title>
+<style>body{font:16px/1.6 system-ui;max-width:1200px;margin:32px auto;padding:0 20px;color:#26343c}
+.scroll{overflow:auto}table{border-collapse:collapse;font-size:13px}th,td{padding:7px;border:1px solid #ddd;text-align:right}</style>
+<h1>Bước 4A — Hồ sơ khóa lựa chọn validation</h1>
+<p><b>Chưa sẵn sàng chạy test.</b> Đã kiểm tra replay bằng ngưỡng lưu; chưa tái huấn luyện toàn bộ.
+Hồ sơ cần sinh viên xác nhận, commit và biên bản tái tạo fresh training ở bước 4B.</p>
+<p>Nguồn 3e40465ccffa4361b773822d313f623e; đủ 81 kịch bản và 297 SKU/họ. Chỉ dùng nhãn tới d_1773, không đọc nhãn test.
+Giữ ba họ fixed/historical/quantile; các trial combined/biên chưa đạt không được đưa vào bộ chính sách tốt hơn.</p>
+<h2>Cơ sở: trạng thái lựa chọn độc lập từng họ</h2>
+<table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>scenario_id</th>
+      <th>policy</th>
+      <th>n_series</th>
+      <th>n_recommended</th>
+      <th>n_no_demand</th>
+      <th>n_no_feasible_candidate</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>scenario_010</td>
+      <td>fixed</td>
+      <td>297</td>
+      <td>270</td>
+      <td>6</td>
+      <td>21</td>
+    </tr>
+    <tr>
+      <td>scenario_010</td>
+      <td>historical</td>
+      <td>297</td>
+      <td>279</td>
+      <td>6</td>
+      <td>12</td>
+    </tr>
+    <tr>
+      <td>scenario_010</td>
+      <td>quantile</td>
+      <td>297</td>
+      <td>291</td>
+      <td>6</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+<p>Nhóm có lựa chọn ở cả ba họ từ validation: 270 SKU. Đây là nhóm xác định trước test,
+chưa bảo đảm cùng service thực tế trên test. Không dùng cấu hình ghép bằng matcher test.</p>
+<h2>Trạng thái kho trước ngày test đầu: ví dụ theo id, không chọn theo kết quả</h2>
+<div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>id</th>
+      <th>lead_time_days</th>
+      <th>test_initial_stock</th>
+      <th>test_unit_value</th>
+      <th>test_initial_on_order</th>
+      <th>test_valuation_day</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>FOODS_1_048_CA_3_evaluation</td>
+      <td>3</td>
+      <td>12</td>
+      <td>5.98</td>
+      <td>0</td>
+      <td>1773</td>
+    </tr>
+    <tr>
+      <td>FOODS_1_048_TX_2_evaluation</td>
+      <td>3</td>
+      <td>5</td>
+      <td>5.98</td>
+      <td>0</td>
+      <td>1773</td>
+    </tr>
+    <tr>
+      <td>FOODS_1_053_WI_1_evaluation</td>
+      <td>3</td>
+      <td>9</td>
+      <td>6.77</td>
+      <td>0</td>
+      <td>1773</td>
+    </tr>
+    <tr>
+      <td>FOODS_1_054_TX_2_evaluation</td>
+      <td>3</td>
+      <td>11</td>
+      <td>1.98</td>
+      <td>0</td>
+      <td>1773</td>
+    </tr>
+    <tr>
+      <td>FOODS_1_059_CA_3_evaluation</td>
+      <td>3</td>
+      <td>15</td>
+      <td>4.89</td>
+      <td>0</td>
+      <td>1773</td>
+    </tr>
+    <tr>
+      <td>FOODS_1_059_WI_1_evaluation</td>
+      <td>3</td>
+      <td>21</td>
+      <td>6.42</td>
+      <td>0</td>
+      <td>1773</td>
+    </tr>
+    <tr>
+      <td>FOODS_1_064_TX_2_evaluation</td>
+      <td>3</td>
+      <td>5</td>
+      <td>2.54</td>
+      <td>0</td>
+      <td>1773</td>
+    </tr>
+    <tr>
+      <td>FOODS_1_069_CA_3_evaluation</td>
+      <td>3</td>
+      <td>3</td>
+      <td>2.38</td>
+      <td>0</td>
+      <td>1773</td>
+    </tr>
+    <tr>
+      <td>FOODS_1_070_TX_2_evaluation</td>
+      <td>3</td>
+      <td>1</td>
+      <td>0.94</td>
+      <td>0</td>
+      <td>1773</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>Giá bán tại d_1773 đại diện giá trị hàng; tồn đầu tính từ 56 ngày quá khứ và L, pipeline rỗng.
+Đây là giả định, chung giữa chính sách trong từng SKU/L; không phải tồn kho thật của M5.</p>
+<h2>Phạm vi khóa và phần còn lại</h2><ul>
+<li>Chọn min chi phí đạt mục tiêu trên toàn validation cho từng họ/kịch bản. Giữ trạng thái không nhu cầu/
+không ứng viên đạt, candidate_id và tham số null khi không có khuyến nghị.</li>
+<li>r/Q test cố định được tính từ quá khứ tới d_1773 bằng tham số đã chọn. s/S lịch sử và ngưỡng phân vị
+sẽ cập nhật đúng mốc, giữ hyperparameter; chưa có nhãn tương lai trong hồ sơ này.</li>
+<li>Test dự kiến d_1774–d_1941, lịch biết trước tới d_1962 cho tổng cuối kỳ. Ngày 25/12 giữ quy ước cũ.
+Đọc hash toàn file để truy vết không phải đọc nhãn test.</li>
+<li>Replay 96.228 đường ứng viên từ ngưỡng đã lưu không chứng minh tái huấn luyện mô hình.
+Bước 4B phải chạy fresh training/cache riêng và kiểm tra trước khi mở test.</li></ul>
+<p><a href="frozen_choices.parquet">Tham số và trạng thái khóa</a> · <a href="coverage.csv">Đủ coverage</a> ·
+<a href="test_cohorts.csv">Nhóm xác định trước test</a> · <a href="test_initial_state.csv">Tồn/giá đầu test</a> ·
+<a href="freeze_manifest.json">Manifest</a> · <a href="replay_checks.csv">Kiểm tra replay</a> ·
+<a href="run_info.json">Metadata/checksum</a></p></html>

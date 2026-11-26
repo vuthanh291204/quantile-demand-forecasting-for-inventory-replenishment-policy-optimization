@@ -1,0 +1,23 @@
+# Three illustrative cases selected ONLY from the last 56 train days.
+[source]
+bundle = "reports/demo/forecast_bundles/9c94cca2343a4e209d031079f5c34766"
+
+[review]
+origin_day = 1633
+simulation_days = 28
+initial_cover_days = 7
+initial_safety_multiplier = 2.0
+# WI_1 lowest train mean, TX_2 middle rank, CA_3 highest train mean.
+# Ties ordered by id. This is a diagnostic sample, not an effectiveness cohort.
+
+[policy]
+lead_time_days = 3
+history_days = 56
+safety_multiplier = 1.0
+order_cover_days = 7
+quantile = 0.95
+threshold_scale = 1.0
+
+# Hypothetical initial state from TRAIN only:
+# on_hand = ceil(mean_daily * (L + initial_cover_days) + initial_k * std_L)
+# one pending arrival at origin+2, quantity = ceil(mean_daily * L); omit if zero.

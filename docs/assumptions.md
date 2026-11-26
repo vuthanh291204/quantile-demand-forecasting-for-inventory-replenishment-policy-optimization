@@ -1,4 +1,4 @@
-# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 10, mục 3)
+# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 10, bước 4A)
 
 Định hướng cập nhật ngày 18/11/2026: **ưu tiên sản phẩm hỗ trợ bổ sung
 hàng chạy ổn và có hiệu quả được kiểm chứng**. Vai trò PyTorch và ưu tiên
@@ -1922,3 +1922,36 @@ trạng thái kiểm tra ở [tài liệu tuần 5](week5_simulation.md).
 
 [Kết luận validation](../reports/week10_validation_conclusions.md),
 [kế hoạch đóng băng](week10_freeze_plan.md).
+
+## 64. Hồ sơ khóa dự kiến trước test (Tuần 10, bước 4A)
+
+- [Trình tự] Mục 3 commit `2a7352d`, có kết luận validation và
+  giao thức đóng băng/tái tạo/test. 4A chỉ chuẩn bị hồ sơ và
+  replay validation bằng ngưỡng đã lưu; không coi là fresh training.
+- [Khóa lựa chọn] Đủ 81 kịch bản × 297 SKU × ba họ, chọn độc lập
+  min tiền đạt mục tiêu trên validation; không dùng matcher/test
+  để thay cấu hình. No-demand/no-feasible giữ không khuyến nghị,
+  candidate_id/tham số null. Không nhận combined/biên mới là cải tiến.
+- [Trạng thái test từ quá khứ] Giá tại d_1773 đại diện giá trị
+  hàng, tồn đầu từ mean/std 56 ngày tới d_1773, pipeline rỗng;
+  cùng giữa các chính sách trong SKU/L. Fixed r/Q tính một lần
+  tới d_1773 bằng tham số khóa. Đây là giả định, không kho thật.
+- [Kết quả cục bộ, chờ sinh viên] Run
+  `e9fe0b01221a41a6808d6ee1e5a00a7e` FINISHED: 96.228 đường
+  validation khớp chính xác nguồn, lựa chọn cơ sở tuần 6 khớp.
+  Có 72.171 dòng khóa, 67.014 lượt khuyến nghị đạt validation,
+  117 hash code/cấu hình. Cơ sở 270/279/291 có cấu hình; sáu ca
+  không nhu cầu mỗi họ vẫn giữ. 12 tests mới/Ruff đạt, toàn repo
+  772 tests đạt; chưa thay nguồn hoặc đọc nhãn test.
+- [Giới hạn bước] ready_for_test và fresh_training_reproduced
+  đều false. Chờ sinh viên xác nhận/commit 4A rồi làm fresh
+  training/cache riêng ở 4B, trước 4C test chính. Chưa gắn tag
+  hoặc xác nhận báo giảng viên Mốc 3.
+
+[Giao thức và lệnh 4A](week10_freeze_preparation.md).
+
+- [Sinh viên xác nhận ngày 26/11/2026] Run
+  `efd45220cfcd4f38a6b6780a2db19d4e` FINISHED, 126 artifact giống
+  từng byte bản tham chiếu; số đếm/cờ phạm vi khớp. Sinh viên xem
+  được báo cáo; 12 tests mới đạt (2,31 giây), toàn repo 772 passed
+  (66,14 giây), một cảnh báo MLflow cũ. Chốt 4A để commit, rồi làm 4B.

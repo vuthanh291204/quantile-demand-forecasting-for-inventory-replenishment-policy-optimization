@@ -1,0 +1,7 @@
+[mlflow]
+experiment_name = "week7-pytorch-forecasting"
+
+[sources]
+gru_training_run_id = "0b35bc95916a47cbbd179cfc0ed20738"
+gru_import_run_id = "d450c1c171914e809d2b470d8fe87dbc"
+lightgbm_validation_run_id = "6677b9628294457fb1a3df04056875d1"

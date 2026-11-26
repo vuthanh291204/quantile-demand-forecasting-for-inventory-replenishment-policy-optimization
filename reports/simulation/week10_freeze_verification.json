@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-26",
+  "reviewer": "agent",
+  "run_id": "e9fe0b01221a41a6808d6ee1e5a00a7e",
+  "student_confirmation": "pending",
+  "scope": "step_4A_candidate_freeze_and_stored_threshold_validation_replay",
+  "verification": {
+    "artifact_hashes": 126,
+    "current_code_config_hashes": 117,
+    "html_links": 7,
+    "html_tables": 2,
+    "html_review": "structure and links only; no browser visual review claimed",
+    "validation_paths_reproduced": 96228,
+    "base_week6_selection_reproduced": true,
+    "frozen_rows": 72171,
+    "validated_recommendation_rows": 67014,
+    "base_recommendation_counts": {
+      "fixed": 270,
+      "historical": 279,
+      "quantile": 291
+    },
+    "active_code_and_plan_match_snapshots": true,
+    "new_tests_passed": 12,
+    "full_suite": {
+      "passed": 772,
+      "seconds": 113.11,
+      "warnings": 1
+    },
+    "warning": "Existing SQLAlchemy/MLflow noload deprecation",
+    "ruff": "passed for three new source/test files",
+    "pytest_cache_disabled_locally": true
+  },
+  "fresh_training_reproduced": false,
+  "ready_for_test": false,
+  "test_labels_loaded": false,
+  "history_modified": false
+}

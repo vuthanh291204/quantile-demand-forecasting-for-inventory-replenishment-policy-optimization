@@ -1,0 +1,1 @@
+"""Local inventory planning demo."""

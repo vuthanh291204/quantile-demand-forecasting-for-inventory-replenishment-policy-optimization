@@ -1,0 +1,36 @@
+# Week 10 improvement trial 1, fixed before observing this trial's outcomes.
+[source]
+sensitivity_run = "3e40465ccffa4361b773822d313f623e"
+
+[experiment]
+split = "valid"
+lead_time_days = 3
+calibration_days = 84
+evaluation_days = 84
+target_fill_rate = 0.95
+annual_holding_rate = 0.20
+fixed_order_cost = 0.0
+# Reuse the existing 36 candidates/family; no new forecasts or grid expansion.
+methods = ["fixed", "historical", "quantile", "combined"]
+
+[initialization]
+# Each 84-day episode starts with common stock estimated from its past only.
+# These are illustrative inventory snapshots, not a continuous 168-day ledger.
+history_days = 56
+cover_days = 7
+safety_multiplier = 2.0
+initial_pipeline = "empty"
+
+[selection]
+rule = "minimum_cost_meeting_target_then_lower_fill_fewer_orders_candidate_id"
+no_feasible_action = "no_recommendation"
+no_demand_action = "no_recommendation"
+
+[adoption_gate]
+# Development evidence, not proof of equal service per SKU or test performance.
+baseline = "historical"
+require_nonempty_common_calibration_cohort = true
+require_no_fewer_target_met = true
+require_no_lower_macro_fill = true
+require_no_lower_pooled_fill = true
+require_strictly_lower_total_cost = true

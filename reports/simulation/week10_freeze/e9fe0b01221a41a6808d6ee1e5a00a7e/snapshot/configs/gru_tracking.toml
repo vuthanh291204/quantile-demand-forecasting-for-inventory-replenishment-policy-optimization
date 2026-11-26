@@ -1,0 +1,6 @@
+[mlflow]
+experiment_name = "week7-pytorch-forecasting"
+
+[source]
+# Student-confirmed item 4 run. Never silently select the newest directory.
+training_run_id = "0b35bc95916a47cbbd179cfc0ed20738"
