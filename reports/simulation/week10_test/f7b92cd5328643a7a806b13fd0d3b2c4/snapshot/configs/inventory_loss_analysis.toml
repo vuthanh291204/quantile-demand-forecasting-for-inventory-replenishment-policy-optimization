@@ -1,0 +1,42 @@
+# Week 9 item 4: retrospective explanations only, no policy tuning.
+[sources]
+sensitivity_run = "3e40465ccffa4361b773822d313f623e"
+plot_run = "f238d1c7d22a4a5594b750916e954935"
+
+# Cases are intentionally selected AFTER outcomes for explanation.
+# Largest absolute USD change in the declared direction; ties by series id.
+[[cases]]
+name = "base_vs_history"
+scenario_id = "scenario_010"
+baseline = "historical"
+direction = "more_expensive"
+
+[[cases]]
+name = "base_vs_fixed"
+scenario_id = "scenario_010"
+baseline = "fixed"
+direction = "more_expensive"
+
+[[cases]]
+name = "order_fee_vs_history"
+scenario_id = "scenario_016"
+baseline = "historical"
+direction = "more_expensive"
+
+[[cases]]
+name = "long_lead_vs_history"
+scenario_id = "scenario_064"
+baseline = "historical"
+direction = "more_expensive"
+
+[[cases]]
+name = "stress_costlier_series"
+scenario_id = "scenario_071"
+baseline = "historical"
+direction = "more_expensive"
+
+[[cases]]
+name = "stress_cheaper_counterexample"
+scenario_id = "scenario_071"
+baseline = "historical"
+direction = "cheaper"

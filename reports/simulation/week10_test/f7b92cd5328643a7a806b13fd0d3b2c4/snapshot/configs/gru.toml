@@ -1,0 +1,8 @@
+# Initial architecture, not chosen using validation/test scores.
+# Quantile levels come from configs/quantiles.toml; window sizes from torch_windows.toml.
+[model]
+hidden_size = 64
+num_layers = 1
+embedding_dim = 8
+decoder_hidden_size = 64
+dropout = 0.0

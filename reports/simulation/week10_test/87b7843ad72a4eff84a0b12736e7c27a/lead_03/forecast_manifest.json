@@ -1,0 +1,134 @@
+{
+  "forecast_run_id": "51eeaeca66a446cf88a9dde6496bad5c",
+  "fit_windows": [
+    {
+      "target": "cumulative_demand",
+      "fit_end_day": 1773,
+      "max_training_target_day": 1773,
+      "train_rows": 63052,
+      "train_origins": 62,
+      "n_features": 23,
+      "period_days": [
+        3,
+        4,
+        6,
+        10
+      ]
+    },
+    {
+      "target": "cumulative_demand",
+      "fit_end_day": 1801,
+      "max_training_target_day": 1801,
+      "train_rows": 64240,
+      "train_origins": 63,
+      "n_features": 23,
+      "period_days": [
+        3,
+        4,
+        6,
+        10
+      ]
+    },
+    {
+      "target": "cumulative_demand",
+      "fit_end_day": 1829,
+      "max_training_target_day": 1829,
+      "train_rows": 65428,
+      "train_origins": 64,
+      "n_features": 23,
+      "period_days": [
+        3,
+        4,
+        6,
+        10
+      ]
+    },
+    {
+      "target": "cumulative_demand",
+      "fit_end_day": 1857,
+      "max_training_target_day": 1857,
+      "train_rows": 66616,
+      "train_origins": 65,
+      "n_features": 23,
+      "period_days": [
+        3,
+        4,
+        6,
+        10
+      ]
+    },
+    {
+      "target": "cumulative_demand",
+      "fit_end_day": 1885,
+      "max_training_target_day": 1885,
+      "train_rows": 67804,
+      "train_origins": 66,
+      "n_features": 23,
+      "period_days": [
+        3,
+        4,
+        6,
+        10
+      ]
+    },
+    {
+      "target": "cumulative_demand",
+      "fit_end_day": 1913,
+      "max_training_target_day": 1913,
+      "train_rows": 68992,
+      "train_origins": 67,
+      "n_features": 23,
+      "period_days": [
+        3,
+        4,
+        6,
+        10
+      ]
+    }
+  ],
+  "forecast_rows": 199584,
+  "n_model_fits": 18,
+  "hyperparameter_selection": "validation_only",
+  "forecast_config": {
+    "quantiles": [
+      0.5,
+      0.9,
+      0.95
+    ],
+    "origin_stride": 28,
+    "model_params": {
+      "objective": "quantile",
+      "n_estimators": 500,
+      "learning_rate": 0.05,
+      "num_leaves": 31,
+      "min_child_samples": 50,
+      "random_state": 29,
+      "n_jobs": 4,
+      "verbosity": -1
+    },
+    "experiment_name": "week6-cumulative-demand-quantiles"
+  },
+  "features": {
+    "lags": [
+      7,
+      14,
+      28
+    ],
+    "rolling_windows": [
+      7,
+      28
+    ],
+    "closed_month": 12,
+    "closed_day": 25
+  },
+  "split": {
+    "first_day": 1,
+    "train_end": 1605,
+    "valid_end": 1773,
+    "last_day": 1941,
+    "horizon": 28,
+    "closed_month": 12,
+    "closed_day": 25
+  },
+  "forecasts_sha256": "abf8014540049d2c707e3ded333e511dadec277b36615888c2696f82108a5f4d"
+}

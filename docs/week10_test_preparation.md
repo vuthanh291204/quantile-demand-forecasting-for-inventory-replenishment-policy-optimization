@@ -108,3 +108,7 @@ chấm/nạp nhãn/huấn luyện test vẫn False đúng phạm vi chuẩn bị
 [Biên bản xác nhận](../reports/simulation/week10_test_preflight_student_confirmation.json).
 Chốt commit mã thực thi tiếng Anh trước seal và lần chấm đầu; giữ
 nguyên hồ sơ chuẩn bị và nguồn 4A/4B đã xuất.
+
+Mã thực thi đã commit **`2236da6`**. Tiếp theo là
+[chạy test từ cấu hình khóa](week10_test_execution.md); các artifact
+chuẩn bị giữ nguyên các cờ lúc xuất.

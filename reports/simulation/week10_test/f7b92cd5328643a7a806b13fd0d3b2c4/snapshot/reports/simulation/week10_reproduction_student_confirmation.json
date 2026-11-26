@@ -1,0 +1,69 @@
+{
+  "date": "2026-11-26",
+  "student_run": "4cf55a8e69904d84a62f4f970bace175",
+  "reference_run": "62cae2b65ab540ff9683971421fbb329",
+  "source_freeze": "efd45220cfcd4f38a6b6780a2db19d4e",
+  "run_info_sha256": "13059893c50642ec0f24ad7461bc3b71565d8f23f458df1e586483211a69d9a1",
+  "verified_artifacts": 21,
+  "artifacts_byte_identical": [
+    "coverage.csv",
+    "forecast_checks.csv",
+    "path_checks.csv",
+    "protocol.json",
+    "reproduced_frozen_choices.parquet",
+    "test_cohorts.csv",
+    "test_initial_state.csv",
+    "snapshot/requirements-lock.txt",
+    "fresh_cache/lead_03/69c0131fe9fb19f21293b8a12e177ba60554ff39c86b67f93ea2e5c17e1d787e/forecasts.parquet",
+    "fresh_cache/lead_07/01509e4df16a9e82d99fec82494b3b69a3e56183c79bb65de0e15c7734976ce2/forecasts.parquet",
+    "fresh_cache/lead_14/d565c1e6082cb88387b9cfbe4b184104414de633aa1d0d6b05bf8ba80fa961ca/forecasts.parquet",
+    "snapshot/configs/inventory_reproduction.toml",
+    "snapshot/docs/week10_reproduction_protocol.md",
+    "snapshot/tests/test_reproduction.py",
+    "snapshot/src/simulation/reproduction.py",
+    "snapshot/src/simulation/run_reproduction.py"
+  ],
+  "scientific_results_equal": true,
+  "fresh_model_files_verified": 54,
+  "fresh_model_runs": [
+    {
+      "lead_time_days": 3,
+      "model_run_id": "068cddda545f4fe6abcabe1bce086349",
+      "forecast_rows": 199584,
+      "fresh_cache_root": "fresh_cache/lead_03"
+    },
+    {
+      "lead_time_days": 7,
+      "model_run_id": "b7c7047122be41d18c2772610535f16c",
+      "forecast_rows": 199584,
+      "fresh_cache_root": "fresh_cache/lead_07"
+    },
+    {
+      "lead_time_days": 14,
+      "model_run_id": "cc50343b84de4161b2b5f4ba599b1bca",
+      "forecast_rows": 199584,
+      "fresh_cache_root": "fresh_cache/lead_14"
+    }
+  ],
+  "maximum_forecast_absolute_difference": 0.0,
+  "n_series": 297,
+  "model_fits": 54,
+  "forecast_rows": 598752,
+  "candidate_paths": 96228,
+  "frozen_choices": 72171,
+  "new_tests": {
+    "passed": 26,
+    "seconds": 3.63
+  },
+  "full_suite": {
+    "passed": 798,
+    "warnings": 1,
+    "seconds": 91.88
+  },
+  "warning": "Existing SQLAlchemy/MLflow noload deprecation",
+  "student_confirmed_report_visible": true,
+  "fresh_training_reproduced": true,
+  "ready_for_test": false,
+  "test_labels_loaded": false,
+  "scope": "Student confirmed output and report visibility; no additional manual checks inferred."
+}

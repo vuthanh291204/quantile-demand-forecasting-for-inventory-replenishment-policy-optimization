@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-26",
+  "student_run": "f7b92cd5328643a7a806b13fd0d3b2c4",
+  "reference_run": "87b7843ad72a4eff84a0b12736e7c27a",
+  "verified_artifacts": 196,
+  "byte_identical_artifacts": 193,
+  "different_artifacts": [
+    "lead_03/forecast_manifest.json",
+    "lead_07/forecast_manifest.json",
+    "lead_14/forecast_manifest.json"
+  ],
+  "scientific_results_equal": true,
+  "seal_commit": "2236da666228281cdbb6eaf4db9192c4d244fc8b",
+  "run_info_sha256": "ef1c9c664b61b397e8370e3d4933f60723d54c9b50cb248a658fb588604b7ea0",
+  "fresh_model_runs": [
+    {
+      "lead": "lead_03",
+      "run_id": "a7b92af4850d4cf49ed2fb3657d2984b",
+      "model_files": 18
+    },
+    {
+      "lead": "lead_07",
+      "run_id": "6384b6748bd0438f909e0b9188764f67",
+      "model_files": 18
+    },
+    {
+      "lead": "lead_14",
+      "run_id": "64ea87ff10544b51ab5712eaea4b3331",
+      "model_files": 18
+    }
+  ],
+  "model_files_verified": 54,
+  "execution_hashes_verified": 175,
+  "student_confirmed_report_visible": true,
+  "tests_previously_confirmed": 826,
+  "code_changed_since_tests": false,
+  "scope": "Confirmed execution output and report visibility; no extra manual checks inferred."
+}

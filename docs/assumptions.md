@@ -2032,3 +2032,34 @@ trạng thái kiểm tra ở [tài liệu tuần 5](week5_simulation.md).
   khớp. Sinh viên xem được báo cáo; 28 tests mới đạt (9,21 giây), toàn
   repo 826 passed, 1 warning cũ (157,00 giây). Chốt commit mã thực thi
   trước seal/chấm; chưa sửa các hồ sơ chuẩn bị thành đã chạy test.
+
+## 67. Test tồn kho chính từ lựa chọn khóa (Tuần 10, bước 4C)
+
+- [Phiên bản] Mã thực thi commit `2236da6` sau sinh viên xác nhận phần
+  chuẩn bị. Seal chứa commit/175 hash và snapshot trước nạp nhãn; không
+  thay mô hình, seed, lưới, lựa chọn hoặc giả định sau xem kết quả test.
+- [Kết quả cục bộ, chờ sinh viên] Run `87b7843ad72a4eff84a0b12736e7c27a`
+  FINISHED, đủ 81 kịch bản/297 SKU/54 mô hình mới, 14.993 đường và
+  2.518.824 dòng ngày; 72.171 dòng kết quả/trạng thái giữ cả từ chối
+  khuyến nghị, không nhu cầu và test hụt mục tiêu. 196 checksum artifact,
+  175 file/snapshot và 54 file mô hình MLflow đã kiểm tra; nhật ký khớp
+  tổng, cutoff đúng; nguồn/code/biên bản khóa giữ nguyên.
+- [Đọc cơ sở có điều kiện] Trên giao nhóm validation 270 SKU, tiền lịch
+  sử/phân vị 695,817068/711,524258 USD; pooled fill 94,878931/94,658375%.
+  Phân vị không có ưu thế đồng thời tiền/service ở cơ sở. Chỉ 12 SKU có
+  cùng lượng đáp ứng cả ba họ; tiền lịch sử/phân vị 19,134104/21,755414
+  USD. Nhóm này là lọc thụ động hậu kiểm, không suy rộng toàn tập hoặc
+  chọn lại tham số. Các con số chịu giả định vận hành/giá trị hàng cũ.
+- [Phạm vi kiểm tra] 826 tests đã được sinh viên xác nhận trên cùng mã;
+  không đổi code sau khóa. Kiểm tra cấu trúc HTML, chưa xác nhận sinh
+  viên chạy/xem test chính. Chờ output/xác nhận trước commit kết quả và
+  kết luận cuối/tag; chưa thay demo hoặc nhận trial chưa đạt là cải tiến.
+
+[Kết quả cục bộ và lệnh xác nhận test](week10_test_execution.md).
+
+- [Sinh viên xác nhận test chính] Run `f7b92cd5328643a7a806b13fd0d3b2c4`
+  FINISHED, sinh viên xem được báo cáo. 196 artifact kiểm tra checksum;
+  dự báo/ngưỡng/nhật ký/kết quả/summary/seal khớp bản cục bộ, chỉ khác
+  metadata run mô hình mới. Đủ 54 file mô hình mới, 175 hash mã giữ
+  nguyên; bộ 826 tests đã xác nhận vẫn áp dụng vì không đổi mã. Chốt
+  commit kết quả trước kết luận cuối/tag, chưa ghi nhận báo giảng viên.

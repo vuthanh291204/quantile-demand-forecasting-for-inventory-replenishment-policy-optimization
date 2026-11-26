@@ -1,0 +1,10 @@
+# Week 6 experimental choices, not measured Walmart service requirements.
+# Unit fill rate = sum(fulfilled units) / sum(demanded units).
+# These targets do not specify forecast quantiles or probabilities of no stockout.
+[service]
+metric = "unit_fill_rate"
+primary_target = 0.95
+sensitivity_targets = [0.90, 0.95, 0.98]
+
+# Metrics read these targets in src/simulation/metrics.py. Policy selection
+# on validation follows in week 6 item 7; no target is claimed achieved here.

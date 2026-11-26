@@ -1,0 +1,20 @@
+# Trial 2: change only the past-episode acceptance threshold.
+[sources]
+sensitivity_run = "3e40465ccffa4361b773822d313f623e"
+selection_run = "a48d318569c64a8db7245e06947ae9b7"
+
+[experiment]
+split = "valid"
+calibration_thresholds = [0.95, 0.98, 1.0]
+evaluation_target = 0.95
+max_profiles = 3
+baseline_method = "historical"
+baseline_calibration_threshold = 0.95
+# Same episodes, initial stock, prices, costs, model and candidate grid as trial 1.
+
+[gate]
+preserve_entire_reference_calibration_cohort = true
+require_no_fewer_target_met = true
+require_no_lower_macro_fill = true
+require_no_lower_pooled_fill = true
+require_strictly_lower_total_cost = true

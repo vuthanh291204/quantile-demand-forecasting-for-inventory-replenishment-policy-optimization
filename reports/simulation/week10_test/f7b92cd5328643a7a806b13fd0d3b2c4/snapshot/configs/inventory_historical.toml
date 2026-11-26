@@ -1,0 +1,9 @@
+# Starting experimental choices, not calibrated service-level parameters.
+[historical]
+history_days = 56
+safety_multiplier = 1.0  # k is a tunable multiplier, not a unit fill rate.
+order_cover_days = 7
+
+# Fit statistics on calendar-day demand known through the supplied origin.
+# s = ceil(mean of L-day sums + k * sample std of L-day sums)
+# S = s + max(1, ceil(mean daily demand * order_cover_days))

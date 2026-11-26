@@ -1,0 +1,7 @@
+# Week 9 item 3: export only the student's confirmed validation run.
+[source]
+run_id = "3e40465ccffa4361b773822d313f623e"
+
+# Main cost figures use exact service matching (tolerance=0).
+# Holding-rate slices keep the base target; other slices keep the base rate.
+# These cuts come from the protocol, not from observed winners.
