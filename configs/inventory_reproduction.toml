@@ -1,0 +1,12 @@
+# Step 4B: fresh validation fitting, no test observations or parameter search.
+[source]
+freeze_run = "efd45220cfcd4f38a6b6780a2db19d4e"
+
+[reproduction]
+split = "valid"
+fresh_cache_required = true
+forecast_rtol = 1e-12
+forecast_atol = 1e-12
+integer_decisions_exact = true
+all_scenarios_required = true
+seal_requires_student_confirmation_and_commit = true

@@ -1,0 +1,214 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>Tuần 10 — Kiểm tra tái huấn luyện</title>
+<style>body{font:16px/1.6 system-ui;max-width:1200px;margin:32px auto;padding:0 20px;color:#26343c}
+.scroll{overflow:auto}table{border-collapse:collapse;font-size:13px}th,td{padding:7px;border:1px solid #ddd;text-align:right}</style>
+<h1>Bước 4B — Tái huấn luyện validation để kiểm tra tái tạo</h1>
+<p><b>Đã tái tạo bằng fresh training.</b> 54 lần fit, ba bộ L, sáu mốc mỗi bộ,
+ba phân vị; nguồn hồ sơ 4A <code>efd45220cfcd4f38a6b6780a2db19d4e</code>. Thời gian toàn bước cục bộ 397.75 giây.</p>
+<p>Chỉ đọc số bán/giá tới d_1773. Phần lịch tới d_1794 lấy từ calendar M5 theo giả định biết trước,
+sales/price tương lai để null. Không đọc/chấm nhãn test, không chọn tham số hoặc cải tiến mới.</p>
+<h2>Dự báo fresh so với nguồn</h2>
+<p>Đủ khóa/metadata, raw và phân vị sau xử lý đối chiếu rtol=atol=1e-12 đã khai báo.
+bitwise_equal cho biết có bằng nhau chính xác từng giá trị số, khác run ID/thời gian không tính là sai số.</p>
+<div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>lead_time_days</th>
+      <th>column</th>
+      <th>n_rows</th>
+      <th>max_absolute_difference</th>
+      <th>bitwise_equal</th>
+      <th>within_tolerance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>3</td>
+      <td>q50_sum_raw</td>
+      <td>199584</td>
+      <td>0</td>
+      <td>True</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>q50_sum</td>
+      <td>199584</td>
+      <td>0</td>
+      <td>True</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>q90_sum_raw</td>
+      <td>199584</td>
+      <td>0</td>
+      <td>True</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>q90_sum</td>
+      <td>199584</td>
+      <td>0</td>
+      <td>True</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>q95_sum_raw</td>
+      <td>199584</td>
+      <td>0</td>
+      <td>True</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>q95_sum</td>
+      <td>199584</td>
+      <td>0</td>
+      <td>True</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>q50_sum_raw</td>
+      <td>199584</td>
+      <td>0</td>
+      <td>True</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>q50_sum</td>
+      <td>199584</td>
+      <td>0</td>
+      <td>True</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>q90_sum_raw</td>
+      <td>199584</td>
+      <td>0</td>
+      <td>True</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>q90_sum</td>
+      <td>199584</td>
+      <td>0</td>
+      <td>True</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>q95_sum_raw</td>
+      <td>199584</td>
+      <td>0</td>
+      <td>True</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>q95_sum</td>
+      <td>199584</td>
+      <td>0</td>
+      <td>True</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>14</td>
+      <td>q50_sum_raw</td>
+      <td>199584</td>
+      <td>0</td>
+      <td>True</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>14</td>
+      <td>q50_sum</td>
+      <td>199584</td>
+      <td>0</td>
+      <td>True</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>14</td>
+      <td>q90_sum_raw</td>
+      <td>199584</td>
+      <td>0</td>
+      <td>True</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>14</td>
+      <td>q90_sum</td>
+      <td>199584</td>
+      <td>0</td>
+      <td>True</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>14</td>
+      <td>q95_sum_raw</td>
+      <td>199584</td>
+      <td>0</td>
+      <td>True</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>14</td>
+      <td>q95_sum</td>
+      <td>199584</td>
+      <td>0</td>
+      <td>True</td>
+      <td>True</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2>Ngưỡng và mô phỏng</h2><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>lead_time_days</th>
+      <th>forecast_rows</th>
+      <th>candidate_paths</th>
+      <th>integer_thresholds_equal</th>
+      <th>candidate_paths_equal</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>3</td>
+      <td>199584</td>
+      <td>32076</td>
+      <td>True</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>199584</td>
+      <td>32076</td>
+      <td>True</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>14</td>
+      <td>199584</td>
+      <td>32076</td>
+      <td>True</td>
+      <td>True</td>
+    </tr>
+  </tbody>
+</table>
+<p>Ngưỡng nguyên/tồn đầu, 96.228 đường ứng viên và 72.171 lựa chọn/trạng thái khóa đều khớp chính xác.
+Cả coverage, nhóm xác định từ validation và trạng thái đầu test từ quá khứ cũng khớp 4A.</p>
+<h2>Phạm vi và phần còn lại</h2><p>Mỗi L dùng cache riêng ban đầu rỗng, tạo run MLflow mới và giữ nguồn cũ.
+Không nhận cache hit hoặc dùng dự báo lưu thay fresh training. Tái tạo không chứng minh chính sách tốt hơn,
+không thay kết luận trial combined/biên chưa đạt.</p>
+<p><b>Chưa seal để chạy test.</b> Cần sinh viên xác nhận và commit 4B, sau đó gắn biên bản seal với
+đúng commit/code hash và manifest 4A/4B. Lệnh này không mở test tồn kho hoặc tạo tag cuối.</p>
+<p><a href="forecast_checks.csv">So dự báo</a> · <a href="path_checks.csv">So đường/ngưỡng</a> ·
+<a href="reproduced_frozen_choices.parquet">Lựa chọn tái tạo</a> · <a href="coverage.csv">Coverage</a> ·
+<a href="test_cohorts.csv">Nhóm trước test</a> · <a href="test_initial_state.csv">Trạng thái đầu</a> ·
+<a href="protocol.json">Giao thức</a> · <a href="run_info.json">Metadata/checksum</a></p></html>

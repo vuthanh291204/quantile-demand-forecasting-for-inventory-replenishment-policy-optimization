@@ -1,0 +1,4 @@
+lead_time_days,forecast_rows,candidate_paths,integer_thresholds_equal,candidate_paths_equal
+3,199584,32076,True,True
+7,199584,32076,True,True
+14,199584,32076,True,True

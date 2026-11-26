@@ -115,3 +115,7 @@ in 66.14s**; cảnh báo SQLAlchemy/MLflow cũ.
 [Biên bản xác nhận riêng](../reports/simulation/week10_freeze_student_confirmation.json).
 Giữ nguyên metadata lúc xuất. Chốt 4A để commit tiếng Anh trước
 khi triển khai 4B fresh training validation; chưa mở test tồn kho.
+
+4A đã commit **`e40e029` — Freeze validation policy choices and pre-test
+inventory state**. Tiếp theo là [giao thức 4B](week10_reproduction_protocol.md)
+và [lệnh xác nhận 4B](week10_reproduction.md); nguồn 4A giữ nguyên.

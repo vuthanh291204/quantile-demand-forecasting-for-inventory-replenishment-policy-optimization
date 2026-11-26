@@ -40,6 +40,8 @@ trước khi tiếp tục phát triển. PyTorch là ứng viên cải thiện c
 - [Tuần 10, mục 3: kết luận validation và giới hạn](reports/week10_validation_conclusions.md).
 - [Kế hoạch đóng băng, tái tạo và test tồn kho chính](docs/week10_freeze_plan.md).
 - [Tuần 10, bước 4A: hồ sơ khóa dự kiến và lệnh xác nhận](docs/week10_freeze_preparation.md).
+- [Tuần 10, bước 4B: giao thức tái huấn luyện validation](docs/week10_reproduction_protocol.md).
+- [Tuần 10, bước 4B: kết quả tái tạo và lệnh xác nhận](docs/week10_reproduction.md).
 
 Các file thư viện:
 

@@ -1,4 +1,4 @@
-# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 10, bước 4A)
+# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 10, bước 4B)
 
 Định hướng cập nhật ngày 18/11/2026: **ưu tiên sản phẩm hỗ trợ bổ sung
 hàng chạy ổn và có hiệu quả được kiểm chứng**. Vai trò PyTorch và ưu tiên
@@ -1955,3 +1955,40 @@ trạng thái kiểm tra ở [tài liệu tuần 5](week5_simulation.md).
   từng byte bản tham chiếu; số đếm/cờ phạm vi khớp. Sinh viên xem
   được báo cáo; 12 tests mới đạt (2,31 giây), toàn repo 772 passed
   (66,14 giây), một cảnh báo MLflow cũ. Chốt 4A để commit, rồi làm 4B.
+
+## 65. Tái huấn luyện validation để kiểm tra tái tạo (Tuần 10, bước 4B)
+
+- [Trình tự] 4A đã commit `e40e029`. 4B dùng nguồn sinh viên xác nhận
+  `efd45220cfcd4f38a6b6780a2db19d4e`, không sửa manifest hoặc metadata 4A.
+  Giao thức ghi trước trong `week10_reproduction_protocol.md`; không đổi
+  mô hình, seed, lưới hoặc giả định chi phí sau khi xem kết quả.
+- [Ranh giới quan sát] Chỉ nạp sales/price tới d_1773 bằng bộ lọc parquet.
+  Ghép lịch đến d_1794 từ calendar và metadata SKU, để sales/price tương
+  lai null. Lịch/sự kiện/SNAP biết trước là giả định. Nhãn huấn luyện
+  từng mốc kết thúc tại hoặc trước cutoff; chưa nạp/chấm nhãn test tồn kho.
+- [Fresh training] Cache riêng chưa tồn tại cho từng L; từ chối cache đã
+  có kể cả rỗng. Fit lại 54 LightGBM phân vị tổng, ba run MLflow mới với
+  sáu mốc × ba mô hình mỗi run. Giữ 500 cây, bốn luồng và seed 29.
+- [Kết quả cục bộ] Run `62cae2b65ab540ff9683971421fbb329` FINISHED,
+  244,83 giây. 598.752 dự báo tổng khớp bit float64, sai số tối đa 0;
+  ngưỡng nguyên, 96.228 đường ứng viên và 72.171 lựa chọn/trạng thái khóa
+  khớp chính xác 4A, cùng coverage/nhóm/trạng thái đầu test. 21 artifact
+  mới, 194 artifact nguồn và 117 hash code/cấu hình khóa đã đối chiếu.
+- [Kiểm tra code] 26 tests mới và Ruff đạt; toàn repo 798 passed,
+  1 warning cũ trong 68,10 giây. Chỉ kiểm tra cấu trúc/mã hóa/liên kết
+  HTML, chưa xác nhận sinh viên đã chạy hoặc xem báo cáo 4B.
+- [Giới hạn] Fresh training reproduced True, ready for test False;
+  chờ sinh viên xác nhận rồi commit tiếng Anh và lập seal gắn commit/hash
+  trước 4C. Tái tạo không chứng minh chính sách tốt hơn, không nhận các
+  trial cải tiến chưa đạt, chưa có test tồn kho chính hoặc tag cuối.
+
+[Giao thức 4B](week10_reproduction_protocol.md),
+[kết quả và lệnh xác nhận](week10_reproduction.md).
+
+- [Sinh viên xác nhận ngày 26/11/2026] Run 4B
+  `4cf55a8e69904d84a62f4f970bace175` FINISHED, 21 checksum và 54 file
+  mô hình mới đã kiểm tra; dự báo/lựa chọn/trạng thái khớp bản cục bộ.
+  16 artifact giống từng byte, năm khác metadata ID/path/time; sai số
+  dự báo tối đa 0. Sinh viên xem được báo cáo. 26 tests mới đạt trong
+  3,63 giây; toàn repo 798 passed, 1 warning cũ trong 91,88 giây.
+  Chốt 4B để commit; chưa có seal hoặc test tồn kho chính.

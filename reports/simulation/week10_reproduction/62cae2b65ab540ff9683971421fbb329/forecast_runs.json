@@ -1,0 +1,20 @@
+[
+  {
+    "lead_time_days": 3,
+    "model_run_id": "46139b2e1c364e7aa4873bb65d5c30d0",
+    "forecast_rows": 199584,
+    "fresh_cache_root": "fresh_cache/lead_03"
+  },
+  {
+    "lead_time_days": 7,
+    "model_run_id": "cafdf892054948729d103aeceed28b95",
+    "forecast_rows": 199584,
+    "fresh_cache_root": "fresh_cache/lead_07"
+  },
+  {
+    "lead_time_days": 14,
+    "model_run_id": "53f67eb34bc446baa82ad3936cbedbeb",
+    "forecast_rows": 199584,
+    "fresh_cache_root": "fresh_cache/lead_14"
+  }
+]

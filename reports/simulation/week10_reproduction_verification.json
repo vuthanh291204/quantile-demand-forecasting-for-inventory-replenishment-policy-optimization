@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "date_local": "2026-11-26",
+  "run_id": "62cae2b65ab540ff9683971421fbb329",
+  "source_freeze": "efd45220cfcd4f38a6b6780a2db19d4e",
+  "status": "passed",
+  "n_artifacts_verified": 21,
+  "n_source_artifacts_verified": 194,
+  "n_frozen_code_files_verified": 117,
+  "n_model_files": 54,
+  "fresh_model_runs": [
+    {
+      "lead_time_days": 3,
+      "run_id": "46139b2e1c364e7aa4873bb65d5c30d0",
+      "status": "FINISHED",
+      "model_files": 18,
+      "float64_bits_equal": true
+    },
+    {
+      "lead_time_days": 7,
+      "run_id": "cafdf892054948729d103aeceed28b95",
+      "status": "FINISHED",
+      "model_files": 18,
+      "float64_bits_equal": true
+    },
+    {
+      "lead_time_days": 14,
+      "run_id": "53f67eb34bc446baa82ad3936cbedbeb",
+      "status": "FINISHED",
+      "model_files": 18,
+      "float64_bits_equal": true
+    }
+  ],
+  "forecast_checks": 18,
+  "maximum_forecast_absolute_difference": 0.0,
+  "all_forecast_float64_bits_equal": true,
+  "n_series": 297,
+  "n_scenarios": 81,
+  "candidate_paths": 96228,
+  "frozen_choices": 72171,
+  "recommended_rows": 67014,
+  "html_tables": 2,
+  "html_local_links_checked": 8,
+  "html_visual_review_performed": false,
+  "student_confirmed": false,
+  "ready_for_test": false,
+  "test_labels_loaded": false,
+  "targeted_tests": {
+    "passed": 26,
+    "seconds": 3.8
+  },
+  "full_tests": {
+    "passed": 798,
+    "warnings": 1,
+    "seconds": 68.1,
+    "pytest_cache_disabled": true
+  },
+  "ruff": "passed",
+  "runtime_seconds": 244.82535569998436
+}
