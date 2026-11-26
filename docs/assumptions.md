@@ -1,4 +1,4 @@
-# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 10, mục 1)
+# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 10, mục 2)
 
 Định hướng cập nhật ngày 18/11/2026: **ưu tiên sản phẩm hỗ trợ bổ sung
 hàng chạy ổn và có hiệu quả được kiểm chứng**. Vai trò PyTorch và ưu tiên
@@ -1793,3 +1793,35 @@ trạng thái kiểm tra ở [tài liệu tuần 5](week5_simulation.md).
   từng byte bản tham chiếu. Sinh viên xem được báo cáo; 16 tests
   mới đạt (3,14 giây), toàn repo 724 passed (69,33 giây), một cảnh
   báo SQLAlchemy/MLflow cũ. Chốt mục 1 để commit rồi làm mục 2.
+
+## 60. Nhóm mức bán và ngày bán 0 từ train (Tuần 10, mục 2)
+
+- [Trình tự] Mục 1 đã commit `75c87fd` sau xác nhận sinh viên.
+  Mục 2 chỉ đọc train và kết quả validation đã xác nhận; không học,
+  mô phỏng, chọn tham số, dùng nhãn test hoặc sửa lịch sử.
+- [Quy tắc mô tả tự chọn] Tính trung bình/tỷ lệ ngày 0 trên ngày mở
+  cửa từ lần bán dương đầu trong train d_1–d_1605, loại 25/12 giả
+  định đóng cửa. Sắp theo trung bình rồi id, chia ba nhóm 99 chuỗi.
+  Tách nhóm nhiều ngày 0 bằng ngưỡng >=50%; ngưỡng không phải chuẩn
+  ngành hoặc được tối ưu theo kết quả. Không đọc nhóm EDA toàn kỳ.
+- [Đã kiểm tra cục bộ] Có 154 chuỗi dưới ngưỡng 0,5 và 143 chuỗi
+  từ ngưỡng; toàn bộ nhóm bán ít thuộc nhóm nhiều ngày 0. Giữ đủ
+  sáu ô kết hợp, ô rỗng có n=0 và tiền null, không cộng các phân hoạch.
+- [Kết quả có điều kiện] Cơ sở, cùng lượng đáp ứng cả kỳ trên nhóm
+  ghép: phân vị/lịch sử chênh khoảng −0,28% / −4,77% / +10,85%
+  theo nhóm bán ít/vừa/nhiều. Chưa là quy tắc lựa chọn chính sách.
+  Giữ cả chưa đạt/chưa ghép/no-demand; tỷ lệ tiền có mẫu số 0 là null.
+- [Chờ xác nhận] Run cục bộ `94fc4902f68846639ae6daf34c1573bb`
+  FINISHED: 297 chuỗi, 81 kịch bản, 1.944 dòng so sánh, 2.592 dòng
+  dự báo theo nhóm. 14 tests mới/Ruff đạt; nguồn và các phân hoạch
+  cộng lại khớp. Chờ sinh viên chạy/xem/xác nhận trước commit mục 2.
+  Cải tiến validation, đóng băng và test tồn kho chính chưa thực hiện.
+
+[Giao thức mục 2](week10_segmentation.md),
+[nhận xét nghiệp vụ](../reports/week10_segmentation.md).
+
+- [Sinh viên xác nhận ngày 26/11/2026] Run
+  `c6fe9dc5f5ce4027941dc667966521a3` FINISHED, 15 artifact giống
+  từng byte bản tham chiếu. Sinh viên xem được báo cáo; 14 tests
+  mới đạt (3,20 giây), toàn repo 738 passed (62,91 giây), một cảnh
+  báo MLflow cũ. Chốt mục 2 để commit rồi thử cải tiến validation.

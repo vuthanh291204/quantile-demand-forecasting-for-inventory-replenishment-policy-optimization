@@ -137,3 +137,5 @@ ca thủ công khác. 16 tests đạt (3,14 giây), toàn repo **724 passed,
 [Biên bản xác nhận riêng](../reports/simulation/week10_error_student_confirmation.json).
 Giữ nguyên metadata các run lúc xuất. Mục 1 đủ điều kiện commit
 tiếng Anh trước khi bắt đầu phân nhóm theo train ở mục 2.
+
+Đã commit mục 1: `75c87fd`. [Mục 2 và lệnh xác nhận riêng](week10_segmentation.md).

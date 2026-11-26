@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-26",
+  "reviewer": "agent",
+  "run_id": "94fc4902f68846639ae6daf34c1573bb",
+  "student_confirmation": "pending",
+  "sources": {
+    "batch": "3e40465ccffa4361b773822d313f623e",
+    "diagnostic": "9424b03964d54553a3babb626773b088"
+  },
+  "visual_review": {
+    "method": "view_image",
+    "file": "segments.png",
+    "sha256": "677b90dccf68d309c81f699a8c74afcca03eedda63f21906e4d038424538c9a7",
+    "result": "Titles, axes, units, group counts, legend and assumptions readable; no overlap observed."
+  },
+  "verification": {
+    "artifact_hashes": 15,
+    "html_links": 9,
+    "all_81_scenario_partitions_reconcile": true,
+    "forecast_count_partitions_reconcile": true,
+    "active_code_matches_snapshot": true,
+    "new_tests": {
+      "passed": 14,
+      "seconds": 3.69
+    },
+    "full_suite": {
+      "passed": 738,
+      "seconds": 95.87,
+      "warnings": 1
+    },
+    "warning": "Existing SQLAlchemy/MLflow noload deprecation",
+    "ruff": "passed for the three new source/test files",
+    "pytest_cache_disabled_locally": true
+  },
+  "validation_labels_used_for_segmentation": false,
+  "test_evaluated": false,
+  "history_modified": false
+}

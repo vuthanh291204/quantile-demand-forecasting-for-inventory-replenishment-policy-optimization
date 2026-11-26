@@ -1,0 +1,14 @@
+# Week 10 item 2: descriptive training-only groups, fixed before comparison.
+[sources]
+sensitivity_run = "3e40465ccffa4361b773822d313f623e"
+error_analysis_run = "9424b03964d54553a3babb626773b088"
+
+[segmentation]
+split = "valid"
+matching_tolerance = 0.0
+# Three equal-rank groups, across the frozen subset; ties sorted by id.
+volume_groups = ["low", "middle", "high"]
+# Illustrative descriptive cutoff, not an industry standard or tuned value.
+many_zero_days_threshold = 0.50
+# Train means and zero shares use open days from the first positive sale.
+exclude_closed_days = true

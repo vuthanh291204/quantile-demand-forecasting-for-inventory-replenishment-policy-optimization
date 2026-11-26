@@ -16,3 +16,5 @@ reports/simulation/week9_loss_analysis/** -text whitespace=cr-at-eol
 reports/simulation/week9_loss_analysis/**/*.svg -whitespace
 reports/simulation/week10_error_analysis/** -text whitespace=cr-at-eol
 reports/simulation/week10_error_analysis/**/*.svg -whitespace
+reports/simulation/week10_segmentation/** -text whitespace=cr-at-eol
+reports/simulation/week10_segmentation/**/*.svg -whitespace

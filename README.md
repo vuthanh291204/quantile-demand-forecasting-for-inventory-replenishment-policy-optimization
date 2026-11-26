@@ -31,6 +31,8 @@ trước khi tiếp tục phát triển. PyTorch là ứng viên cải thiện c
 - [Phần viết kết quả và độ nhạy tuần 9](reports/week9_sensitivity.md).
 - [Tuần 10, mục 1: chẩn đoán theo nhóm và giai đoạn, lệnh xác nhận](docs/week10_error_analysis.md).
 - [Nhận xét lỗi theo nhóm và thời gian trên validation](reports/week10_error_analysis.md).
+- [Tuần 10, mục 2: phân nhóm từ train và lệnh xác nhận](docs/week10_segmentation.md).
+- [So sánh theo mức bán và ngày bán 0](reports/week10_segmentation.md).
 
 Các file thư viện:
 

@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-26",
+  "student_run": "c6fe9dc5f5ce4027941dc667966521a3",
+  "reference_run": "94fc4902f68846639ae6daf34c1573bb",
+  "sources": {
+    "sensitivity_run": "3e40465ccffa4361b773822d313f623e",
+    "error_analysis_run": "9424b03964d54553a3babb626773b088"
+  },
+  "artifacts_byte_identical": 15,
+  "run_info_sha256": "1e03a8b4a35ecbd21e21b30efd13311ea06fd80f8a602bf0f9b7ce1d520638cd",
+  "new_tests": {
+    "passed": 14,
+    "seconds": 3.2
+  },
+  "full_suite": {
+    "passed": 738,
+    "warnings": 1,
+    "seconds": 62.91
+  },
+  "warning": "Existing SQLAlchemy/MLflow noload deprecation",
+  "student_confirmed_report_visible": true,
+  "scope": "Student confirmed output and report visibility; no additional manual checks inferred."
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "run_id": "94fc4902f68846639ae6daf34c1573bb",
+  "status": "FINISHED",
+  "sources": {
+    "sensitivity_run": "3e40465ccffa4361b773822d313f623e",
+    "error_analysis_run": "9424b03964d54553a3babb626773b088"
+  },
+  "scope": "retrospective_validation_comparison_with_training_only_segments",
+  "model_trained": false,
+  "inventory_simulated": false,
+  "parameters_selected": false,
+  "test_evaluated": false,
+  "validation_labels_used_for_segmentation": false,
+  "n_series": 297,
+  "n_scenarios": 81,
+  "volume_counts": {
+    "high": 99,
+    "low": 99,
+    "middle": 99
+  },
+  "zero_day_counts": {
+    "fewer_zero_days": 154,
+    "many_zero_days": 143
+  },
+  "n_profile_rows": 11,
+  "n_comparison_rows": 1944,
+  "n_forecast_rows": 2592,
+  "artifact_sha256": {
+    "forecast_segments.csv": "1cbb8aef1f6f713e4cbc5efb92055c78bf78b4da6533fe3c8ecb26a86d79aba0",
+    "protocol.json": "45eb55a054ae2c5cc27f154d9dd2368108bf4ab495e81dfa1984d65895f642a4",
+    "report.html": "5e0b3cbaf5b1f94923c03c0a60a730b75b03be092ae50309d6d6d60cf93ca442",
+    "segments.png": "677b90dccf68d309c81f699a8c74afcca03eedda63f21906e4d038424538c9a7",
+    "segments.svg": "43658672e5f21fe66feecf7eded41a3d2899298e761995d8c47e3c98e83f6da1",
+    "segment_comparisons.csv": "57aa0ee939145958e44a5f98bab55e5331149280b48c7c4597e62a7ddd91164f",
+    "segment_profile.csv": "f079c116a2f1cba0816344056d5249d2f28c95f65a40df7fbe230f47a2cda4d1",
+    "training_segments.csv": "cbb91a8368fb2b3f62181d629156a3227851a4eeb7d8fff820362a57b89a756e",
+    "snapshot/requirements-lock.txt": "02bff9b89940b5584751e231e83fbf1ae56577bd323e2b9976584d0dd4abe392",
+    "snapshot/configs/inventory_segmentation.toml": "61b290c76c6d4d02c396356df58ac44c74a182207e2203ef3d0ff05b1b071902",
+    "snapshot/tests/test_segmentation.py": "959c5a4d3c1d84ed772c0214f49c0e3c6ab04356ad423fa3cee261e33db59713",
+    "snapshot/src/simulation/error_analysis.py": "152443ef0a057e1769d04582683a6b31e0e89ce9b057e9d0bbbda205fcf60eab",
+    "snapshot/src/simulation/loss_analysis.py": "bc98d2310bf9cbea9fb68af2dda8342bd8ba4b84e52b6400e35e922c60f08ab2",
+    "snapshot/src/simulation/run_segmentation.py": "e3cabcc14c93e12028c4dec5b9cee24a76a6ac8fd14138954642f44784219c08",
+    "snapshot/src/simulation/segmentation.py": "b09217bb8476ed2dde981bb4f4db5dc3b1dbbdc96543e6ea34083f0a308daa24"
+  }
+}
