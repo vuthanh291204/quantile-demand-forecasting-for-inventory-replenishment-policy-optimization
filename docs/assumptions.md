@@ -1,4 +1,4 @@
-# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 10, thử cải tiến 2)
+# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 10, mục 3)
 
 Định hướng cập nhật ngày 18/11/2026: **ưu tiên sản phẩm hỗ trợ bổ sung
 hàng chạy ổn và có hiệu quả được kiểm chứng**. Vai trò PyTorch và ưu tiên
@@ -1896,3 +1896,29 @@ trạng thái kiểm tra ở [tài liệu tuần 5](week5_simulation.md).
   profile đạt cổng. Sinh viên xem được báo cáo; 11 tests mới đạt
   (2,20 giây), toàn repo 760 passed (70,99 giây), một cảnh báo
   MLflow cũ. Chốt trial 2 để commit; chưa thay demo hoặc mở test.
+
+## 63. Kết luận validation và kế hoạch đóng băng (Tuần 10, mục 3)
+
+- [Trình tự] Trial 2 đã commit `af8d57e` sau xác nhận sinh viên.
+  Đã tổng hợp bảy nguồn validation được xác nhận, kiểm tra 202
+  artifact khớp checksum; không học/mô phỏng/test mới ở phần viết.
+- [Kết luận có điều kiện] Cơ sở, đúng cùng lượng đáp ứng trên
+  264 SKU, phân vị đắt hơn lịch sử 5,472703%; độ nhạy không cho
+  ưu thế đồng nhất. Hai trial chưa đạt cổng, không đưa combined
+  hoặc biên mới vào demo như khuyến nghị tốt hơn.
+- [Giữ mục tiêu sản phẩm] Demo LightGBM tổng/ba chính sách vẫn
+  giữ, tự chọn có hiệu quả chưa nghiệm thu. PyTorch là ứng viên
+  đã thử, chưa có GRU tổng cho kho. Đóng gói/trải nghiệm tuần 11
+  vẫn còn phải hoàn thiện, không coi báo cáo nghiên cứu là đủ.
+- [Kế hoạch trước test] Khóa lựa chọn độc lập từng họ trên toàn
+  validation cho đủ 81 kịch bản; không dùng matcher chọn lại bằng
+  test. Không nhu cầu/ứng viên đạt giữ không khuyến nghị. Tính
+  giá, tồn đầu và r/Q test từ quá khứ tới d_1773; hyperparameter
+  giữ nguyên. Test chính d_1774–d_1941, không chọn tiếp bằng test.
+- [Trạng thái] Có bản kết luận validation và kế hoạch 4A/4B/4C;
+  chưa có đóng băng/tái huấn luyện đầy đủ/test tồn kho chính/tag
+  cuối. File tiến độ Downloads có checkbox x, chưa thay bằng chứng
+  artifact/Git hay xác nhận trình bày kết quả cuối với giảng viên.
+
+[Kết luận validation](../reports/week10_validation_conclusions.md),
+[kế hoạch đóng băng](week10_freeze_plan.md).

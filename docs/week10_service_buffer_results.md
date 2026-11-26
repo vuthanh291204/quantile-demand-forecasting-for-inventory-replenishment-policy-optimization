@@ -79,3 +79,7 @@ kiểm tra thủ công. 11 tests đạt (2,20 giây), toàn repo **760 passed,
 [Biên bản xác nhận riêng](../reports/simulation/week10_service_buffer_student_confirmation.json).
 Giữ nguyên metadata lúc xuất. Chốt trial 2 để commit tiếng Anh,
 rồi tổng hợp kết luận validation và kế hoạch đóng băng/tái tạo/test.
+
+Đã commit trial 2: `af8d57e`. Phần tiếp theo là
+[kết luận validation](../reports/week10_validation_conclusions.md) và
+[kế hoạch đóng băng](week10_freeze_plan.md).
