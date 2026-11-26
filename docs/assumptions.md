@@ -1,4 +1,4 @@
-# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 10, mục 2)
+# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 10, thử cải tiến 1)
 
 Định hướng cập nhật ngày 18/11/2026: **ưu tiên sản phẩm hỗ trợ bổ sung
 hàng chạy ổn và có hiệu quả được kiểm chứng**. Vai trò PyTorch và ưu tiên
@@ -1825,3 +1825,40 @@ trạng thái kiểm tra ở [tài liệu tuần 5](week5_simulation.md).
   từng byte bản tham chiếu. Sinh viên xem được báo cáo; 14 tests
   mới đạt (3,20 giây), toàn repo 738 passed (62,91 giây), một cảnh
   báo MLflow cũ. Chốt mục 2 để commit rồi thử cải tiến validation.
+
+## 61. Thử chọn cấu hình trước giai đoạn chấm (Tuần 10, cải tiến 1)
+
+- [Trình tự] Mục 2 commit `263f2de` sau xác nhận sinh viên. Giao
+  thức/cổng đo trial ghi trước lần chạy, giữ lưới 108 ứng viên và
+  ngưỡng/dự báo đã kiểm tra; không sửa lịch sử hoặc huấn luyện mới.
+- [Giả định thí nghiệm] L=3, lưu kho 20%/năm, phí đặt 0, mục tiêu
+  lượng 95%. Chọn cấu hình bằng 84 ngày đầu validation, khóa rồi
+  chấm 84 ngày sau; toàn bộ là validation phát triển đã được xem,
+  không là test độc lập mới. Không đọc nhãn test.
+- [Trạng thái kho] Hai episode với tồn đầu chung giữa các phương
+  pháp, tính theo mean/std 56 ngày trước mỗi episode và pipeline
+  rỗng. Đây là snapshot giả định, không đường kho liên tục 168 ngày.
+  Giá trị hàng vẫn lấy giá bán d_1605. Giữ đơn/tồn cuối episode.
+- [Lựa chọn] Mỗi SKU chọn min tiền đạt mục tiêu trong quá khứ;
+  phá hòa fill thấp hơn vẫn đạt, ít đơn, mã. So ba họ riêng và
+  combined trong cả lưới. Không nhu cầu/không có ứng viên đạt thì
+  không khuyến nghị, không gán cấu hình chưa đạt là hợp lệ.
+- [Kiểm tra cục bộ, chờ sinh viên] Run
+  `9836c4fc9f994dda9019d7ed66b4f5f8` FINISHED: 32.076 lượt chọn,
+  1.188 dòng lựa chọn/trạng thái, 829 replay khớp simulator/metric
+  gốc. 11 tests mới và Ruff đạt; toàn repo 749 tests đạt.
+- [Kết quả] Trên giao 275 SKU chọn từ trước, tiền combined thấp
+  hơn lịch sử 9,10% nhưng macro fill giảm 0,739 điểm phần trăm,
+  pooled fill giảm 1,801 điểm phần trăm; cổng cải tiến false.
+  Không coi là giảm chi phí cùng service hoặc thay demo. Chưa
+  đóng băng/tag/test tồn kho chính; chờ xác nhận trước commit trial.
+
+[Giao thức trial 1](week10_policy_selection.md),
+[lệnh và kiểm tra](week10_policy_selection_results.md),
+[nhận xét nghiệp vụ](../reports/week10_policy_selection.md).
+
+- [Sinh viên xác nhận ngày 26/11/2026] Run
+  `a48d318569c64a8db7245e06947ae9b7` FINISHED, 20 artifact giống
+  từng byte bản tham chiếu, cổng false giữ nguyên. Sinh viên xem
+  được báo cáo; 11 tests mới đạt (2,91 giây), toàn repo 749 passed
+  (74,11 giây), một cảnh báo MLflow cũ. Chốt trial 1 để commit.

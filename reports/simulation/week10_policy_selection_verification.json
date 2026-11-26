@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-26",
+  "reviewer": "agent",
+  "run_id": "9836c4fc9f994dda9019d7ed66b4f5f8",
+  "student_confirmation": "pending",
+  "source_run": "3e40465ccffa4361b773822d313f623e",
+  "verification": {
+    "artifact_hashes": 20,
+    "html_links": 10,
+    "html_tables": 4,
+    "html_review": "structure and links only; no browser visual review claimed",
+    "complete_series_method_coverage": 1188,
+    "canonical_paths_verified": 829,
+    "frozen_choices_hash_unchanged": true,
+    "active_code_and_protocol_match_snapshots": true,
+    "new_tests": {
+      "passed": 11,
+      "seconds": 2.43
+    },
+    "full_suite": {
+      "passed": 749,
+      "seconds": 98.24,
+      "warnings": 1
+    },
+    "warning": "Existing SQLAlchemy/MLflow noload deprecation",
+    "ruff": "passed for the three new source/test files",
+    "pytest_cache_disabled_locally": true
+  },
+  "gate_passed": false,
+  "cost_change_pct_on_common_calibration_cohort": -9.097551658921521,
+  "macro_fill_change_percentage_points": -0.7389793545760748,
+  "pooled_fill_change_percentage_points": -1.8007334294210975,
+  "test_evaluated": false,
+  "history_modified": false,
+  "demo_policy_changed": false
+}

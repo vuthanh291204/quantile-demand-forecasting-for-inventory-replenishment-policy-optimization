@@ -130,3 +130,7 @@ toàn repo **738 passed, 1 warning in 62.91s**; cảnh báo MLflow cũ.
 [Biên bản xác nhận riêng](../reports/simulation/week10_segmentation_student_confirmation.json).
 Giữ nguyên metadata các run lúc xuất. Chốt mục 2 để commit tiếng
 Anh trước khi bắt đầu giao thức thí nghiệm cải tiến validation.
+
+Mục 2 đã commit `263f2de`. Bước tiếp có
+[giao thức riêng](week10_policy_selection.md) và
+[lệnh chạy/kết quả trial 1](week10_policy_selection_results.md).

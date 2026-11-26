@@ -1,0 +1,222 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>Tuần 10 — Thử quy tắc chọn trước kỳ</title>
+<style>body{font:16px/1.6 system-ui;max-width:1200px;margin:32px auto;padding:0 20px;color:#26343c}
+.scroll{overflow:auto}table{border-collapse:collapse;font-size:13px}th,td{padding:7px;border:1px solid #ddd;text-align:right}</style>
+<h1>Thử cải tiến 1 — Chọn bằng quá khứ, chấm giai đoạn sau</h1>
+<p><b>Chưa đạt toàn bộ cổng phát triển</b>. Cổng này không phải chứng minh cùng service từng SKU hoặc hiệu quả trên test độc lập.</p>
+<p>Chọn trên d_1606–d_1689, giữ cấu hình để chấm d_1690–d_1773; mỗi giai đoạn 84 ngày.
+Toàn bộ là validation phát triển đã từng được xem. Không mở test, huấn luyện mô hình hoặc mở rộng lưới.</p>
+<h2>Giả định và quy tắc</h2><p>L=3, lưu kho 20%/năm, phí đặt 0, mục tiêu 95% theo lượng là giả định.
+Mỗi episode có cùng tồn đầu giữa các phương pháp, tính từ 56 ngày quá khứ trước nó; pipeline đầu rỗng.
+Đây là hai snapshot kho giả định độc lập, không phải đường kho liên tục 168 ngày. Giá trị hàng vẫn là giá bán tại d_1605.</p>
+<p>Mỗi SKU chọn ứng viên rẻ nhất đạt mục tiêu trong quá khứ, phá hòa theo service thấp hơn vẫn đạt,
+ít đơn rồi mã. Combined chọn trong cả 108 ứng viên, ba cách còn lại mỗi cách 36.
+Không có nhu cầu/ứng viên đạt trong giai đoạn chọn thì <b>không khuyến nghị</b>, không gán cấu hình chưa đạt là hợp lệ.</p>
+<h2>Đủ trạng thái cho 297 SKU mỗi phương pháp</h2><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>method</th>
+      <th>n_total</th>
+      <th>n_recommended</th>
+      <th>n_no_calibration_demand</th>
+      <th>n_no_feasible</th>
+      <th>n_no_recommendation</th>
+      <th>n_no_demand</th>
+      <th>n_target_met</th>
+      <th>n_target_missed</th>
+      <th>total_cost</th>
+      <th>macro_fill</th>
+      <th>pooled_fill</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>combined</td>
+      <td>297</td>
+      <td>282</td>
+      <td>15</td>
+      <td>0</td>
+      <td>15</td>
+      <td>4</td>
+      <td>150</td>
+      <td>128</td>
+      <td>363.453</td>
+      <td>0.914067</td>
+      <td>0.922732</td>
+    </tr>
+    <tr>
+      <td>fixed</td>
+      <td>297</td>
+      <td>272</td>
+      <td>15</td>
+      <td>10</td>
+      <td>25</td>
+      <td>4</td>
+      <td>147</td>
+      <td>121</td>
+      <td>307.523</td>
+      <td>0.915702</td>
+      <td>0.917485</td>
+    </tr>
+    <tr>
+      <td>historical</td>
+      <td>297</td>
+      <td>275</td>
+      <td>15</td>
+      <td>7</td>
+      <td>22</td>
+      <td>4</td>
+      <td>142</td>
+      <td>129</td>
+      <td>333.844</td>
+      <td>0.919689</td>
+      <td>0.93972</td>
+    </tr>
+    <tr>
+      <td>quantile</td>
+      <td>297</td>
+      <td>282</td>
+      <td>15</td>
+      <td>0</td>
+      <td>15</td>
+      <td>4</td>
+      <td>161</td>
+      <td>117</td>
+      <td>417.86</td>
+      <td>0.929712</td>
+      <td>0.947172</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>Mỗi phương pháp có nhóm được khuyến nghị riêng; không lấy tổng tiền các nhóm riêng để kết luận giảm chi phí.
+No-demand giai đoạn chấm vẫn có tiền khi đã có khuyến nghị, nhưng fill rate/đạt mục tiêu không xác định.</p>
+<h2>So combined và lịch sử trên giao nhóm chọn từ trước</h2>
+<p>275 SKU được chọn ở cả hai phương pháp trước ngày bắt đầu chấm;
+không lọc lại chỉ giữ SKU đạt trong giai đoạn sau. Báo service cùng tiền vì chưa bảo đảm service bằng nhau.</p>
+<div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>method</th>
+      <th>n_total</th>
+      <th>n_recommended</th>
+      <th>n_no_calibration_demand</th>
+      <th>n_no_feasible</th>
+      <th>n_no_recommendation</th>
+      <th>n_no_demand</th>
+      <th>n_target_met</th>
+      <th>n_target_missed</th>
+      <th>total_cost</th>
+      <th>macro_fill</th>
+      <th>pooled_fill</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>combined</td>
+      <td>275</td>
+      <td>275</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4</td>
+      <td>145</td>
+      <td>126</td>
+      <td>303.473</td>
+      <td>0.912299</td>
+      <td>0.921713</td>
+    </tr>
+    <tr>
+      <td>historical</td>
+      <td>275</td>
+      <td>275</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4</td>
+      <td>142</td>
+      <td>129</td>
+      <td>333.844</td>
+      <td>0.919689</td>
+      <td>0.93972</td>
+    </tr>
+  </tbody>
+</table></div><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Điều kiện</th>
+      <th>Đạt</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>nonempty_common_calibration_cohort</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>no_fewer_target_met</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>no_lower_macro_fill</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <td>no_lower_pooled_fill</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <td>strictly_lower_total_cost</td>
+      <td>True</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2>Các họ chính sách đã chọn</h2><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>source_policy</th>
+      <th>method</th>
+      <th>fixed</th>
+      <th>historical</th>
+      <th>quantile</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th></th>
+      <td>combined</td>
+      <td>150</td>
+      <td>71</td>
+      <td>61</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>fixed</td>
+      <td>272</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>historical</td>
+      <td>0</td>
+      <td>275</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>quantile</td>
+      <td>0</td>
+      <td>0</td>
+      <td>282</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>Chọn thấp tiền trong quá khứ chưa bảo đảm đạt 95% trong tương lai. Các tổng vẫn chịu ảnh hưởng
+quy mô/giá trị SKU; chưa có kiểm định độ chắc chắn hoặc đối chứng test độc lập.</p>
+<h2>Truy vết</h2><ul><li><a href="calibration_candidates.parquet">Ứng viên giai đoạn chọn</a> ·
+<a href="frozen_choices.csv">Lựa chọn được khóa trước chấm</a> · <a href="evaluation.csv">Đủ trạng thái và kết quả</a></li>
+<li><a href="summary.csv">Tổng hợp riêng</a> · <a href="common_summary.csv">Giao nhóm trước kỳ</a> ·
+<a href="gate.json">Cổng phát triển</a> · <a href="selected_daily.parquet">Replay simulator gốc</a></li>
+<li><a href="initial_stock.csv">Tồn đầu hai episode</a> · <a href="protocol.json">Giao thức</a> ·
+<a href="run_info.json">Kiểm tra/checksum</a></li></ul>
+<p>Nguồn 3e40465ccffa4361b773822d313f623e. Giữ nguyên kết quả cũ.
+Trial này chưa thay planner/Streamlit, chưa khóa toàn bộ thí nghiệm hoặc tự coi Mốc 3 đã hoàn thành.</p></html>

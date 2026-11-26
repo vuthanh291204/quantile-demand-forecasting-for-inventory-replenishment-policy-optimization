@@ -1,0 +1,3 @@
+method,n_total,n_recommended,n_no_calibration_demand,n_no_feasible,n_no_recommendation,n_no_demand,n_target_met,n_target_missed,total_cost,macro_fill,pooled_fill
+combined,275,275,0,0,0,4,145,126,303.4727232876713,0.9122994098578072,0.9217127948769408
+historical,275,275,0,0,0,4,142,129,333.8443890410959,0.9196892034035679,0.9397201291711518

@@ -1,0 +1,12 @@
+{
+  "n_common_calibration_selected": 275,
+  "checks": {
+    "nonempty_common_calibration_cohort": true,
+    "no_fewer_target_met": true,
+    "no_lower_macro_fill": false,
+    "no_lower_pooled_fill": false,
+    "strictly_lower_total_cost": true
+  },
+  "passed": false,
+  "scope": "development_gate_not_equal_service_per_SKU_or_independent_test"
+}

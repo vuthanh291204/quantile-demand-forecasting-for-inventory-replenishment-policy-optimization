@@ -33,6 +33,8 @@ trước khi tiếp tục phát triển. PyTorch là ứng viên cải thiện c
 - [Nhận xét lỗi theo nhóm và thời gian trên validation](reports/week10_error_analysis.md).
 - [Tuần 10, mục 2: phân nhóm từ train và lệnh xác nhận](docs/week10_segmentation.md).
 - [So sánh theo mức bán và ngày bán 0](reports/week10_segmentation.md).
+- [Tuần 10: giao thức thử quy tắc chọn cấu hình trước kỳ](docs/week10_policy_selection.md).
+- [Thử cải tiến 1: kết quả, lệnh chạy và điểm dừng](docs/week10_policy_selection_results.md).
 
 Các file thư viện:
 
