@@ -35,6 +35,8 @@ trước khi tiếp tục phát triển. PyTorch là ứng viên cải thiện c
 - [So sánh theo mức bán và ngày bán 0](reports/week10_segmentation.md).
 - [Tuần 10: giao thức thử quy tắc chọn cấu hình trước kỳ](docs/week10_policy_selection.md).
 - [Thử cải tiến 1: kết quả, lệnh chạy và điểm dừng](docs/week10_policy_selection_results.md).
+- [Thử cải tiến 2: giao thức biên đáp ứng](docs/week10_service_buffer.md).
+- [Thử cải tiến 2: kết quả, lệnh chạy và điểm dừng](docs/week10_service_buffer_results.md).
 
 Các file thư viện:
 

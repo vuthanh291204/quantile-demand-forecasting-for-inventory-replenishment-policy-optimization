@@ -78,3 +78,7 @@ repo **749 passed, 1 warning in 74.11s**; cảnh báo MLflow cũ.
 [Biên bản xác nhận riêng](../reports/simulation/week10_policy_selection_student_confirmation.json).
 Giữ metadata lúc xuất. Chốt trial 1 để commit tiếng Anh, không
 tích hợp quy tắc chưa đạt vào demo; thử tiếp cần giao thức riêng.
+
+Đã commit trial 1: `b8270d6`. Trial 2 có
+[giao thức riêng](week10_service_buffer.md) và
+[lệnh chạy/kết quả](week10_service_buffer_results.md).

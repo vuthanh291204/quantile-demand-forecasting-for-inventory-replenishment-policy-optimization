@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-26",
+  "reviewer": "agent",
+  "run_id": "7f0b521e7e1741c58b646914518939df",
+  "student_confirmation": "pending",
+  "sources": {
+    "sensitivity_run": "3e40465ccffa4361b773822d313f623e",
+    "selection_run": "a48d318569c64a8db7245e06947ae9b7"
+  },
+  "verification": {
+    "artifact_hashes": 16,
+    "html_links": 8,
+    "html_tables": 3,
+    "html_review": "structure and links only; no browser visual review claimed",
+    "complete_profile_series_method_rows": 3564,
+    "fixed_reference_rows_per_method": 275,
+    "canonical_paths_verified": 1880,
+    "reference_95_percent_reproduced_exactly": true,
+    "refused_reference_sku_at_100_percent_retained": true,
+    "partial_cohort_cost_difference_undefined": true,
+    "frozen_choices_hash_unchanged": true,
+    "active_code_and_pre_run_protocol_match_snapshots": true,
+    "new_tests": {
+      "passed": 11,
+      "seconds": 2.4
+    },
+    "full_suite": {
+      "passed": 760,
+      "seconds": 100.97,
+      "warnings": 1
+    },
+    "warning": "Existing SQLAlchemy/MLflow noload deprecation",
+    "ruff": "passed for three new source/test files",
+    "pytest_cache_disabled_locally": true
+  },
+  "passed_thresholds": [],
+  "test_evaluated": false,
+  "history_modified": false,
+  "demo_policy_changed": false
+}

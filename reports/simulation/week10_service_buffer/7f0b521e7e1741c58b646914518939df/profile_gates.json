@@ -1,0 +1,53 @@
+[
+  {
+    "calibration_threshold": 0.95,
+    "n_reference": 275,
+    "n_reference_recommended": 275,
+    "checks": {
+      "nonempty_reference_cohort": true,
+      "preserve_entire_reference_calibration_cohort": true,
+      "no_fewer_target_met": true,
+      "no_lower_macro_fill": false,
+      "no_lower_pooled_fill": false,
+      "strictly_lower_total_cost": true
+    },
+    "passed": false,
+    "cost_change_usd": -30.371665753424622,
+    "relative_cost_change": -0.09097551658921517,
+    "scope": "development_fixed_reference_cohort_not_equal_service_per_SKU_or_independent_test"
+  },
+  {
+    "calibration_threshold": 0.98,
+    "n_reference": 275,
+    "n_reference_recommended": 275,
+    "checks": {
+      "nonempty_reference_cohort": true,
+      "preserve_entire_reference_calibration_cohort": true,
+      "no_fewer_target_met": true,
+      "no_lower_macro_fill": true,
+      "no_lower_pooled_fill": false,
+      "strictly_lower_total_cost": false
+    },
+    "passed": false,
+    "cost_change_usd": 13.563063013698638,
+    "relative_cost_change": 0.04062690121183687,
+    "scope": "development_fixed_reference_cohort_not_equal_service_per_SKU_or_independent_test"
+  },
+  {
+    "calibration_threshold": 1.0,
+    "n_reference": 275,
+    "n_reference_recommended": 274,
+    "checks": {
+      "nonempty_reference_cohort": true,
+      "preserve_entire_reference_calibration_cohort": false,
+      "no_fewer_target_met": true,
+      "no_lower_macro_fill": false,
+      "no_lower_pooled_fill": false,
+      "strictly_lower_total_cost": false
+    },
+    "passed": false,
+    "cost_change_usd": null,
+    "relative_cost_change": null,
+    "scope": "development_fixed_reference_cohort_not_equal_service_per_SKU_or_independent_test"
+  }
+]

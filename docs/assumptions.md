@@ -1,4 +1,4 @@
-# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 10, thử cải tiến 1)
+# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 10, thử cải tiến 2)
 
 Định hướng cập nhật ngày 18/11/2026: **ưu tiên sản phẩm hỗ trợ bổ sung
 hàng chạy ổn và có hiệu quả được kiểm chứng**. Vai trò PyTorch và ưu tiên
@@ -1862,3 +1862,37 @@ trạng thái kiểm tra ở [tài liệu tuần 5](week5_simulation.md).
   từng byte bản tham chiếu, cổng false giữ nguyên. Sinh viên xem
   được báo cáo; 11 tests mới đạt (2,91 giây), toàn repo 749 passed
   (74,11 giây), một cảnh báo MLflow cũ. Chốt trial 1 để commit.
+
+## 62. Biên đáp ứng khi chọn cấu hình (Tuần 10, cải tiến 2)
+
+- [Trình tự] Trial 1 commit `b8270d6` sau xác nhận sinh viên.
+  Trial 2 khai báo trước ba ngưỡng chọn 95/98/100%, chỉ thay yếu
+  tố này; mục tiêu chấm tương lai luôn 95%. Ngưỡng là giả định
+  thí nghiệm, không bảo đảm mức đáp ứng tương lai hoặc chuẩn ngành.
+- [Giữ điều kiện] Giữ lưới 108, L=3, chi phí, mô hình, mốc và hai
+  snapshot kho của trial 1. Chọn bằng 84 ngày đầu, chấm 84 ngày sau
+  trên validation đã xem; không mở test hoặc huấn luyện mới.
+- [Nhóm so] Baseline luôn là lịch sử chọn ở 95%, giữ cả 275 SKU
+  đã chọn từ trước. Thiếu khuyến nghị trên bất kỳ SKU baseline
+  nào thì cổng false và chênh tiền toàn nhóm null. Không đổi
+  baseline hoặc loại SKU khó để tạo lợi thế.
+- [Kết quả cục bộ, chờ sinh viên] Run
+  `7f0b521e7e1741c58b646914518939df` FINISHED, profile 95% tái tạo
+  chính xác nguồn; 3.564 lựa chọn, 1.880 đường canonical khớp.
+  Mức 98% tăng số SKU đạt nhưng tiền tăng 4,06%, pooled fill thấp
+  hơn baseline; mức 100% chỉ khuyến nghị 274/275. Cả ba cổng false.
+- [Điểm dừng] 11 tests mới/Ruff đạt, nguồn cũ giữ nguyên. Đã chạy
+  đủ ngân sách ba profile, chưa thêm mức hoặc thay demo. Chờ sinh
+  viên chạy/xem/xác nhận trước commit, rồi tổng hợp kết luận/kế
+  hoạch đóng băng và test tồn kho chính; chưa gắn tag hay mở test.
+
+[Giao thức trial 2](week10_service_buffer.md),
+[lệnh và kiểm tra](week10_service_buffer_results.md),
+[nhận xét nghiệp vụ](../reports/week10_service_buffer.md).
+
+- [Sinh viên xác nhận ngày 26/11/2026] Run
+  `8521a75e4ee945ba8df3fb941e6c7274` FINISHED, 16 artifact giống
+  từng byte bản tham chiếu; reference tái tạo True và không có
+  profile đạt cổng. Sinh viên xem được báo cáo; 11 tests mới đạt
+  (2,20 giây), toàn repo 760 passed (70,99 giây), một cảnh báo
+  MLflow cũ. Chốt trial 2 để commit; chưa thay demo hoặc mở test.

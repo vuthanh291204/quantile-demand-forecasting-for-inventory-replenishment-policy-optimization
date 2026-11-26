@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "run_id": "8521a75e4ee945ba8df3fb941e6c7274",
+  "status": "FINISHED",
+  "sources": {
+    "sensitivity_run": "3e40465ccffa4361b773822d313f623e",
+    "selection_run": "a48d318569c64a8db7245e06947ae9b7"
+  },
+  "model_trained": false,
+  "inventory_simulated": true,
+  "test_evaluated": false,
+  "selection_uses_evaluation_labels": false,
+  "independent_test": false,
+  "n_series": 297,
+  "n_profiles": 3,
+  "n_choices": 3564,
+  "n_canonical_paths": 1880,
+  "reference_reproduced": true,
+  "passed_thresholds": [],
+  "frozen_choices_sha256": "0ea4402c5c51fec1d878e8b6f2705971bb5cad43292d8ae63047cffd7a880832",
+  "artifact_sha256": {
+    "evaluation.csv": "82667d53f8a26f810db16fbdbc85842a231df99c13d452158ef6191f702767c4",
+    "frozen_choices.csv": "0ea4402c5c51fec1d878e8b6f2705971bb5cad43292d8ae63047cffd7a880832",
+    "profile_gates.json": "974748358a795388c264ac0659f6ad4a239792a993e4fd2f3865c725cbe60889",
+    "protocol.json": "3acd1e648748cbbb7ceb56ca39bafede87a6e1f6b79fd7b454e54195beca8fa1",
+    "reference_summary.csv": "42c0022171b9d80bb4548b18e66cfaab0362b3fa7eae347cdc654f547e2065a0",
+    "report.html": "371992924b5b98027c8a55e843b72340f98b6f208117cfadf259e4604a8b68ba",
+    "selected_daily.parquet": "0f9503a748bd6809416c696b7f5a89518fa129ec798d73f813c29e2f2861fdd3",
+    "summary.csv": "f1efe81fd9b1ce653fd1955c79ea9b488e64ab7c19b8eb7af6a45c89355be6fb",
+    "snapshot/requirements-lock.txt": "02bff9b89940b5584751e231e83fbf1ae56577bd323e2b9976584d0dd4abe392",
+    "snapshot/configs/inventory_service_buffer.toml": "678ae106eb45d289e9701e2dc18456320a354665f6f41d2998ac68f51ced7b59",
+    "snapshot/docs/week10_service_buffer.md": "287001cf4aa70e063b5a82bc761570fb6c9261b1c282504aae0106a0e8fe0894",
+    "snapshot/tests/test_service_buffer.py": "c296888cf39caa887c0838a86c6f026a01887360b4a2811195cbbca939720024",
+    "snapshot/src/simulation/policy_selection.py": "694487e73ae425353e566bb1530dd3cc7e743ca11559975df13cfd4324408e71",
+    "snapshot/src/simulation/run_policy_selection.py": "73ef8fecc0f60d7aa4ea9ade6664afb1a5c77f4e5907c88edad562f84264a731",
+    "snapshot/src/simulation/run_service_buffer.py": "5f846b9cdef6608d2d5e7857e0c220518d72b0470f4f1306d7158bd05e06384d",
+    "snapshot/src/simulation/service_buffer.py": "a9bd39724867bbc42655fbd5f7856253f8cf52045c21f5ab06a0da0973c7eea4"
+  }
+}

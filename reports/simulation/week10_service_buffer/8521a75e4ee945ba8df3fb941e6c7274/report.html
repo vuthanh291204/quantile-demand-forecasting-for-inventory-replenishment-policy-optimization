@@ -1,0 +1,402 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>Tuần 10 — Biên đáp ứng khi chọn</title>
+<style>body{font:16px/1.6 system-ui;max-width:1250px;margin:32px auto;padding:0 20px;color:#26343c}
+.scroll{overflow:auto}table{border-collapse:collapse;font-size:13px}th,td{padding:7px;border:1px solid #ddd;text-align:right}</style>
+<h1>Thử cải tiến 2 — Ngưỡng chọn 95%, 98%, 100%</h1>
+<p>Chỉ thay ngưỡng đáp ứng của giai đoạn chọn. Chấm tương lai vẫn 95%.
+Mức 100% là đáp ứng đủ nhu cầu đã quan sát trong quá khứ, không bảo đảm tương lai.</p>
+<p>Chọn d_1606–d_1689, chấm d_1690–d_1773. Toàn bộ là validation phát triển đã xem, chưa là test độc lập.
+Giữ hai snapshot tồn đầu riêng, chung giữa các phương pháp, pipeline đầu rỗng; L=3, lưu kho 20%/năm, phí đặt 0.
+Các tham số vận hành và giá bán đại diện giá trị hàng là giả định. Không học mô hình, mở lưới hoặc sửa trial 1.</p>
+<h2>Cổng trên cùng nhóm baseline từ trước</h2>
+<p>Baseline luôn là lịch sử được chọn bằng ngưỡng 95% của trial 1, giữ toàn bộ 275 SKU.
+Profile thiếu khuyến nghị trên bất kỳ SKU baseline nào không đạt cổng; chênh tổng tiền để null.
+Cổng đạt chỉ là tín hiệu phát triển, chưa chứng minh cùng service từng SKU hoặc hiệu quả độc lập.</p>
+<div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>calibration_threshold</th>
+      <th>n_reference</th>
+      <th>n_reference_recommended</th>
+      <th>passed</th>
+      <th>cost_change_usd</th>
+      <th>relative_cost_change</th>
+      <th>nonempty_reference_cohort</th>
+      <th>preserve_entire_reference_calibration_cohort</th>
+      <th>no_fewer_target_met</th>
+      <th>no_lower_macro_fill</th>
+      <th>no_lower_pooled_fill</th>
+      <th>strictly_lower_total_cost</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0.95</td>
+      <td>275</td>
+      <td>275</td>
+      <td>False</td>
+      <td>-30.3717</td>
+      <td>-0.0909755</td>
+      <td>True</td>
+      <td>True</td>
+      <td>True</td>
+      <td>False</td>
+      <td>False</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>0.98</td>
+      <td>275</td>
+      <td>275</td>
+      <td>False</td>
+      <td>13.5631</td>
+      <td>0.0406269</td>
+      <td>True</td>
+      <td>True</td>
+      <td>True</td>
+      <td>True</td>
+      <td>False</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>275</td>
+      <td>274</td>
+      <td>False</td>
+      <td>Không xác định</td>
+      <td>Không xác định</td>
+      <td>True</td>
+      <td>False</td>
+      <td>True</td>
+      <td>False</td>
+      <td>False</td>
+      <td>False</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2>Giữ đủ nhóm baseline, kể cả chưa có khuyến nghị hoặc không đạt sau đó</h2><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>method</th>
+      <th>n_total</th>
+      <th>n_recommended</th>
+      <th>n_no_calibration_demand</th>
+      <th>n_no_feasible</th>
+      <th>n_no_recommendation</th>
+      <th>n_no_demand</th>
+      <th>n_target_met</th>
+      <th>n_target_missed</th>
+      <th>total_cost</th>
+      <th>macro_fill</th>
+      <th>pooled_fill</th>
+      <th>calibration_threshold</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>combined</td>
+      <td>275</td>
+      <td>275</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4</td>
+      <td>145</td>
+      <td>126</td>
+      <td>303.473</td>
+      <td>0.912299</td>
+      <td>0.921713</td>
+      <td>0.95</td>
+    </tr>
+    <tr>
+      <td>historical</td>
+      <td>275</td>
+      <td>275</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4</td>
+      <td>142</td>
+      <td>129</td>
+      <td>333.844</td>
+      <td>0.919689</td>
+      <td>0.93972</td>
+      <td>0.95</td>
+    </tr>
+    <tr>
+      <td>combined</td>
+      <td>275</td>
+      <td>275</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4</td>
+      <td>176</td>
+      <td>95</td>
+      <td>347.407</td>
+      <td>0.931611</td>
+      <td>0.937075</td>
+      <td>0.98</td>
+    </tr>
+    <tr>
+      <td>historical</td>
+      <td>275</td>
+      <td>275</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4</td>
+      <td>142</td>
+      <td>129</td>
+      <td>333.844</td>
+      <td>0.919689</td>
+      <td>0.93972</td>
+      <td>0.98</td>
+    </tr>
+    <tr>
+      <td>combined</td>
+      <td>275</td>
+      <td>274</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+      <td>4</td>
+      <td>187</td>
+      <td>83</td>
+      <td>386.49</td>
+      <td>0.935852</td>
+      <td>0.946174</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>historical</td>
+      <td>275</td>
+      <td>275</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>4</td>
+      <td>142</td>
+      <td>129</td>
+      <td>333.844</td>
+      <td>0.919689</td>
+      <td>0.93972</td>
+      <td>1</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>macro_fill = trung bình đều tỷ lệ của SKU có nhu cầu; pooled_fill = tổng đáp ứng/tổng nhu cầu.
+Các tỷ lệ ở thang 0–1, ví dụ 0,95 = 95%. Nếu coverage thiếu, tổng tiền/mức đáp ứng của nhóm được khuyến nghị
+chỉ là mô tả nhóm con; không so như thể đã phục vụ đủ nhóm baseline. Không nhu cầu thì tỷ lệ null nhưng vẫn có tiền tồn.</p>
+<h2>Đủ 297 SKU mỗi phương pháp và ngưỡng chọn</h2><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>method</th>
+      <th>n_total</th>
+      <th>n_recommended</th>
+      <th>n_no_calibration_demand</th>
+      <th>n_no_feasible</th>
+      <th>n_no_recommendation</th>
+      <th>n_no_demand</th>
+      <th>n_target_met</th>
+      <th>n_target_missed</th>
+      <th>total_cost</th>
+      <th>macro_fill</th>
+      <th>pooled_fill</th>
+      <th>calibration_threshold</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>combined</td>
+      <td>297</td>
+      <td>282</td>
+      <td>15</td>
+      <td>0</td>
+      <td>15</td>
+      <td>4</td>
+      <td>150</td>
+      <td>128</td>
+      <td>363.453</td>
+      <td>0.914067</td>
+      <td>0.922732</td>
+      <td>0.95</td>
+    </tr>
+    <tr>
+      <td>fixed</td>
+      <td>297</td>
+      <td>272</td>
+      <td>15</td>
+      <td>10</td>
+      <td>25</td>
+      <td>4</td>
+      <td>147</td>
+      <td>121</td>
+      <td>307.523</td>
+      <td>0.915702</td>
+      <td>0.917485</td>
+      <td>0.95</td>
+    </tr>
+    <tr>
+      <td>historical</td>
+      <td>297</td>
+      <td>275</td>
+      <td>15</td>
+      <td>7</td>
+      <td>22</td>
+      <td>4</td>
+      <td>142</td>
+      <td>129</td>
+      <td>333.844</td>
+      <td>0.919689</td>
+      <td>0.93972</td>
+      <td>0.95</td>
+    </tr>
+    <tr>
+      <td>quantile</td>
+      <td>297</td>
+      <td>282</td>
+      <td>15</td>
+      <td>0</td>
+      <td>15</td>
+      <td>4</td>
+      <td>161</td>
+      <td>117</td>
+      <td>417.86</td>
+      <td>0.929712</td>
+      <td>0.947172</td>
+      <td>0.95</td>
+    </tr>
+    <tr>
+      <td>combined</td>
+      <td>297</td>
+      <td>281</td>
+      <td>15</td>
+      <td>1</td>
+      <td>16</td>
+      <td>4</td>
+      <td>181</td>
+      <td>96</td>
+      <td>406.361</td>
+      <td>0.932907</td>
+      <td>0.937776</td>
+      <td>0.98</td>
+    </tr>
+    <tr>
+      <td>fixed</td>
+      <td>297</td>
+      <td>270</td>
+      <td>15</td>
+      <td>12</td>
+      <td>27</td>
+      <td>4</td>
+      <td>185</td>
+      <td>81</td>
+      <td>350.922</td>
+      <td>0.932558</td>
+      <td>0.933171</td>
+      <td>0.98</td>
+    </tr>
+    <tr>
+      <td>historical</td>
+      <td>297</td>
+      <td>275</td>
+      <td>15</td>
+      <td>7</td>
+      <td>22</td>
+      <td>4</td>
+      <td>181</td>
+      <td>90</td>
+      <td>387.659</td>
+      <td>0.942709</td>
+      <td>0.955538</td>
+      <td>0.98</td>
+    </tr>
+    <tr>
+      <td>quantile</td>
+      <td>297</td>
+      <td>281</td>
+      <td>15</td>
+      <td>1</td>
+      <td>16</td>
+      <td>4</td>
+      <td>201</td>
+      <td>76</td>
+      <td>477.413</td>
+      <td>0.945339</td>
+      <td>0.961007</td>
+      <td>0.98</td>
+    </tr>
+    <tr>
+      <td>combined</td>
+      <td>297</td>
+      <td>280</td>
+      <td>15</td>
+      <td>2</td>
+      <td>17</td>
+      <td>4</td>
+      <td>192</td>
+      <td>84</td>
+      <td>446.561</td>
+      <td>0.937061</td>
+      <td>0.946689</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>fixed</td>
+      <td>297</td>
+      <td>270</td>
+      <td>15</td>
+      <td>12</td>
+      <td>27</td>
+      <td>4</td>
+      <td>198</td>
+      <td>68</td>
+      <td>409.548</td>
+      <td>0.939608</td>
+      <td>0.948796</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>historical</td>
+      <td>297</td>
+      <td>274</td>
+      <td>15</td>
+      <td>8</td>
+      <td>23</td>
+      <td>4</td>
+      <td>195</td>
+      <td>75</td>
+      <td>446.162</td>
+      <td>0.948364</td>
+      <td>0.966423</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>quantile</td>
+      <td>297</td>
+      <td>280</td>
+      <td>15</td>
+      <td>2</td>
+      <td>17</td>
+      <td>4</td>
+      <td>218</td>
+      <td>58</td>
+      <td>562.816</td>
+      <td>0.952937</td>
+      <td>0.967523</td>
+      <td>1</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>Mỗi phương pháp có thể có nhóm khuyến nghị riêng; không dùng tổng tiền nhóm riêng để xếp hạng.
+No-demand hoặc không ứng viên đạt trong quá khứ giữ không khuyến nghị; không đổi sang cấu hình chưa đạt.</p>
+<h2>Phạm vi kết luận</h2><p>Đã tái tạo profile 95% và đối chiếu simulator/metric gốc cho mọi đường được chọn không lặp.
+Chỉ thử ba profile đã khai báo, báo đủ mọi kết quả; không gọi rẻ hơn khi service thấp hơn là giảm chi phí cùng service.
+Không đổi ngưỡng đánh giá, baseline hoặc bỏ SKU khó để tạo cải thiện. Chưa tự chọn profile để thay demo/đóng băng.</p>
+<h2>Truy vết</h2><ul><li><a href="frozen_choices.csv">Lựa chọn khóa trước chấm</a> ·
+<a href="evaluation.csv">Kết quả đủ trạng thái</a> · <a href="profile_gates.json">Mọi điều kiện cổng</a></li>
+<li><a href="summary.csv">Nhóm riêng</a> · <a href="reference_summary.csv">Nhóm baseline cố định</a> ·
+<a href="selected_daily.parquet">Replay simulator gốc</a></li>
+<li><a href="protocol.json">Giao thức</a> · <a href="run_info.json">Kiểm tra/checksum</a></li></ul>
+<p>Batch 3e40465ccffa4361b773822d313f623e; trial 1 sinh viên a48d318569c64a8db7245e06947ae9b7.
+PyTorch vẫn là ứng viên; backend tổng ở trial này là LightGBM. Giữ kết quả cũ, chưa mở test tồn kho chính.</p></html>
