@@ -1,0 +1,239 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>Tuần 10 — Chuẩn bị test tồn kho</title>
+<style>body{font:16px/1.6 system-ui;max-width:1200px;margin:32px auto;padding:0 20px;color:#26343c}
+.scroll{overflow:auto}table{border-collapse:collapse;font-size:13px}th,td{padding:7px;border:1px solid #ddd;text-align:right}</style>
+<h1>4C — Kiểm tra trước khi mở test</h1>
+<p><b>Chưa đọc nhãn test, chưa huấn luyện hoặc chấm test.</b> Đã kiểm tra nguồn 4A/4B, đủ 81 kịch bản,
+297 SKU và trạng thái đầu kỳ được dựng lại chỉ từ số bán/giá tới d_1773. Calendar tới d_1962 biết trước là giả định.</p>
+<p>4B đã commit <code>f762ea5d0752f43faa06ad67f4dccbeff78d1a61</code>.
+Mã thực thi hiện đã commit: <b>False</b>.
+Ở lượt chuẩn bị mã mới, False là đúng: cần sinh viên xác nhận rồi commit trước chế độ --execute.</p>
+<h2>Khối lượng đã khóa, chưa chạy test</h2><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>lead_time_days</th>
+      <th>unique_frozen_paths</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>3</td>
+      <td>5226</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>5046</td>
+    </tr>
+    <tr>
+      <td>14</td>
+      <td>4721</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>Chỉ chạy đường của các lựa chọn validation đã khóa. Không chạy toàn lưới ứng viên trên test.
+Không khuyến nghị vẫn giữ dòng/null; trường hợp test không đạt mục tiêu vẫn được giữ khi chấm sau này.</p>
+<h2>Coverage cơ sở từ validation</h2><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>scenario_id</th>
+      <th>policy</th>
+      <th>n_series</th>
+      <th>n_recommended</th>
+      <th>n_no_demand</th>
+      <th>n_no_feasible_candidate</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>scenario_010</td>
+      <td>fixed</td>
+      <td>297</td>
+      <td>270</td>
+      <td>6</td>
+      <td>21</td>
+    </tr>
+    <tr>
+      <td>scenario_010</td>
+      <td>historical</td>
+      <td>297</td>
+      <td>279</td>
+      <td>6</td>
+      <td>12</td>
+    </tr>
+    <tr>
+      <td>scenario_010</td>
+      <td>quantile</td>
+      <td>297</td>
+      <td>291</td>
+      <td>6</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2>Lịch huấn luyện cố định, chưa thực hiện</h2><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>lead_time_days</th>
+      <th>fit_end_day</th>
+      <th>decision_first_day</th>
+      <th>decision_last_day</th>
+      <th>period_days</th>
+      <th>model_fits</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>3</td>
+      <td>1773</td>
+      <td>1774</td>
+      <td>1801</td>
+      <td>3,4,6,10</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>1801</td>
+      <td>1802</td>
+      <td>1829</td>
+      <td>3,4,6,10</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>1829</td>
+      <td>1830</td>
+      <td>1857</td>
+      <td>3,4,6,10</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>1857</td>
+      <td>1858</td>
+      <td>1885</td>
+      <td>3,4,6,10</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>1885</td>
+      <td>1886</td>
+      <td>1913</td>
+      <td>3,4,6,10</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>1913</td>
+      <td>1914</td>
+      <td>1941</td>
+      <td>3,4,6,10</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>1773</td>
+      <td>1774</td>
+      <td>1801</td>
+      <td>7,8,10,14</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>1801</td>
+      <td>1802</td>
+      <td>1829</td>
+      <td>7,8,10,14</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>1829</td>
+      <td>1830</td>
+      <td>1857</td>
+      <td>7,8,10,14</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>1857</td>
+      <td>1858</td>
+      <td>1885</td>
+      <td>7,8,10,14</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>1885</td>
+      <td>1886</td>
+      <td>1913</td>
+      <td>7,8,10,14</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>1913</td>
+      <td>1914</td>
+      <td>1941</td>
+      <td>7,8,10,14</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>14</td>
+      <td>1773</td>
+      <td>1774</td>
+      <td>1801</td>
+      <td>14,15,17,21</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>14</td>
+      <td>1801</td>
+      <td>1802</td>
+      <td>1829</td>
+      <td>14,15,17,21</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>14</td>
+      <td>1829</td>
+      <td>1830</td>
+      <td>1857</td>
+      <td>14,15,17,21</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>14</td>
+      <td>1857</td>
+      <td>1858</td>
+      <td>1885</td>
+      <td>14,15,17,21</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>14</td>
+      <td>1885</td>
+      <td>1886</td>
+      <td>1913</td>
+      <td>14,15,17,21</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>14</td>
+      <td>1913</td>
+      <td>1914</td>
+      <td>1941</td>
+      <td>14,15,17,21</td>
+      <td>3</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>54 lần fit LightGBM tổng theo lịch trên, không dùng điểm test để chọn cây/tham số.
+R/Q cố định từ 4A; lịch sử/phân vị cập nhật theo thông tin tới cuối ngày đặt.
+Giá bán đại diện giá trị hàng, tồn đầu, L và chi phí vẫn là giả định mô phỏng.</p>
+<h2>Điểm dừng</h2><p><b>ready_for_test=False.</b> Đây là kiểm tra chuẩn bị, chưa có seal cho phép chấm.
+Sau sinh viên xác nhận/commit mã, chế độ --execute kiểm tra mã khớp HEAD rồi ghi seal trước khi nạp nhãn.
+Không sửa nguồn 4A/4B, chưa tạo tag cuối hoặc thay demo.</p>
+<p><a href="coverage.csv">Coverage</a> · <a href="test_cohorts.csv">Nhóm biết từ validation</a> ·
+<a href="unique_frozen_paths.csv">Đường đã khóa</a> · <a href="training_schedule.csv">Lịch fit</a> ·
+<a href="execution_files.json">Hash mã thực thi</a> · <a href="git_state.json">Trạng thái Git</a> ·
+<a href="run_info.json">Metadata/checksum</a> · <a href="snapshot/docs/week10_test_protocol.md">Giao thức</a></p></html>

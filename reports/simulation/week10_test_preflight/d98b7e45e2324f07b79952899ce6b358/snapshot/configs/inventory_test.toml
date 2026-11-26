@@ -1,0 +1,15 @@
+[sources]
+freeze_run = "efd45220cfcd4f38a6b6780a2db19d4e"
+reproduction_run = "4cf55a8e69904d84a62f4f970bace175"
+reproduction_commit = "f762ea5d0752f43faa06ad67f4dccbeff78d1a61"
+
+[test]
+first_day = 1774
+last_day = 1941
+known_calendar_end = 1962
+policies = ["fixed", "historical", "quantile"]
+selection = "frozen_validation_choices_only"
+comparison = "common_validation_cohort_keep_test_failures"
+equal_service = "passive_equal_fulfilled_positive_demand"
+execute_requires_committed_code = true
+seal_before_loading_test_labels = true

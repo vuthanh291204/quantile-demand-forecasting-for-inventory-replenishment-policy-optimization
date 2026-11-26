@@ -112,3 +112,8 @@ công khác. [Biên bản xác nhận riêng](../reports/simulation/week10_repro
 
 Chốt 4B để commit tiếng Anh, rồi chuẩn bị mã và biên bản khóa phiên bản
 thực thi test. Không sửa hồ sơ 4A/4B đã xuất thành ready sau xác nhận.
+
+4B đã commit **`f762ea5` — Reproduce frozen validation forecasts and
+inventory decisions with fresh training**. Tiếp theo là
+[chuẩn bị mã test và biên bản khóa](week10_test_preparation.md),
+chưa mở test tồn kho chính trong bước chuẩn bị này.

@@ -1,0 +1,33 @@
+{
+  "run_id": "1ea1e3170d0546e28ac40265a610cd18",
+  "status": "FINISHED",
+  "stage": "test_preparation_before_execution_seal",
+  "source_freeze": "efd45220cfcd4f38a6b6780a2db19d4e",
+  "source_reproduction": "4cf55a8e69904d84a62f4f970bace175",
+  "test_labels_loaded": false,
+  "test_evaluated": false,
+  "model_trained": false,
+  "ready_for_test": false,
+  "execution_code_committed": false,
+  "git_commit": "f762ea5d0752f43faa06ad67f4dccbeff78d1a61",
+  "n_series": 297,
+  "n_scenarios": 81,
+  "n_frozen_choices": 72171,
+  "n_unique_frozen_paths": 14993,
+  "planned_model_fits": 54,
+  "artifact_sha256": {
+    "coverage.csv": "2827f9f2cdcea6082558661653b5170ae813e6b932f839158185861f46089bca",
+    "execution_files.json": "0e6745cad1ab174cd14805cafcd8100b46404387f8ffda1c5211a852c2d1bc66",
+    "git_state.json": "a2ac197884a9492363948d7dcdf7189ebf387948de485685ac3ebf59688024d6",
+    "report.html": "752c17c1a06c63e9e5338f031c3bb6e2bca0f20dab8b7c57e47a8c8e7f60efa3",
+    "test_cohorts.csv": "031b393638645fcb311dc72d424cff46482439501b0bf38e31780b7609fc262f",
+    "training_schedule.csv": "f34e936a8a79bba0ade75d10cf48a3e9cc76866b8651c1f3fa816622760b9cde",
+    "unique_frozen_paths.csv": "184473ce64a29db30cf0dda9c6c147e80950bb095c4aa6db77978e92a2f2d0b4",
+    "snapshot/configs/inventory_test.toml": "501a1cddef124b218fae0c1a21f9bd43a0580361883e024ee8761021acfa6bcc",
+    "snapshot/docs/week10_test_protocol.md": "295d2a4142e0176b172685e3355bfcc483bf94dfb6b3a5a78d91e284b53e067d",
+    "snapshot/tests/test_frozen_test.py": "b10d2420ccf2dcd6143abd13558cebc13ead27c16109d59e798d5c7efb9cf8bd",
+    "snapshot/src/simulation/frozen_test.py": "5a4f9bec678c605bedfebfc62cc8ddc2e63c3fc6ffb673fd1837687e0701cb89",
+    "snapshot/src/simulation/frozen_test_sources.py": "df61154809a22732c7e18c03ef320a3db5273b31c261473cf3241983678d8f44",
+    "snapshot/src/simulation/run_frozen_test.py": "1c1c3240d0055f44a3d2571dd3ae817c9fab3d74892b68a694321609de2186af"
+  }
+}

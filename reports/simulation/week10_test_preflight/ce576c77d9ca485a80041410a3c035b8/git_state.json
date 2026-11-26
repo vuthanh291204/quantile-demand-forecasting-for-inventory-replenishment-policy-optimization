@@ -1,0 +1,13 @@
+{
+  "commit": "f762ea5d0752f43faa06ad67f4dccbeff78d1a61",
+  "untracked_execution_files": [
+    "configs/inventory_test.toml",
+    "docs/week10_test_protocol.md",
+    "src/simulation/frozen_test.py",
+    "src/simulation/frozen_test_sources.py",
+    "src/simulation/run_frozen_test.py",
+    "tests/test_frozen_test.py"
+  ],
+  "changed_execution_files": [],
+  "execution_code_committed": false
+}

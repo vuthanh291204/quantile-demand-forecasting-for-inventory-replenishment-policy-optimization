@@ -42,6 +42,8 @@ trước khi tiếp tục phát triển. PyTorch là ứng viên cải thiện c
 - [Tuần 10, bước 4A: hồ sơ khóa dự kiến và lệnh xác nhận](docs/week10_freeze_preparation.md).
 - [Tuần 10, bước 4B: giao thức tái huấn luyện validation](docs/week10_reproduction_protocol.md).
 - [Tuần 10, bước 4B: kết quả tái tạo và lệnh xác nhận](docs/week10_reproduction.md).
+- [Tuần 10, bước 4C: giao thức thực thi test đã khóa](docs/week10_test_protocol.md).
+- [Tuần 10, chuẩn bị mã chạy test và lệnh xác nhận](docs/week10_test_preparation.md).
 
 Các file thư viện:
 

@@ -1,0 +1,49 @@
+{
+  "date_local": "2026-11-26",
+  "run_id": "ce576c77d9ca485a80041410a3c035b8",
+  "status": "passed",
+  "verified_artifacts": 13,
+  "verified_execution_files": 175,
+  "verified_archived_artifacts": 215,
+  "unique_frozen_paths": 14993,
+  "paths_by_lead": {
+    "3": 5226,
+    "7": 5046,
+    "14": 4721
+  },
+  "planned_fits": 54,
+  "training_schedule_rows": 18,
+  "html_tables": 3,
+  "local_links_checked": 8,
+  "html_visual_review_performed": false,
+  "student_confirmed": false,
+  "real_test_run_directory_exists": false,
+  "ready_for_test": false,
+  "test_labels_loaded": false,
+  "model_trained": false,
+  "targeted_tests": {
+    "passed": 28,
+    "seconds": 11.18
+  },
+  "ruff": "passed",
+  "git_state": {
+    "commit": "f762ea5d0752f43faa06ad67f4dccbeff78d1a61",
+    "untracked_execution_files": [
+      "configs/inventory_test.toml",
+      "docs/week10_test_protocol.md",
+      "src/simulation/frozen_test.py",
+      "src/simulation/frozen_test_sources.py",
+      "src/simulation/run_frozen_test.py",
+      "tests/test_frozen_test.py"
+    ],
+    "changed_execution_files": [],
+    "execution_code_committed": false
+  },
+  "full_suite": {
+    "passed": 826,
+    "warnings": 1,
+    "seconds": 177.69,
+    "pytest_cache_disabled": true
+  },
+  "warning": "Existing SQLAlchemy/MLflow noload deprecation"
+}

@@ -1,4 +1,4 @@
-# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 10, bước 4B)
+# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 10, chuẩn bị bước 4C)
 
 Định hướng cập nhật ngày 18/11/2026: **ưu tiên sản phẩm hỗ trợ bổ sung
 hàng chạy ổn và có hiệu quả được kiểm chứng**. Vai trò PyTorch và ưu tiên
@@ -1992,3 +1992,43 @@ trạng thái kiểm tra ở [tài liệu tuần 5](week5_simulation.md).
   dự báo tối đa 0. Sinh viên xem được báo cáo. 26 tests mới đạt trong
   3,63 giây; toàn repo 798 passed, 1 warning cũ trong 91,88 giây.
   Chốt 4B để commit; chưa có seal hoặc test tồn kho chính.
+
+## 66. Chuẩn bị mã và kiểm tra trước thực thi test (Tuần 10, bước 4C)
+
+- [Trình tự] 4B commit `f762ea5` sau xác nhận sinh viên. Hoàn thiện
+  mã thực thi test và kiểm tra chuẩn bị trước khi chốt phiên bản. Mặc
+  định lệnh chỉ nạp số bán/giá tới d_1773; calendar tới d_1962 được
+  ghép theo giả định biết trước. Không chấm/huấn luyện test ở lượt này.
+- [Khóa phiên bản] Chế độ thực thi yêu cầu các file mã/cấu hình/test/
+  giao thức được Git theo dõi và khớp HEAD, commit 4B là tổ tiên; seal
+  gắn commit/hash với 4A/4B và snapshot trước nạp nhãn. Lỗi giữ FAILED,
+  không sửa nguồn cũ. Chờ sinh viên xác nhận rồi commit mã mới trước chấm.
+- [Chỉ đường khóa] 72.171 dòng lựa chọn/trạng thái, 67.014 lượt có
+  khuyến nghị, gộp còn 14.993 đường duy nhất theo SKU/họ/candidate/L:
+  5.226/5.046/4.721 cho L=3/7/14. Không chạy lại toàn lưới ứng viên
+  trên test. Dự kiến 54 lần fit theo lịch cố định, chưa thực hiện ở
+  lệnh chuẩn bị. Tồn đầu, giá và r/Q test từ 4A phải khớp dựng lại.
+- [So sánh] Giao nhóm từ validation giữ ca hụt mục tiêu trên test.
+  Cùng đáp ứng chỉ lọc thụ động các đường khóa có nhu cầu dương/cùng
+  lượng đáp ứng cả ba họ, không lọc theo đạt mục tiêu hoặc chọn lại.
+  Từ chối khuyến nghị giữ null; test không nhu cầu khi đã có lựa chọn
+  vẫn có tiền nhưng fill/đạt mục tiêu không xác định. Giữ giả định cũ.
+- [Kết quả chuẩn bị cục bộ] Run `ce576c77d9ca485a80041410a3c035b8`
+  FINISHED, đúng đủ số đếm. 13 artifact mới, 175 hash file thực thi và
+  215 checksum nguồn đã đối chiếu. 28 tests mới/Ruff đạt, luồng đủ 81
+  kịch bản được thử trên dữ liệu/dự báo giả lập trong pytest, không
+  phải chấm test M5. Chỉ kiểm tra cấu trúc HTML, chưa có sinh viên xác
+  nhận chạy/xem. Chưa có seal/run test tồn kho chính hoặc tag cuối.
+
+[Giao thức thực thi test](week10_test_protocol.md),
+[kết quả chuẩn bị và lệnh xác nhận](week10_test_preparation.md).
+
+- [Kiểm tra toàn repo] 826 passed, 1 warning MLflow/SQLAlchemy cũ trong
+  177,69 giây; cục bộ tắt plugin cache pytest, không bỏ test. Chưa ghi
+  nhận sinh viên chạy/xem phần chuẩn bị mã test mới hoặc commit phần này.
+
+- [Sinh viên xác nhận chuẩn bị] Run `d98b7e45e2324f07b79952899ce6b358`
+  FINISHED, 13 artifact giống bản tham chiếu cuối, 175 hash file thực thi
+  khớp. Sinh viên xem được báo cáo; 28 tests mới đạt (9,21 giây), toàn
+  repo 826 passed, 1 warning cũ (157,00 giây). Chốt commit mã thực thi
+  trước seal/chấm; chưa sửa các hồ sơ chuẩn bị thành đã chạy test.
