@@ -1,4 +1,4 @@
-# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 10, chuẩn bị bước 4C)
+# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 10, chốt thí nghiệm)
 
 Định hướng cập nhật ngày 18/11/2026: **ưu tiên sản phẩm hỗ trợ bổ sung
 hàng chạy ổn và có hiệu quả được kiểm chứng**. Vai trò PyTorch và ưu tiên
@@ -2063,3 +2063,26 @@ trạng thái kiểm tra ở [tài liệu tuần 5](week5_simulation.md).
   metadata run mô hình mới. Đủ 54 file mô hình mới, 175 hash mã giữ
   nguyên; bộ 826 tests đã xác nhận vẫn áp dụng vì không đổi mã. Chốt
   commit kết quả trước kết luận cuối/tag, chưa ghi nhận báo giảng viên.
+
+## 68. Chốt thí nghiệm và kết luận tuần 10
+
+- [Nguồn] Kết quả test commit `bdf6088`, mã thực thi `2236da6`; run
+  sinh viên `f7b92cd5328643a7a806b13fd0d3b2c4` khớp bản tham chiếu,
+  193/196 artifact giống byte, ba khác metadata run mô hình. Kết luận
+  trích từ đủ 81 kịch bản đã xác nhận, không đổi lựa chọn/đường/code.
+- [Câu trả lời có giới hạn] Chưa chứng minh giảm tiền ổn định ở cùng
+  service toàn tập. Trên giao nhóm validation, phân vị rẻ hơn lịch sử
+  30 ô/đắt hơn 51 ô nhưng service khác. Nhóm đúng cùng lượng đáp ứng
+  chỉ 4–36 SKU/ô: rẻ hơn 53 ô/đắt hơn 28 ô, cơ sở 12 SKU đắt hơn
+  13,699672%. Đây là nhóm hậu kiểm nhỏ, không suy rộng hoặc chọn lại.
+  Các ô không độc lập, số ô thắng không phải xác suất ngoài thực tế.
+- [Phiên bản] Chốt tag `v1.0-experiments` trên commit kèm kết luận
+  và nguồn đã xác nhận; không sửa seal hay di chuyển lịch sử cũ.
+- [Trạng thái sản phẩm/Mốc 3] Có bảng cuối/độ nhạy/kết luận để sinh
+  viên báo giảng viên, chưa ghi nhận đã gửi hoặc có phản hồi. Demo
+  tối thiểu đã có; tự chọn/dự phòng có hiệu quả và Docker/môi trường
+  sạch vẫn chưa nghiệm thu. Tuần 11 tiếp tục sản phẩm, không coi kết
+  luận nghiên cứu là đủ; không dùng test để tìm tham số mới.
+
+[Kết luận cuối tuần 10](../reports/week10_final_conclusions.md),
+[bàn giao trạng thái](week10_closeout.md).

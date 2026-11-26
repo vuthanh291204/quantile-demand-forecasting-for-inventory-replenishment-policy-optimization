@@ -45,6 +45,8 @@ trước khi tiếp tục phát triển. PyTorch là ứng viên cải thiện c
 - [Tuần 10, bước 4C: giao thức thực thi test đã khóa](docs/week10_test_protocol.md).
 - [Tuần 10, chuẩn bị mã chạy test và lệnh xác nhận](docs/week10_test_preparation.md).
 - [Tuần 10, bước 4C: chạy test từ cấu hình khóa và xác nhận](docs/week10_test_execution.md).
+- [Kết luận cuối tuần 10 và bộ tài liệu Mốc 3](reports/week10_final_conclusions.md).
+- [Trạng thái chốt thí nghiệm và việc chuyển sang tuần 11](docs/week10_closeout.md).
 
 Các file thư viện:
 
