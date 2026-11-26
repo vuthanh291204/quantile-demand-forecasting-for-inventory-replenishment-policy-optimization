@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "status": "FINISHED",
+  "run_id": "17248132643643738ccf7e5da0d70e4d",
+  "source_run": "3e40465ccffa4361b773822d313f623e",
+  "model_trained": false,
+  "inventory_simulated": false,
+  "test_evaluated": false,
+  "parameters_selected": false,
+  "scope": "retrospective_validation_diagnostics",
+  "n_series": 297,
+  "n_scenarios": 81,
+  "n_group_rows": 1134,
+  "n_period_rows": 972,
+  "n_period_pairs": 248076,
+  "n_forecast_scores": 64152,
+  "n_forecast_summary_rows": 1512,
+  "python": "3.12.10",
+  "libraries": {
+    "numpy": "2.5.4",
+    "pandas": "2.3.3",
+    "matplotlib": "3.11.2"
+  },
+  "artifact_sha256": {
+    "diagnostics.png": "1cc910b9cdbf7479c63df256f65c8086f1f1d53a820bab1c1f5febc2f8542d08",
+    "diagnostics.svg": "70032fd613bf0018636d279bc11db4003e1267415e09af8fc8dccf84380d59ad",
+    "forecast_per_series.parquet": "a90f0688f58705e3825c3bbdd897b5d1cc962fcc6dc0aa9d2c917668e397f77c",
+    "forecast_summary.csv": "a4bd9eed8b82a7110ae31f753a23b6cf6ac5c5fa1882b2747bcd77c48edf1e30",
+    "group_comparisons.csv": "4d9630f85e54288c20ee0b8edd8ac61a2ec881ddb70021e9b4c6146a11e89cd1",
+    "period_comparisons.csv": "fec43377084c20de8e0c423c1048a2118c8d152cffe5f8836c296379dd688f9a",
+    "period_pairs.parquet": "a7376958b64b636ccb1053e4f6b8e11e4f238a9b9dffc8986ea1afe8a154563a",
+    "protocol.json": "e8df4d3383716fca27c5d2a14a592dd9061358fe571e12d1f97335f7a2b41443",
+    "report.html": "92e785ff98e9174ac8d0a6a12a58c1fdbf2c0fded940b06366722b6644b7fcce",
+    "snapshot/requirements-lock.txt": "02bff9b89940b5584751e231e83fbf1ae56577bd323e2b9976584d0dd4abe392",
+    "snapshot/configs/inventory_error_analysis.toml": "1736545e4f29fd40f076a554817181ebe635d45f6d82f88185e783a146bb1675",
+    "snapshot/tests/test_error_analysis.py": "adcca61e56d62718cb8b9eec74a69413741490c7f2a95a4099ce65ed7b89d1e5",
+    "snapshot/src/simulation/error_analysis.py": "152443ef0a057e1769d04582683a6b31e0e89ce9b057e9d0bbbda205fcf60eab",
+    "snapshot/src/simulation/run_error_analysis.py": "9b42cf4231eb1c43393eebb44336eb2045fccc32002814bfee4b78248a3c3585"
+  }
+}

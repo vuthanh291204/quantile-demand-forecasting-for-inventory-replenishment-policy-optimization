@@ -1,4 +1,4 @@
-# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 9, mục 5)
+# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 10, mục 1)
 
 Định hướng cập nhật ngày 18/11/2026: **ưu tiên sản phẩm hỗ trợ bổ sung
 hàng chạy ổn và có hiệu quả được kiểm chứng**. Vai trò PyTorch và ưu tiên
@@ -1756,3 +1756,40 @@ trạng thái kiểm tra ở [tài liệu tuần 5](week5_simulation.md).
 
 [Báo cáo kết quả và độ nhạy](../reports/week9_sensitivity.md),
 [phạm vi kiểm tra mục 5](week9_results.md).
+
+## 59. Chẩn đoán theo nhóm và giai đoạn (Tuần 10, mục 1)
+
+- [Phạm vi] Sinh viên yêu cầu bắt đầu tuần 10. Ghim batch validation
+  đã xác nhận `3e40465ccffa4361b773822d313f623e`; không sửa lịch sử,
+  huấn luyện, mô phỏng, chọn tham số hoặc chấm test mới.
+- [Quy ước phân tích] Chia riêng theo cửa hàng và mã FOODS_1/2/3;
+  chỉ đọc định danh từ snapshot, không dùng nhóm mức bán EDA toàn kỳ.
+  Giữ đủ trạng thái ghép, tiền không so được để null. Phần chính ghép
+  đúng lượng đáp ứng cả kỳ, tách khỏi dung sai tuần 9.
+- [Quy ước thời gian] Chia đường kho liên tục thành sáu đoạn 28 ngày,
+  không reset tồn/pipeline hay chọn lại tham số. Tổng các đoạn phải
+  khớp toàn kỳ. Mức đáp ứng từng đoạn có thể khác, nên chênh tiền
+  theo đoạn chỉ là phân rã, không khẳng định cùng service từng đoạn.
+- [Chẩn đoán mô hình] Phân vị tổng chưa nhân scale được chấm trên
+  đủ 297 chuỗi, từng kỳ tổng/phân vị/cửa sổ mốc dự báo. Chỉ nhãn
+  kết thúc trong validation; tổng o+1..o+h vượt d_1773 không chấm.
+  Coverage và sai lệch q−actual không phải mức đáp ứng kho hoặc
+  bias dự báo trung bình; chưa quy nguyên nhân chi phí cho mô hình.
+- [Kiểm tra cục bộ, chờ sinh viên] Run
+  `17248132643643738ccf7e5da0d70e4d` FINISHED: 1.134 dòng nhóm,
+  972 dòng thời gian, 248.076 cặp chuỗi/cửa sổ, 64.152 dòng điểm
+  dự báo tổng; kiểm tra nguồn/checksum và cộng lại khớp. Cơ sở WI_1
+  rẻ hơn lịch sử khoảng 0,49%, CA_3/TX_2 đắt hơn; chưa có quy tắc
+  tự chọn trước kỳ. 16 tests mới và Ruff đạt, agent đã xem hình.
+- [Điểm dừng] Chờ output/xác nhận sinh viên trước commit tiếng Anh;
+  chưa làm nhóm bán nhiều/ít/ngắt quãng, cải tiến, đóng băng hoặc tag.
+  Bước tiếp theo dùng nhóm tính từ train; không chọn bằng test.
+
+[Giao thức và tiến độ tuần 10](week10_error_analysis.md),
+[nhận xét nghiệp vụ](../reports/week10_error_analysis.md).
+
+- [Sinh viên xác nhận ngày 26/11/2026] Run
+  `9424b03964d54553a3babb626773b088` FINISHED, 14 artifact giống
+  từng byte bản tham chiếu. Sinh viên xem được báo cáo; 16 tests
+  mới đạt (3,14 giây), toàn repo 724 passed (69,33 giây), một cảnh
+  báo SQLAlchemy/MLflow cũ. Chốt mục 1 để commit rồi làm mục 2.

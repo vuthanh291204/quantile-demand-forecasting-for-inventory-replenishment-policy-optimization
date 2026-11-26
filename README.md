@@ -29,6 +29,8 @@ trước khi tiếp tục phát triển. PyTorch là ứng viên cải thiện c
 - [Tuần 9, mục 4: phân rã chi phí và kiểm tra các ca phân vị thua](docs/week9_loss_analysis.md).
 - [Tuần 9, mục 5: kết quả, độ nhạy và hàm ý cho sản phẩm](docs/week9_results.md).
 - [Phần viết kết quả và độ nhạy tuần 9](reports/week9_sensitivity.md).
+- [Tuần 10, mục 1: chẩn đoán theo nhóm và giai đoạn, lệnh xác nhận](docs/week10_error_analysis.md).
+- [Nhận xét lỗi theo nhóm và thời gian trên validation](reports/week10_error_analysis.md).
 
 Các file thư viện:
 

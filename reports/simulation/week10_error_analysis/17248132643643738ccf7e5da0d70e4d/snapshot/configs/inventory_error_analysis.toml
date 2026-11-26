@@ -1,0 +1,10 @@
+# Week 10 item 1: retrospective validation diagnosis, no new selection.
+[sources]
+sensitivity_run = "3e40465ccffa4361b773822d313f623e"
+
+[analysis]
+split = "valid"
+matching_tolerance = 0.0
+# Volume/intermittency groups belong to item 2, using training history only.
+group_columns = ["store_id", "dept_id"]
+window_days = 28
