@@ -1,0 +1,39 @@
+{
+  "date_local": "2026-11-28",
+  "timezone": "Asia/Saigon",
+  "scope": "week11_demo_layout_and_manual_review",
+  "code_sha256": {
+    "app/service.py": "c577e15d4d800d10582ba11470bf420419337725424747cf3037eda0fedd1b88",
+    "app/streamlit_app.py": "cc895e4aa485a327b4f20f22355a1d17127960320647dc7ac8963f5fb920478d",
+    "tests/test_streamlit_app.py": "4ab7ad39183298496f8e4777f74cd2694409988ad682c068ee578fca68e75c73"
+  },
+  "code_matches_local_verification": true,
+  "student_output": {
+    "focused": {
+      "command": "python -m pytest tests/test_streamlit_app.py -q",
+      "passed": 34,
+      "seconds": 17.28
+    },
+    "full": {
+      "command": "python -m pytest -q",
+      "passed": 834,
+      "warnings": 1,
+      "seconds": 154.13,
+      "warning": "Existing SQLAlchemy noload deprecation through MLflow"
+    }
+  },
+  "student_opened_and_viewed_ui": true,
+  "all_manual_cases_confirmed": false,
+  "agent_visual_review": {
+    "completed": false,
+    "browser_host_available": false,
+    "target_found": "Firefox window titled Bo sung hang / M5",
+    "result": "Computer Use app approval timed out",
+    "screenshot_captured": false
+  },
+  "ready_to_commit_item_1_2": true,
+  "fastapi_needed_for_current_demo": false,
+  "clean_environment_tested": false,
+  "automatic_policy_selector_validated": false,
+  "deployment_preference": "Guide the student step by step; student runs commands and supplies output. Do not install or deploy on their behalf."
+}

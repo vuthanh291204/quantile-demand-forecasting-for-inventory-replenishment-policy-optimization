@@ -1,5 +1,6 @@
 """Real prepared-source integration and UI regressions for the week 8 demo."""
 
+import json
 from dataclasses import replace
 from datetime import date
 
@@ -14,6 +15,8 @@ from app.service import (
     load_comparison,
     load_sources,
     pending_from_editor,
+    plan_payload,
+    review_replay,
     source_fingerprint,
     summary_table,
 )
@@ -181,3 +184,57 @@ def test_missing_source_shows_error_instead_of_training(monkeypatch):
     assert not a.exception
     assert "không tự huấn luyện" in a.error[0].value
     assert not a.button
+
+
+@pytest.mark.parametrize("demand,fulfilled,status,comparison", [
+    (10, [10, 10, 10], "target_met", "same_fulfilled_units"),
+    (100, [95, 98, 99], "target_met", "different_fulfilled_units"),
+    (100, [20, 30, 40], "below_target", "different_fulfilled_units"),
+    (0, [0, 0, 0], "no_demand", "no_demand"),
+])
+def test_review_never_promotes_replay_cost_or_target_to_selection(sources, demand, fulfilled, status, comparison):
+    result = request(sources)
+    summaries = [{**row, "total_demand": demand, "total_fulfilled": units, "status": status,
+                  "decision_and_future_total_cost": cost}
+                 for row, units, cost in zip(result["replay"].summaries, fulfilled, [10., 5., 1.], strict=True)]
+    replay = replace(result["replay"], summaries=summaries)
+    review = review_replay(replay)
+    assert review["selection_status"] == "manual_review_required"
+    assert review["selected_policy"] is None
+    assert review["reason"] == "automatic_selection_not_validated"
+    assert review["service_comparison"] == comparison
+    assert set(review["policy_status"].values()) == {status}
+    # An arbitrarily cheap alternative must not become an automatic fallback.
+    for row in summaries:
+        row["decision_and_future_total_cost"] = 0.
+    assert review_replay(replay) == review
+
+
+@pytest.mark.parametrize("series_id", [DEFAULT_ID, "FOODS_1_105_WI_1_evaluation"])
+def test_download_keeps_manual_review_scope_and_submitted_input(sources, series_id):
+    result = request(sources, series_id=series_id)
+    payload = json.loads(json.dumps(plan_payload(result, sources), allow_nan=False))
+    assert payload["request"]["series_id"] == series_id
+    assert payload["request"]["on_hand"] == 5
+    assert payload["scope"] == "validation_demo"
+    assert payload["test_evaluated"] is False
+    assert payload["decision_support"]["selected_policy"] is None
+    assert payload["decision_support"]["selection_status"] == "manual_review_required"
+    assert payload["initial_decisions"] == result["initial"]
+
+
+def test_successful_replay_ui_still_requires_manual_review():
+    a = submit(make_app())
+    assert any("Cần xem xét thủ công" in e.value for e in a.info)
+    assert any("đúng cùng lượng đáp ứng" in e.value for e in a.info)
+    table = next(e.value for e in a.dataframe if "Trạng thái" in e.value.columns)
+    assert set(table["Trạng thái"]) == {"Đạt trong mô phỏng"}
+    assert a.session_state["demo_result"]["review"]["selected_policy"] is None
+
+
+def test_different_service_ui_does_not_present_cost_as_savings():
+    a = make_app()
+    a.number_input(key="stock").set_value(0)
+    submit(a)
+    assert any("Mức đáp ứng thực tế khác nhau" in e.value for e in a.warning)
+    assert a.session_state["demo_result"]["review"]["selected_policy"] is None

@@ -36,7 +36,7 @@ from src.simulation.planning import (
 DEFAULT_CONFIG = REPO_ROOT / "configs" / "demo.toml"
 METADATA = REPO_ROOT / "configs" / "subset_ids.csv"
 LABELS = {"fixed": "Ngưỡng cố định", "historical": "Thống kê lịch sử", "quantile": "Theo phân vị tổng"}
-STATUS = {"target_met": "Đạt mục tiêu", "below_target": "Chưa đạt mục tiêu", "no_demand": "Không có nhu cầu"}
+STATUS = {"target_met": "Đạt trong mô phỏng", "below_target": "Chưa đạt mục tiêu", "no_demand": "Không có nhu cầu"}
 
 
 def read_settings(path=DEFAULT_CONFIG):
@@ -136,10 +136,31 @@ def evaluate_request(sources, *, series_id, origin_day, on_hand, pending_orders,
     replay = simulate_plan(planner, rows, on_hand=on_hand, pending_orders=pending,
                            simulation_days=simulation_days, unit_value=value, cost_config=sources.cost,
                            target_fill_rate=sources.target)
-    return {"initial": decisions, "replay": replay, "unit_value": value,
+    return {"initial": decisions, "replay": replay, "unit_value": value, "review": review_replay(replay),
             "request": {"series_id": series_id, "origin_day": origin_day, "on_hand": on_hand,
                         "pending_orders": pending, "order_cover_days": order_cover_days,
                         "quantile": quantile, "simulation_days": simulation_days}}
+
+
+def review_replay(replay):
+    """Describe observed service without turning hindsight into a selector.
+
+    Automatic selection has not passed the project's validation gates. Even
+    equal service or a successful replay cannot authorize one of these plans.
+    This refusal concerns automatic selection, not calculation of the three
+    illustrative order quantities.
+    """
+    summaries = replay.summaries
+    if all(row["total_demand"] == 0 for row in summaries):
+        comparison = "no_demand"
+    elif len({(row["total_demand"], row["total_fulfilled"]) for row in summaries}) == 1:
+        comparison = "same_fulfilled_units"
+    else:
+        comparison = "different_fulfilled_units"
+    return {"selection_status": "manual_review_required", "selected_policy": None,
+            "reason": "automatic_selection_not_validated", "basis": "validation_replay_only",
+            "service_comparison": comparison,
+            "policy_status": {row["policy"]: row["status"] for row in summaries}}
 
 
 def summary_table(result):
@@ -152,6 +173,15 @@ def summary_table(result):
         "Trạng thái": STATUS[row["status"]],
         "Chi phí (USD)": row["decision_and_future_total_cost"],
     } for row in result["replay"].summaries])
+
+
+def plan_payload(result, sources):
+    """Export the submitted plan and its limitations together."""
+    replay = result["replay"]
+    return {"request": result["request"], "initial_decisions": result["initial"],
+            "summaries": replay.summaries, "pending_after_replay": replay.pending_orders,
+            "bundle_id": sources.bundle.manifest["bundle_id"], "scope": "validation_demo",
+            "decision_support": result["review"], "test_evaluated": False}
 
 
 def load_comparison(config_path=DEFAULT_CONFIG):

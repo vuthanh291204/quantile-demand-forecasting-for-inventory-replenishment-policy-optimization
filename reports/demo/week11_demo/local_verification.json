@@ -1,0 +1,73 @@
+{
+  "date_local": "2026-11-28",
+  "timezone": "Asia/Saigon",
+  "scope": "week11_demo_layout_and_manual_review",
+  "base_commit": "5a54a17e53bdb33ac7102734ee5a0530babcaf43",
+  "code_sha256": {
+    "app/service.py": "c577e15d4d800d10582ba11470bf420419337725424747cf3037eda0fedd1b88",
+    "app/streamlit_app.py": "cc895e4aa485a327b4f20f22355a1d17127960320647dc7ac8963f5fb920478d",
+    "tests/test_streamlit_app.py": "4ab7ad39183298496f8e4777f74cd2694409988ad682c068ee578fca68e75c73"
+  },
+  "pinned_source_sha256": {
+    "configs/demo.toml": "5a0c7f2f3e8f9bfe0509ff8060a7004885f35c2a2357e2e7fdf42d310b3864e1",
+    "configs/inventory_planning.toml": "1ea1f3b35c0660f55d54c895efedd7b9d4f86b89f6cdf2ab0b83c5fe9dbb0125",
+    "reports/demo/forecast_bundles/9c94cca2343a4e209d031079f5c34766/manifest.json": "be7548167086e04956264bbb97dc456bb7b92d356e4878ab4064436151c933f5"
+  },
+  "checks": {
+    "focused": {
+      "command": "python -m pytest tests/test_streamlit_app.py -q -p no:cacheprovider",
+      "passed": 34,
+      "seconds": 24.75
+    },
+    "full": {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "passed": 834,
+      "warnings": 1,
+      "seconds": 201.76,
+      "warning": "Existing SQLAlchemy noload deprecation through MLflow"
+    },
+    "ruff": {
+      "command": "python -m ruff check app/service.py app/streamlit_app.py tests/test_streamlit_app.py",
+      "passed": true
+    },
+    "runtime": {
+      "streamlit_version": "1.67.0",
+      "health": "ok",
+      "transport": "localhost agent API",
+      "statuses": "ready",
+      "default_order_units": [
+        0,
+        0,
+        15
+      ],
+      "default_fulfilled_units": [
+        21,
+        21,
+        21
+      ],
+      "zero_stock_fulfilled_units": [
+        19,
+        18,
+        19
+      ],
+      "no_demand_fill_rate": null,
+      "selection_status": "manual_review_required",
+      "selected_policy": null,
+      "downloaded_json_checked": [
+        "default",
+        "no_demand"
+      ],
+      "changed_sku_cleared_result": true,
+      "new_server_warnings_or_tracebacks": false,
+      "server_stopped": true
+    }
+  },
+  "student_confirmed": false,
+  "browser_visual_review": false,
+  "clean_environment_tested": false,
+  "automatic_policy_selector_validated": false,
+  "new_training_or_test_scoring": false,
+  "type_checker_run": false,
+  "type_checker_reason": "Neither ty nor mypy installed in project environment",
+  "note": "Local behavioral verification only; student output and visual confirmation required before commit."
+}

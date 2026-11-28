@@ -1,4 +1,4 @@
-# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 10, chốt thí nghiệm)
+# Giả định và quyết định — Đồ án 3 (cập nhật Tuần 11, hoàn thiện demo)
 
 Định hướng cập nhật ngày 18/11/2026: **ưu tiên sản phẩm hỗ trợ bổ sung
 hàng chạy ổn và có hiệu quả được kiểm chứng**. Vai trò PyTorch và ưu tiên
@@ -2086,3 +2086,42 @@ trạng thái kiểm tra ở [tài liệu tuần 5](week5_simulation.md).
 
 [Kết luận cuối tuần 10](../reports/week10_final_conclusions.md),
 [bàn giao trạng thái](week10_closeout.md).
+
+## 69. Bố cục và trạng thái xem xét thủ công của demo (Tuần 11, mục 1–2)
+
+- [Nguồn] Kế thừa demo tuần 8 và kết luận/tag tuần 10. Tập con thực tế
+  297 chuỗi, 99/cửa hàng; parquet 576.477 dòng. Giữ bundle ngày/tổng
+  và đối chiếu validation ghim sẵn; không sửa thí nghiệm đã khóa.
+- [Thiết kế] Bốn khối: dự báo, trạng thái kho/kịch bản, ba phương án,
+  mô phỏng/so sánh. Mục 1 được ghi thành tài liệu; mục 2 chỉnh trên demo
+  có sẵn, không huấn luyện khi chạy. FastAPI hiện chưa cần; Docker,
+  README đầy đủ/máy sạch và ảnh/video vẫn là các mục sau.
+- [Giới hạn khuyến nghị] Chưa có bộ chọn/dự phòng đạt cổng. Tất cả lần
+  demo yêu cầu xem xét thủ công, không tự chọn chính sách kể cả khi
+  replay đạt mục tiêu hoặc một cách rẻ hơn. Đây là từ chối tự chọn,
+  không chứng minh tính năng dự phòng đạt hiệu quả. Tiêu chí sản phẩm
+  tự chọn/dự phòng và môi trường sạch vẫn chưa đánh dấu hoàn tất.
+- [Service quan sát] Đối chiếu đúng tổng nhu cầu/lượng đáp ứng nguyên;
+  cùng vượt mục tiêu chưa là cùng service. Nhãn đạt ghi rõ trong mô
+  phỏng; không nhu cầu vẫn không xác định, hụt mục tiêu vẫn giữ. Chỉ
+  diễn giải kết quả replay, không dùng để thay quyết định trước đó.
+- [Xuất kết quả] JSON kèm phạm vi validation demo và trạng thái từ chối
+  tự chọn. Cờ test chưa chấm chỉ áp dụng lần demo, không mô tả tình trạng
+  test tồn kho chính của cả dự án. Giả định và phép tính tuần 8 giữ nguyên.
+- [Kiểm tra cục bộ] 34 tests demo đạt (24,75 giây); toàn repo 834 passed,
+  một cảnh báo MLflow/SQLAlchemy cũ (201,76 giây); Ruff đạt. Máy chủ
+  Streamlit riêng trả ready cho ca mặc định/tồn 0/không nhu cầu; JSON
+  tải xuống giữ phạm vi và từ chối tự chọn. Đã dừng máy chủ kiểm tra.
+- [Sinh viên xác nhận ngày 28/11/2026] 34 tests demo đạt (17,28 giây),
+  toàn repo 834 passed, một cảnh báo cũ (154,13 giây); sinh viên mở/xem
+  được UI. Code vẫn khớp hash kiểm tra cục bộ. Chốt mục 1–2 để commit;
+  chưa suy ra sinh viên đã thử tất cả ca thủ công.
+- [Giới hạn kiểm tra trực quan] Agent tìm thấy cửa sổ Firefox demo;
+  host tab không khả dụng, yêu cầu quyền cửa sổ hết thời gian chờ.
+  Chưa có ảnh hoặc xác nhận agent đã xem UI bằng mắt.
+- [Bước tiếp theo] FastAPI hiện chưa cần vì demo gọi trực tiếp service
+  Python, chưa có client thứ hai. Sinh viên yêu cầu deploy theo cách
+  hướng dẫn từng bước và tự chạy lệnh/gửi output; không tự cài Docker,
+  đổi WSL hoặc deploy hosting thay. Docker/máy sạch vẫn chưa nghiệm thu.
+
+[Bố cục, kế hoạch tuần 11 và lệnh xác nhận](week11_demo.md).

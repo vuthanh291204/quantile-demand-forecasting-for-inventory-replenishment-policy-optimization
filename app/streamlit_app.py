@@ -21,6 +21,7 @@ from app.service import (
     load_comparison,
     load_sources,
     pending_from_editor,
+    plan_payload,
     source_fingerprint,
     summary_table,
 )
@@ -36,20 +37,24 @@ def cached_sources(fingerprint):
 def show_result(result, sources):
     request, replay = result["request"], result["replay"]
     day = request["origin_day"]
-    st.subheader("3 · Đề xuất tại cuối ngày quyết định")
+    st.subheader("3 · Ba phương án tại cuối ngày quyết định")
     st.caption(f"Kết quả lần chạy đã gửi: {request['series_id']} · d_{day} · "
                f"tồn {request['on_hand']} · đang về {sum(request['pending_orders'].values())} đv · "
                f"cover {request['order_cover_days']} ngày · q={request['quantile']:.2f}. "
                "Sau khi sửa đầu vào, bấm chạy để cập nhật.")
+    st.info("Cần xem xét thủ công: ứng dụng tính ba phương án minh họa, chưa tự chọn chính sách. "
+            "Quy tắc tự chọn hoặc dự phòng chưa được kiểm chứng đạt tiêu chí; "
+            "kết quả mô phỏng phía dưới không được dùng để chọn ngược lại phương án cho ngày quyết định.")
     for column, decision in zip(st.columns(3), result["initial"], strict=True):
         with column, st.container(border=True):
             st.markdown(f"**{LABELS[decision['policy']]}**")
-            st.metric("Đặt ngay (đv)", decision["order_quantity"])
+            st.metric("Lượng đặt theo quy tắc (đv)", decision["order_quantity"])
             st.caption(f"Dự kiến về {decision['arrival_date']} · d_{decision['arrival_day']}"
                        if decision["arrival_day"] else "Không có đơn đặt mới tại ngày này")
             st.write(decision["reason"])
     st.caption("Vị thế kho = tồn sẵn có + hàng đang về. Ngưỡng cố định đặt một lô Q; "
-               "hai cách (s,S) đặt bù tới S khi vị thế ≤ s. Đề xuất chưa bảo đảm đáp ứng 95%.")
+               "hai cách (s,S) đặt bù tới S khi vị thế ≤ s. "
+               f"Các phương án chưa bảo đảm đáp ứng {sources.target:.0%} trong kỳ sau.")
     decision = result["initial"][2]
     with st.expander("Giải thích ngưỡng và giả định đang dùng"):
         st.write(f"Phân vị tổng nhu cầu {sources.policy.lead_time_days} ngày: "
@@ -69,6 +74,7 @@ def show_result(result, sources):
              f"{sources.calendar_date(day + request['simulation_days'])} · "
              f"{request['simulation_days']} ngày validation · mục tiêu đáp ứng {sources.target:.0%}.")
     st.dataframe(summary_table(result), hide_index=True, width="stretch",
+                 alt="Chi phí, lượng đáp ứng và lượng thiếu của ba cách trong lần mô phỏng đã gửi",
                  column_config={"Chi phí (USD)": st.column_config.NumberColumn(format="%.6f"),
                                 "Đáp ứng (%)": st.column_config.NumberColumn(format="%.6f")})
     if any(row["status"] == "below_target" for row in replay.summaries):
@@ -76,6 +82,14 @@ def show_result(result, sources):
                    "là khuyến nghị đã đạt ràng buộc; demo chưa tự tìm phương án thay thế.")
     if any(row["status"] == "no_demand" for row in replay.summaries):
         st.info("Không có nhu cầu: mức đáp ứng không xác định (ô trống), không ghi thành 100% hoặc đạt mục tiêu.")
+    comparison = result["review"]["service_comparison"]
+    if comparison == "different_fulfilled_units":
+        st.warning("Mức đáp ứng thực tế khác nhau giữa ba cách. Chi phí thấp hơn trong bảng "
+                   "chưa có nghĩa tiết kiệm ở cùng mức đáp ứng, kể cả khi cả ba đều vượt mục tiêu.")
+    elif comparison == "same_fulfilled_units":
+        st.info("Ba cách có đúng cùng lượng đáp ứng trên cùng nhu cầu trong lần mô phỏng này. "
+                "Có thể đối chiếu chi phí trong riêng kịch bản này; chưa suy rộng sang sản phẩm "
+                "hoặc kỳ khác và chưa tạo ra khuyến nghị tự động.")
     st.caption("Ba cách dùng cùng nhu cầu, tồn đầu, hàng đang về, thời gian chờ và chi phí. "
                "Cùng vượt mục tiêu chưa có nghĩa mức đáp ứng thực tế bằng nhau. "
                "Chi phí gồm lưu kho và phí đặt, kể cả đơn tại ngày quyết định; "
@@ -91,11 +105,8 @@ def show_result(result, sources):
                             "order_placed", "closing_stock", "on_order"]], hide_index=True, width="stretch")
         st.download_button("Tải nhật ký ba cách (CSV)", replay.daily.to_csv(index=False).encode("utf-8-sig"),
                            "inventory_daily.csv", "text/csv", on_click="ignore")
-        payload = {"request": request, "initial_decisions": result["initial"], "summaries": replay.summaries,
-                   "pending_after_replay": replay.pending_orders,
-                   "bundle_id": sources.bundle.manifest["bundle_id"], "test_evaluated": False}
         st.download_button("Tải đầu vào và kết quả (JSON)",
-                           json.dumps(payload, ensure_ascii=False, indent=2, allow_nan=False),
+                           json.dumps(plan_payload(result, sources), ensure_ascii=False, indent=2, allow_nan=False),
                            "inventory_plan.json", "application/json", on_click="ignore")
     st.caption(f"Thời gian tính đề xuất và mô phỏng lần này: {result['elapsed_seconds']:.3f} giây "
                "(không gồm nạp nguồn và vẽ giao diện).")
@@ -105,6 +116,15 @@ def main():
     st.title("Lập kế hoạch bổ sung hàng")
     st.write("Từ dự báo nhu cầu đến lượng đặt và diễn biến tồn kho.")
     st.caption("DEMO M5 · VALIDATION · Cấu hình minh họa, chưa tối ưu cho kho thực tế")
+    with st.expander("Cách dùng và cách hiểu kết quả"):
+        st.markdown("1. Chọn cửa hàng, sản phẩm và ngày quyết định ở thanh bên.\n"
+                    "2. Xem dự báo; nhập tồn cuối ngày và các đơn đang về, rồi bấm chạy.\n"
+                    "3. Đọc lượng đặt và lý do của từng phương án.\n"
+                    "4. Xem mô phỏng, lượng thiếu và chi phí trên cùng đầu vào.")
+        st.markdown("**Dữ liệu bán hàng là M5; tồn kho, đơn đang về và tham số vận hành là giả định.** "
+                    "Đạt mục tiêu trong mô phỏng chỉ mô tả giai đoạn đã chạy, không bảo đảm kỳ sau. "
+                    "Nếu chưa đủ bằng chứng để tự chọn, cần người dùng xem xét; ứng dụng không tự "
+                    "thay bằng cách rẻ nhất sau khi đã thấy nhu cầu.")
     try:
         fingerprint = source_fingerprint()
         sources = cached_sources(fingerprint)
@@ -128,7 +148,8 @@ def main():
         origins = sources.bundle.manifest["supported_origins"]
         origin = st.selectbox("Quyết định tại cuối ngày", origins,
                               format_func=lambda d: f"{sources.calendar_date(d)} · d_{d}", key="origin")
-        st.info("Thời gian chờ hàng: 3 ngày (giả định). Chỉ các ngày có đủ dự báo đã lưu được mở.")
+        st.info(f"Thời gian chờ hàng: {sources.policy.lead_time_days} ngày (giả định). "
+                "Chỉ các ngày có đủ dự báo đã lưu được mở.")
         st.caption("LightGBM là backend đặt hàng. GRU chỉ dùng đối chiếu dự báo ngày. "
                    "Không học mô hình hoặc chọn cấu hình bằng kết quả test.")
     context = (series, origin, fingerprint)
@@ -136,6 +157,8 @@ def main():
         st.session_state.pop("demo_result", None)
     plan_tab, saved_tab = st.tabs(["Lập kế hoạch", "Đối chiếu validation đã xác nhận"])
     with plan_tab:
+        st.caption(f"Đang lập kế hoạch: {labels[series]} · {store} · "
+                   f"cuối ngày {sources.calendar_date(origin)} (d_{origin}).")
         st.subheader("1 · Dự báo được phát hành tại ngày đã chọn")
         model = st.radio("Mô hình hiển thị", ["lightgbm_quantile", "gru_quantile"],
                          format_func=lambda m: "LightGBM" if m == "lightgbm_quantile" else "GRU (chỉ đối chiếu)",
