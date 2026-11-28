@@ -1,0 +1,74 @@
+{
+  "recorded_at": "2026-11-29T00:10:59.865603+07:00",
+  "confirmation_date_local": "2026-11-29",
+  "scope": "student_container_runtime_confirmation",
+  "image_tag": "m5-inventory-demo:week11",
+  "image_id": "sha256:5ef7892dd0642035fae1d1fd3e29be135c01b8d269d4d1e23ea29242d03740d1",
+  "image_matches_confirmed_build": true,
+  "platform": "linux/amd64",
+  "image_size_bytes": 967635635,
+  "image_size_decimal_mb": 967.635635,
+  "health_endpoint": "http://127.0.0.1:8502/_stcore/health",
+  "endpoint_response": "ok",
+  "container_health": "healthy",
+  "runtime_check": {
+    "status": "PASSED",
+    "scope": "validation_demo",
+    "python": "3.12.16",
+    "system": "Linux",
+    "bundle_id": "9c94cca2343a4e209d031079f5c34766",
+    "n_series": 297,
+    "history_max_day": 1773,
+    "default_order_units": [
+      0,
+      0,
+      15
+    ],
+    "default_fulfilled_units": [
+      21,
+      21,
+      21
+    ],
+    "default_costs_usd": [
+      0.31866301369863015,
+      0.2848876712328767,
+      0.599145205479452
+    ],
+    "zero_stock_fulfilled_units": [
+      19,
+      18,
+      19
+    ],
+    "no_demand_fill_rate": null,
+    "future_labels_leave_initial_decisions_unchanged": true,
+    "comparison_exact_series": [
+      264,
+      264,
+      264
+    ],
+    "selected_policy": null,
+    "model_trained": false,
+    "inventory_test_evaluated": false
+  },
+  "runtime_check_matches_build_check": true,
+  "code_sha256": {
+    "Dockerfile": "ee9ffb70787d15b3ff4b775645661ea3393582fcbb4b00719becdd01ff26dbf7",
+    ".dockerignore": "7b6314e3d28d09ba78ac6803e0b103fa6fab63d95251968b00cee3d02e21d4b6",
+    "requirements-demo.txt": "4ce035a3b51e14ea26406681778d369851a0f4764923c584e36b5bfddfbe9d78",
+    "app/check_demo.py": "651e8c9212fe6e79c91dcf3d92d7e9cc73dbdcf949cc6cf9eb8bc9b4327069e4"
+  },
+  "code_matches_preparation_and_build": true,
+  "student_opened_container_ui": true,
+  "student_downloaded_json": true,
+  "student_report": "Student confirmed viewing the UI and downloading JSON.",
+  "downloaded_json_contents_independently_inspected": false,
+  "all_manual_ui_cases_confirmed": false,
+  "agent_built_or_started_docker": false,
+  "agent_live_ui_review": false,
+  "bind_mounts_independently_inspected": false,
+  "clean_packaged_linux_environment_accepted": true,
+  "second_physical_machine_tested": false,
+  "hosting_deployed": false,
+  "ready_to_commit_docker_item": true,
+  "note": "Accepted for the instructed local container workflow. Earlier preparation/build records keep their original scope; no claim of a second physical machine or hosted deployment."
+}

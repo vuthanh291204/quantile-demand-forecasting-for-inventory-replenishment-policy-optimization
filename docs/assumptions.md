@@ -2125,3 +2125,56 @@ trạng thái kiểm tra ở [tài liệu tuần 5](week5_simulation.md).
   đổi WSL hoặc deploy hosting thay. Docker/máy sạch vẫn chưa nghiệm thu.
 
 [Bố cục, kế hoạch tuần 11 và lệnh xác nhận](week11_demo.md).
+
+## 70. Chuẩn bị image chạy demo (Tuần 11, mục 4)
+
+- [Trình tự] Mục 1–2 đã commit `5be1b38` sau output sinh viên; FastAPI
+  riêng hiện chưa cần. Sinh viên xác nhận Docker Engine Linux/amd64,
+  context default kết nối được và chạy thành công hello-world. Đây
+  chưa là xác nhận build/chạy image demo của dự án.
+- [Đóng gói] Có Dockerfile, dockerignore, bộ thư viện demo riêng và
+  `app.check_demo`. Giữ 67 phiên bản tương ứng lock nghiên cứu; không
+  sửa lock Windows. Image chỉ chạy demo đã lưu dự báo, không cài
+  PyTorch/huấn luyện lại. GRU ngày vẫn có trong bundle để đối chiếu;
+  điều này không thay vai trò ứng viên PyTorch trong nghiên cứu.
+- [Nguồn] Chép đủ code, sáu cấu hình/metadata, theme, parquet nguyên
+  trạng, bundle và đối chiếu tuần 8 được ghim. File parquet vẫn có
+  các kỳ train/valid/test; tầng planning giới hạn tới d_1773. Không
+  chép raw M5/MLflow database/toàn bộ lịch sử vào image; không đổi
+  checksum hoặc kết quả cũ để đóng gói. Không chấm test tồn kho mới.
+- [Kiểm tra cục bộ] Bộ demo và bản chép nguồn riêng chạy PASSED trên
+  venv Windows tạm; pip check đạt. Luồng Streamlit mặc định/GRU/bảng
+  đối chiếu chạy được trong môi trường riêng. Thiếu parquet trả lỗi,
+  không tạo MLflow run. 34 tests demo đạt (26,96 giây), Ruff đạt.
+- [Phạm vi] Bộ lọc SDK kiểm tra context đủ 117 file/19.366.255 byte;
+  đây chưa là dung lượng image hoặc xác nhận build Docker CLI/Linux.
+  Base image giữ nhánh Python 3.12, chưa ghim digest; cần ghi image ID
+  và log build thực tế, chưa hứa hai build giống từng byte.
+- [Chờ sinh viên] Sinh viên tự build, gửi log rồi được hướng dẫn chạy
+  và đối chiếu container; agent không thực thi Docker/deploy thay.
+  Chưa commit mục 4, nghiệm thu môi trường sạch hoặc triển khai hosting.
+
+[Giải thích file, lệnh build và điểm dừng xác nhận](week11_docker.md).
+
+- [Sinh viên xác nhận build] Đã nhận log Docker CLI build thành công,
+  image `m5-inventory-demo:week11` ID `5ef7892dd064...`. Nền resolve
+  digest `44cf1793efa7...`; code đóng gói vẫn khớp biên bản chuẩn bị.
+  Linux/Python 3.12.16 cài thư viện/pip check đạt và kiểm tra demo
+  PASSED; lượng đặt/đáp ứng/chi phí/các ca giới hạn khớp tham chiếu.
+  Context báo 19,38 MB, chưa có kích thước image từ inspect. Không
+  sửa bản ghi chuẩn bị hoặc thí nghiệm cũ; chưa mở/chấm test mới.
+- [Chờ chạy container] Hướng dẫn sinh viên tự chạy cổng 8502, kiểm
+  tra server/health/script, lấy image inspect và xác nhận UI. Chưa
+  coi build thành công là đã mở được demo trong container; chưa
+  commit mục Docker hoặc nghiệm thu máy sạch/hosting.
+
+- [Sinh viên xác nhận container ngày 29/11/2026] Endpoint ok, health
+  healthy, script PASSED trên Linux/Python 3.12.16; JSON kết quả khớp
+  bước build. ID image khớp `5ef7892dd064...`, nền linux/amd64, kích
+  thước 967.635.635 byte. Sinh viên mở được UI và tải JSON. Code vẫn
+  khớp hash, không chạy/chọn tham số hoặc chấm test tồn kho mới.
+- [Chốt phạm vi] Chốt mục Docker để commit tiếng Anh: môi trường
+  Linux đóng gói chạy cục bộ theo hướng dẫn. Chưa thử máy vật lý thứ
+  hai/hosting, chưa tự xem nội dung file tải xuống hoặc mọi thao tác
+  thủ công từ lời xác nhận mở UI. Tiêu chí tổng hợp còn cần README
+  hoàn chỉnh và ảnh/video; sinh viên chưa chụp và muốn được hướng dẫn.

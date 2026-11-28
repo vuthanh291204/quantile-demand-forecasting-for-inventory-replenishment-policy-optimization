@@ -1,0 +1,18 @@
+# Only the offline demo inputs enter the build context.
+**
+!Dockerfile
+!requirements-demo.txt
+!app/**
+!src/**
+!configs/demo.toml
+!configs/inventory_planning.toml
+!configs/inventory_costs.toml
+!configs/inventory_service.toml
+!configs/split.toml
+!configs/subset_ids.csv
+!.streamlit/config.toml
+!data/processed/subset_long.parquet
+!reports/demo/forecast_bundles/9c94cca2343a4e209d031079f5c34766/**
+!reports/simulation/week8_comparison/daceb4362aa04535ac455b88df36a966/**
+**/__pycache__
+**/*.pyc

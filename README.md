@@ -1,3 +1,4 @@
+
 # Dự báo nhu cầu và hỗ trợ đặt hàng tồn kho
 
 Đồ án 3: **Dự báo nhu cầu theo khoảng và tối ưu cách đặt hàng tồn kho
@@ -48,6 +49,7 @@ trước khi tiếp tục phát triển. PyTorch là ứng viên cải thiện c
 - [Kết luận cuối tuần 10 và bộ tài liệu Mốc 3](reports/week10_final_conclusions.md).
 - [Trạng thái chốt thí nghiệm và việc chuyển sang tuần 11](docs/week10_closeout.md).
 - [Tuần 11: bố cục, hoàn thiện demo và các ca xác nhận trước commit](docs/week11_demo.md).
+- [Tuần 11: tự build/chạy demo bằng Docker, giải thích từng bước](docs/week11_docker.md).
 
 Các file thư viện:
 
@@ -58,6 +60,12 @@ Các file thư viện:
   tải CPU chính thức. Dùng file này khi tái tạo môi trường.
 - `requirements-torch-cpu.txt`: bộ bổ sung PyTorch CPU cho môi trường
   đã có thư viện nền, giữ để dùng lại các lệnh tuần 7 trước đó.
+- `requirements-demo.txt`: bộ chạy demo đã lưu dự báo, phục vụ image
+  Python 3.12/Linux; giữ phiên bản tương ứng từ lock nghiên cứu, bỏ các
+  gói chỉ phục vụ notebook/huấn luyện/Windows. Chưa thay thế môi trường
+  nghiên cứu. Sinh viên đã build và kiểm tra dữ liệu/kết quả trên
+  Linux thành công; ngày 29/11/2026 đã xác nhận health, giao diện và
+  tải JSON trong container. Chưa là kiểm tra trên máy vật lý thứ hai.
 
 Trong `.venv` mới, cài bộ phiên bản đã ghi:
 

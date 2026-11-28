@@ -1,0 +1,71 @@
+{
+  "recorded_at": "2026-11-28T23:59:15.739811+07:00",
+  "scope": "student_docker_build_confirmation_only",
+  "log_file": "student_build.log",
+  "log_sha256": "427f97bbeaa97045bc13b2b41c4444f87d9eb7c707bad3a9b8ba156de4bd7af7",
+  "command": "docker build --progress=plain -t m5-inventory-demo:week11 .",
+  "image_tag": "m5-inventory-demo:week11",
+  "image_id": "sha256:5ef7892dd0642035fae1d1fd3e29be135c01b8d269d4d1e23ea29242d03740d1",
+  "base_image": "python:3.12-slim-bookworm",
+  "base_reference_digest": "sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64",
+  "build_context_reported": "19.38MB",
+  "pip_check_passed": true,
+  "build_succeeded": true,
+  "code_sha256": {
+    "Dockerfile": "ee9ffb70787d15b3ff4b775645661ea3393582fcbb4b00719becdd01ff26dbf7",
+    ".dockerignore": "7b6314e3d28d09ba78ac6803e0b103fa6fab63d95251968b00cee3d02e21d4b6",
+    "requirements-demo.txt": "4ce035a3b51e14ea26406681778d369851a0f4764923c584e36b5bfddfbe9d78",
+    "app/check_demo.py": "651e8c9212fe6e79c91dcf3d92d7e9cc73dbdcf949cc6cf9eb8bc9b4327069e4"
+  },
+  "code_matches_preparation": true,
+  "build_check": {
+    "status": "PASSED",
+    "scope": "validation_demo",
+    "python": "3.12.16",
+    "system": "Linux",
+    "bundle_id": "9c94cca2343a4e209d031079f5c34766",
+    "n_series": 297,
+    "history_max_day": 1773,
+    "default_order_units": [
+      0,
+      0,
+      15
+    ],
+    "default_fulfilled_units": [
+      21,
+      21,
+      21
+    ],
+    "default_costs_usd": [
+      0.31866301369863015,
+      0.2848876712328767,
+      0.599145205479452
+    ],
+    "zero_stock_fulfilled_units": [
+      19,
+      18,
+      19
+    ],
+    "no_demand_fill_rate": null,
+    "future_labels_leave_initial_decisions_unchanged": true,
+    "comparison_exact_series": [
+      264,
+      264,
+      264
+    ],
+    "selected_policy": null,
+    "model_trained": false,
+    "inventory_test_evaluated": false
+  },
+  "container_server_started_confirmed": false,
+  "health_verified": false,
+  "container_ui_viewed_confirmed": false,
+  "runtime_check_after_start_confirmed": false,
+  "image_size_bytes": null,
+  "ready_to_commit_docker_item": false,
+  "notes": [
+    "Log proves dependency installation and the offline demo checker passed on Linux during image build.",
+    "Pip root-user warning was emitted during the build install layer; runtime user remains demo.",
+    "Agent did not build or start Docker; await student runtime and UI confirmation."
+  ]
+}

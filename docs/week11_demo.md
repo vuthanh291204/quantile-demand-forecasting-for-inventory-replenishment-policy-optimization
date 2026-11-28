@@ -33,15 +33,17 @@ và [bàn giao tuần 10](week10_closeout.md). Không sửa file tiến độ ng
 2. **Hoàn thiện demo Streamlit:** lượng đặt là phương án minh họa;
    trạng thái xem xét thủ công; đối chiếu mức đáp ứng rõ ràng; tải JSON
    giữ cả phạm vi và trạng thái. Kiểm tra cục bộ đạt; sinh viên xác nhận
-   hai bộ test và mở được UI. Chốt mục 1–2 để commit trước mục tiếp theo.
+   hai bộ test và mở được UI. Đã commit mục 1–2 tại `5be1b38`.
 3. **FastAPI nếu cần:** hiện chưa cần cho demo chạy cục bộ, vì
    `app/service.py` đã tách phép tính khỏi UI, không có yêu cầu client
    thứ hai. Đây là lựa chọn triển khai hiện tại; không đánh dấu đã làm API.
-4. **Docker và máy sạch:** chưa thực hiện. Cần bộ phụ thuộc chạy demo
-   phù hợp Linux, gói dữ liệu/dự báo ghim nguồn và lệnh chạy rõ ràng;
-   kiểm tra build/chạy trên môi trường sạch rồi mới nghiệm thu. Bộ lock
-   hiện tại dành cho Windows/Python 3.12/CPU, không mặc định dùng được
-   nguyên xi trong Linux container.
+4. **Docker và máy sạch:** sinh viên đã chạy được Engine Linux và
+   `hello-world`; build image demo và kiểm tra dữ liệu/kết quả trên
+   Linux/Python 3.12.16 đã đạt. Ngày 29/11/2026 sinh viên xác nhận
+   health/script/UI/tải JSON của container; image ID khớp bản build.
+   Chốt mục Docker trong phạm vi môi trường Linux đóng gói cục bộ;
+   xem [hướng dẫn và bằng chứng](week11_docker.md). Chưa thử máy vật
+   lý thứ hai hoặc hosting. Bộ lock nghiên cứu Windows giữ nguyên.
 5. **Nhãn dữ liệu/giả định và README:** demo đã có nhãn, mục 2 làm rõ
    cách đọc. README cài/chạy/tái tạo sẽ hoàn thiện ở mục đóng gói, sau
    khi đã kiểm chứng lệnh. Chưa đánh dấu hoàn tất README/máy sạch.

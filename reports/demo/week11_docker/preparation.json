@@ -1,0 +1,92 @@
+{
+  "recorded_at": "2026-11-28T23:51:10.494011+07:00",
+  "base_commit": "5be1b3864383bf513cad9f364714a3a6e1e00e45",
+  "scope": "week11_docker_preparation_only",
+  "code_sha256": {
+    "Dockerfile": "ee9ffb70787d15b3ff4b775645661ea3393582fcbb4b00719becdd01ff26dbf7",
+    ".dockerignore": "7b6314e3d28d09ba78ac6803e0b103fa6fab63d95251968b00cee3d02e21d4b6",
+    "requirements-demo.txt": "4ce035a3b51e14ea26406681778d369851a0f4764923c584e36b5bfddfbe9d78",
+    "app/check_demo.py": "651e8c9212fe6e79c91dcf3d92d7e9cc73dbdcf949cc6cf9eb8bc9b4327069e4"
+  },
+  "source_sha256": {
+    "configs/demo.toml": "5a0c7f2f3e8f9bfe0509ff8060a7004885f35c2a2357e2e7fdf42d310b3864e1",
+    "configs/inventory_planning.toml": "1ea1f3b35c0660f55d54c895efedd7b9d4f86b89f6cdf2ab0b83c5fe9dbb0125",
+    "configs/inventory_costs.toml": "b58e69bf5ba6c8d7c17d614891262c45e2a2e7d7f99c60866fc38e1d7ebc41de",
+    "configs/inventory_service.toml": "b5c33945dafb7b16ebc6222ebd5085b3b68c41850fc1a58d22be3f44d53b52af",
+    "configs/split.toml": "b7b674d7c876419998a11fe70e944ad54552bf9e02cc0c3f875a05031e14b404",
+    "configs/subset_ids.csv": "2d6836135e13fb7b62bd41378dd3a41fc8c14c03565fc13f8cf78acc7ab97af6",
+    "data/processed/subset_long.parquet": "3324375dc69ef1594b6818adc18131190a84c9b493ce7ae531955c9536c571f3",
+    "reports/demo/forecast_bundles/9c94cca2343a4e209d031079f5c34766/manifest.json": "be7548167086e04956264bbb97dc456bb7b92d356e4878ab4064436151c933f5",
+    "reports/simulation/week8_comparison/daceb4362aa04535ac455b88df36a966/run_info.json": "9562238d48c1dd40ef1f0e5ca5d5d85aed84900da90c7cb84f94043e1912dcf6"
+  },
+  "student_prerequisites": {
+    "docker_desktop": "4.27.1",
+    "engine": "25.0.2",
+    "server_platform": "linux/amd64",
+    "context": "default",
+    "wsl": "2.6.3.0",
+    "hello_world_passed": true,
+    "hello_world_digest": "sha256:1e4c05b897a751332ce85c7e9449da2d93514ea2dea6dbb0e2753c9e949b2bfa"
+  },
+  "local_checks": {
+    "requirements_pins_match_research_lock": 67,
+    "linux_marker_dependency_closure_missing": [],
+    "fresh_environment": {
+      "os": "Windows",
+      "python": "3.12.10",
+      "requirements": "requirements-demo.txt",
+      "pip_check_passed": true,
+      "smoke_check_passed": true
+    },
+    "staged_sources": {
+      "files": 115,
+      "bytes": 19364174,
+      "contains_venv": false,
+      "contains_mlruns": false
+    },
+    "dockerignore_static_check": {
+      "context_file_count": 117,
+      "context_bytes": 19366255,
+      "copy_files_missing_from_context": [],
+      "forbidden_files": [],
+      "extra_files": [],
+      "matcher": "Docker Python SDK exclude_paths, not a Docker build"
+    },
+    "runtime": {
+      "transport": "localhost Streamlit agent API on staged files and fresh Windows venv",
+      "version": "1.67.0",
+      "status": "ready",
+      "default_order_units": [
+        0,
+        0,
+        15
+      ],
+      "gru_display_preserves_order_units": true,
+      "comparison_exact_series": 264,
+      "download_json_scope": "validation_demo",
+      "selected_policy": null,
+      "server_stopped": true,
+      "new_warnings_or_tracebacks": false
+    },
+    "missing_source": {
+      "status": "FAILED",
+      "exit_code": 1,
+      "no_mlruns_created": true,
+      "file_restored": true
+    },
+    "focused_pytest": {
+      "passed": 34,
+      "seconds": 26.96,
+      "command": "python -m pytest tests/test_streamlit_app.py -q -p no:cacheprovider"
+    },
+    "ruff_passed": true,
+    "full_suite_rerun": false
+  },
+  "docker_build_executed": false,
+  "linux_runtime_verified": false,
+  "student_demo_image_confirmed": false,
+  "hosting_deployed": false,
+  "image_id": null,
+  "image_size_bytes": null,
+  "note": "Student builds and runs Docker; local verification is not proof of a successful Linux image."
+}
