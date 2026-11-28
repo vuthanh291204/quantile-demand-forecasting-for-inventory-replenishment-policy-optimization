@@ -2178,3 +2178,23 @@ trạng thái kiểm tra ở [tài liệu tuần 5](week5_simulation.md).
   hai/hosting, chưa tự xem nội dung file tải xuống hoặc mọi thao tác
   thủ công từ lời xác nhận mở UI. Tiêu chí tổng hợp còn cần README
   hoàn chỉnh và ảnh/video; sinh viên chưa chụp và muốn được hướng dẫn.
+
+## 71. README tổng hợp và chuẩn bị ảnh demo (Tuần 11, mục 5–6)
+
+- [Trình tự] Docker đã commit `f974c6f` sau output container/UI/tải
+  JSON sinh viên xác nhận. Phần này chỉ cập nhật tài liệu, không đổi
+  code hoặc rebuild image, huấn luyện/chấm test mới.
+- [README] Có lệnh cài môi trường, dữ liệu/nguồn cần chuẩn bị, chạy
+  Docker/Windows, kiểm tra, tái tạo nghiên cứu ở checkout riêng của
+  tag đã chốt và liên kết giao thức. Không hứa nghiên cứu tái tạo từ
+  checkout trống thiếu dữ liệu/cache/MLflow; tách lịch sử triển khai
+  khỏi hướng dẫn hiện tại, giữ giới hạn và giả định.
+- [Tiêu chí môi trường] Đã có README và bằng chứng container Linux
+  sạch trong phạm vi đóng gói; cập nhật tiêu chí tương ứng. Không
+  đánh dấu tự chọn/dự phòng có hiệu quả hoặc đã thử máy vật lý khác.
+- [Ảnh còn chờ] Sinh viên trả lời chưa lưu ảnh/video. Chuẩn bị hướng
+  dẫn chụp phạm vi/dự báo, ca mặc định, ca tồn 0 hụt mục tiêu và lưu
+  JSON cùng thư mục. Chưa có ảnh/video được nhận hoặc xác nhận agent
+  đã xem live UI. Chưa chuyển sang tuần 12 chỉ vì file tiến độ có x.
+
+[Hướng dẫn chụp và tên file cần gửi](week11_walkthrough.md).

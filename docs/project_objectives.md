@@ -34,7 +34,7 @@ mô hình và mức đáp ứng đạt thực tế; so sánh ba cách đặt hà
 đề xuất chính sách phù hợp theo sản phẩm/kịch bản cần được kiểm chứng
 trước khi coi là tính năng đã đạt hiệu quả.
 
-Trạng thái tiêu chí sản phẩm cập nhật ngày 24/11/2026. Các mục đánh
+Trạng thái tiêu chí sản phẩm cập nhật ngày 29/11/2026. Các mục đánh
 dấu đã đạt trong phạm vi demo cục bộ/validation, có kiểm thử và sinh
 viên xác nhận xem được UI; chưa là nghiệm thu kho doanh nghiệp.
 
@@ -50,13 +50,17 @@ viên xác nhận xem được UI; chưa là nghiệm thu kho doanh nghiệp.
   không trình bày cấu hình chưa đạt ràng buộc như một khuyến nghị hợp lệ.
 - [x] Nạp mô hình/dự báo đã chuẩn bị, không huấn luyện trong lúc demo;
   chỉ cho chọn các kịch bản/thời gian chờ mà backend thực sự hỗ trợ.
-- [ ] Cùng đầu vào tạo lại được kết quả; có hướng dẫn cài/chạy, Docker
+- [x] Cùng đầu vào tạo lại được kết quả; có hướng dẫn cài/chạy, Docker
   và bằng chứng demo hoạt động trên môi trường sạch.
 
 Nguồn xác nhận ở [demo tuần 8](week8_streamlit.md),
 [kiểm tra quyết định](week8_inventory_review.md) và
-[so sánh cùng mức đáp ứng](week8_comparison.md). Quy tắc tự chọn/
-dự phòng và đóng gói/môi trường sạch vẫn chưa hoàn tất.
+[so sánh cùng mức đáp ứng](week8_comparison.md) và
+[xác nhận Docker tuần 11](week11_docker.md). Mục môi trường sạch được
+kiểm tra trong phạm vi container Linux đóng gói: build, health,
+kiểm tra số liệu, sinh viên mở UI/tải JSON; chưa thử máy vật lý thứ
+hai hoặc hosting. README đã tổng hợp, ảnh/video còn chờ sinh viên
+chụp. Quy tắc tự chọn/dự phòng có hiệu quả vẫn chưa hoàn tất.
 Ngưỡng tốc độ phản hồi, phần cứng nghiệm thu và thời gian huấn luyện
 chấp nhận được chưa chốt; cần đo trên môi trường thực tế của sinh viên.
 

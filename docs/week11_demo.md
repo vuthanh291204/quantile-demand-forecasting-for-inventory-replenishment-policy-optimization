@@ -45,11 +45,12 @@ và [bàn giao tuần 10](week10_closeout.md). Không sửa file tiến độ ng
    xem [hướng dẫn và bằng chứng](week11_docker.md). Chưa thử máy vật
    lý thứ hai hoặc hosting. Bộ lock nghiên cứu Windows giữ nguyên.
 5. **Nhãn dữ liệu/giả định và README:** demo đã có nhãn, mục 2 làm rõ
-   cách đọc. README cài/chạy/tái tạo sẽ hoàn thiện ở mục đóng gói, sau
-   khi đã kiểm chứng lệnh. Chưa đánh dấu hoàn tất README/máy sạch.
-6. **Ảnh/video và bằng chứng demo:** sau khi sinh viên xác nhận luồng,
-   chuẩn bị ca trình bày, đo thời gian và chụp/quay bản đã kiểm tra.
-   Không lấy AppTest hoặc HTTP 200 thay cho ảnh chụp/kiểm tra trực quan.
+   cách đọc. README đã được tổng hợp ngày 29/11/2026: cài/chạy,
+   dữ liệu/nguồn ghim, tái tạo nghiên cứu và bằng chứng container.
+6. **Ảnh/video và bằng chứng demo:** sinh viên chưa lưu ảnh/video,
+   đề nghị hướng dẫn chụp. Đã có [kịch bản ba ảnh](week11_walkthrough.md)
+   và thư mục lưu; chờ file thực tế trước khi chốt mục này. Không lấy
+   AppTest hoặc HTTP 200 thay cho ảnh chụp/kiểm tra trực quan.
 
 Với mỗi mục có code: kiểm tra cục bộ → gửi lệnh → sinh viên gửi output
 và xác nhận → commit tiếng Anh → mới làm mục tiếp theo. Mục 1 là tài liệu

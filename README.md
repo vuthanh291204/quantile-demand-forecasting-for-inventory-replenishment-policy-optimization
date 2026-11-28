@@ -10,6 +10,152 @@ có hiệu quả được kiểm chứng trong mô phỏng. Đọc
 trước khi tiếp tục phát triển. PyTorch là ứng viên cải thiện cần được
 đánh giá, việc tích hợp phụ thuộc kết quả và khả năng vận hành.
 
+## Chạy demo bằng Docker
+
+Đã được sinh viên build và kiểm tra trên Linux/amd64: health `healthy`,
+script kiểm tra PASSED, mở được UI và tải JSON ngày **29/11/2026**.
+Image đã xác nhận: `m5-inventory-demo:week11`, ID bắt đầu
+`sha256:5ef7892dd064`, kích thước 967.635.635 byte, khoảng 967,64 MB.
+
+Từ thư mục gốc có đủ dữ liệu đã chuẩn bị, bật Docker Desktop ở chế độ
+Linux rồi build nếu chưa có image:
+
+```powershell
+docker build --progress=plain -t m5-inventory-demo:week11 .
+```
+
+Chạy image và giữ terminal này mở:
+
+```powershell
+docker run --rm --name m5-inventory-demo -p 127.0.0.1:8502:8501 m5-inventory-demo:week11
+```
+
+Mở **http://localhost:8502**. Container có Python, thư viện và nguồn
+demo riêng, không cần kích hoạt `.venv`, mở MLflow hoặc huấn luyện.
+Ca mẫu: WI_1 / FOODS_2_148 / d_1633; tồn 5, đang về 4 tại d_1635,
+dự trữ thêm 7 ngày, q=0,95, mô phỏng 28 ngày. Bấm **Đề xuất và mô
+phỏng**: lượng đặt **0 / 0 / 15**, lượng đáp ứng **21 / 21 / 21**.
+
+Ở PowerShell thứ hai, kiểm tra server và kết quả:
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:8502/_stcore/health
+docker inspect --format '{{.State.Health.Status}}' m5-inventory-demo
+docker exec m5-inventory-demo python -m app.check_demo
+```
+
+Kỳ vọng `ok`, `healthy` và PASSED. Dừng bằng `Ctrl+C` ở terminal đang
+chạy app; container được dọn, image và dữ liệu gốc vẫn còn.
+[Giải thích từng file/lệnh và bằng chứng Docker](docs/week11_docker.md).
+Dockerfile giữ tag Python 3.12; một lần build mới có thể có image ID
+khác. ID phía trên chỉ áp dụng bản đã xác nhận, không hứa mọi build
+giống từng byte. Chưa thử máy vật lý thứ hai hoặc deploy hosting.
+
+## Cài môi trường và chuẩn bị dữ liệu trên Windows
+
+Dùng Python **3.12** cho môi trường nghiên cứu đã kiểm tra. Với môi
+trường mới, chạy từ thư mục gốc:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements-lock.txt
+```
+
+Dữ liệu là M5 Forecasting - Accuracy, tập con 297 chuỗi FOODS tại
+CA_3, TX_2, WI_1. Cần có `sales_train_evaluation.csv`, `calendar.csv`
+và `sell_prices.csv` trong `data/raw/`.
+
+Raw M5 và `data/processed/` không nằm trong Git. Chuẩn bị lại bằng
+`notebooks/01_explore_tables.ipynb` rồi `notebooks/02_explore_tables.ipynb`,
+theo [giả định và cách chọn tập con](docs/assumptions.md). Giữ seed 29
+và đối chiếu `configs/subset_ids.csv`; không chọn tập con mới để ghép
+vào dự báo cũ.
+
+Demo cần `data/processed/subset_long.parquet` khớp checksum bundle.
+Bundle dự báo và bảng đối chiếu đã ghim trong `reports/` được Git
+theo dõi; demo không tự lấy run mới nhất hoặc huấn luyện khi thiếu
+nguồn. Kiểm tra rồi chạy demo Windows:
+
+```powershell
+python -m app.check_demo
+python -m streamlit run app/streamlit_app.py
+```
+
+Bản Windows thường ở **http://localhost:8501**. Khi checksum hoặc
+nguồn không khớp, gửi lỗi để đối chiếu cách chuẩn bị; không sửa hash
+hoặc thay file dự báo để vượt kiểm tra. Một checkout Git trống chưa
+đủ dữ liệu để build demo; cần chuẩn bị parquet hoặc dùng image đã có
+đủ nguồn. [Hướng dẫn demo và ca đầu vào](docs/week11_demo.md).
+
+## Tái tạo thí nghiệm và chạy kiểm thử
+
+Phiên bản thí nghiệm cuối là tag **`v1.0-experiments`**. Để tái tạo
+đúng phiên bản đã chốt, dùng một checkout riêng, ví dụ:
+
+```powershell
+git worktree add --detach ../m5-experiments-repro v1.0-experiments
+```
+
+Trong checkout đó, cài môi trường nghiên cứu theo lock, chuẩn bị M5
+và đủ nguồn đã ghim theo giao thức. Image demo không là môi trường
+huấn luyện toàn dự án. Các file dữ liệu/cache/MLflow ngoài Git không
+tự xuất hiện ở checkout mới. Chưa có xác nhận tái tạo toàn bộ nghiên
+cứu chỉ từ checkout trống không kèm những nguồn này.
+
+Trình tự phần cuối khi đã đủ nguồn:
+
+1. [Khóa validation và trạng thái trước test](docs/week10_freeze_preparation.md)
+   cùng [giao thức đóng băng](docs/week10_freeze_plan.md).
+2. [Fresh training validation để đối chiếu](docs/week10_reproduction.md):
+   `python -m src.simulation.run_reproduction` thực hiện 54 lần fit mới,
+   tạo output/cache UUID riêng và so với nguồn; không ghi đè lịch sử.
+3. [Chuẩn bị/thực thi test khóa](docs/week10_test_protocol.md):
+   `python -m src.simulation.run_frozen_test` kiểm tra chuẩn bị;
+   `python -m src.simulation.run_frozen_test --execute` thực thi phép
+   chấm đã khóa theo [hướng dẫn](docs/week10_test_execution.md).
+
+Không chọn tham số mới theo kết quả test. Baseline, mô hình và độ nhạy
+có giao thức/lệnh ở danh mục dưới; không chạy script có output cố
+định đè lên kết quả lịch sử.
+
+Trong môi trường nghiên cứu đầy đủ, kiểm thử code bằng:
+
+```powershell
+python -m pytest tests/test_streamlit_app.py -q
+python -m pytest -q
+```
+
+Sinh viên đã xác nhận 34 tests demo và 834 tests toàn repo ở bản demo
+tuần 11; một cảnh báo MLflow/SQLAlchemy cũ. Phần đóng gói chạy lại 34
+tests demo, kiểm tra môi trường riêng và script trong Linux; không mô
+tả 834 là lượt chạy mới sau mỗi lần sửa tài liệu. Xem
+[bằng chứng demo](reports/demo/week11_demo/student_confirmation.json)
+và [bằng chứng container](reports/demo/week11_docker/student_runtime_confirmation.json).
+
+## Cách đọc kết quả và giới hạn
+
+- Demo replay validation; backend đặt hàng là LightGBM phân vị tổng,
+  GRU chỉ đối chiếu phân vị ngày. Không cộng phân vị từng ngày thành
+  phân vị tổng.
+- Tồn kho, đơn đang về, L=3 ngày, lưu kho 20%/năm, phí đặt 0, mục tiêu
+  đáp ứng theo lượng 95% là giả định. Giá bán cuối train đại diện giá
+  trị hàng, không phải giá vốn doanh nghiệp.
+- Chi phí gồm lưu kho/phí đặt trong mô hình; không tính mua hàng,
+  lợi nhuận hoặc phạt thiếu. Thiếu hàng mất bán, doanh số đại diện
+  nhu cầu theo giả định đã ghi.
+- q95 không bảo đảm đáp ứng 95%; đạt trong replay không bảo đảm kỳ
+  sau. Không nhu cầu giữ tỷ lệ null. Service khác nhau thì tiền thấp
+  hơn chưa chứng minh tiết kiệm ở cùng service.
+- Quy tắc tự chọn/dự phòng hiệu quả chưa đạt kiểm chứng; UI yêu cầu
+  xem xét thủ công. JSON `test_evaluated=false` chỉ nói lần demo,
+  không có nghĩa cả dự án chưa chấm test tồn kho chính.
+- [Kết luận cuối tuần 10](reports/week10_final_conclusions.md): chưa
+  chứng minh phân vị giảm chi phí ổn định ở cùng mức đáp ứng trên
+  toàn tập; không gọi kết quả mô phỏng là tiền tiết kiệm thực tế.
+
+## Tài liệu chi tiết
+
 - [Giả định và quyết định](docs/assumptions.md).
 - [Tiến độ kỹ thuật tuần 6](docs/week6_costs_and_policies.md).
 - [Báo cáo chi phí sơ bộ tuần 6](reports/week6_inventory_costs.md).
@@ -51,7 +197,7 @@ trước khi tiếp tục phát triển. PyTorch là ứng viên cải thiện c
 - [Tuần 11: bố cục, hoàn thiện demo và các ca xác nhận trước commit](docs/week11_demo.md).
 - [Tuần 11: tự build/chạy demo bằng Docker, giải thích từng bước](docs/week11_docker.md).
 
-Các file thư viện:
+### Các file thư viện
 
 - `requirements.txt`: chỉ tên gói, không ghim phiên bản; có `torch`
   (tên gói cài đặt của PyTorch).
@@ -72,6 +218,9 @@ Trong `.venv` mới, cài bộ phiên bản đã ghi:
 ```powershell
 python -m pip install -r requirements-lock.txt
 ```
+
+<details>
+<summary>Nhật ký triển khai trước tuần 11 — thông tin lịch sử</summary>
 
 Tuần 1–7 đã hoàn thành; mục xuất/nạp dự báo tuần 8 đã được sinh viên
 xác nhận và commit. Phần ghép đặt hàng/mô phỏng ở mục 2 cũng đã được
@@ -132,3 +281,14 @@ Mục 4 đã được sinh viên xác nhận run `db79ffdd998e49bf942c19e4bd86c2
 xem được báo cáo. Mục 4 commit `7d78fa3`. Mục 5 đã tổng hợp và
 đối chiếu số liệu trong [báo cáo tuần 9](reports/week9_sensitivity.md).
 Đã đủ năm đầu mục; phần viết chờ sinh viên đọc/góp ý trước tuần 10.
+
+</details>
+
+## Trạng thái tuần 11
+
+Demo và Docker đã được sinh viên xác nhận chạy cục bộ, tải JSON;
+Docker commit `f974c6f`. README tổng hợp cài/chạy/tái tạo ở trên.
+Ảnh/video thực tế còn chờ sinh viên chụp theo
+[hướng dẫn ba ảnh bằng chứng](docs/week11_walkthrough.md). Chưa tự
+đánh dấu đã có ảnh/video hoặc toàn bộ sản phẩm đã đạt mọi tiêu chí;
+tính năng tự chọn/dự phòng có hiệu quả vẫn chưa nghiệm thu.
