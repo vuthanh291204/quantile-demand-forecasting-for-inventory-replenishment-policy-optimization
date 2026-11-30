@@ -47,10 +47,20 @@ và [bàn giao tuần 10](week10_closeout.md). Không sửa file tiến độ ng
 5. **Nhãn dữ liệu/giả định và README:** demo đã có nhãn, mục 2 làm rõ
    cách đọc. README đã được tổng hợp ngày 29/11/2026: cài/chạy,
    dữ liệu/nguồn ghim, tái tạo nghiên cứu và bằng chứng container.
-6. **Ảnh/video và bằng chứng demo:** sinh viên chưa lưu ảnh/video,
-   đề nghị hướng dẫn chụp. Đã có [kịch bản ba ảnh](week11_walkthrough.md)
-   và thư mục lưu; chờ file thực tế trước khi chốt mục này. Không lấy
-   AppTest hoặc HTTP 200 thay cho ảnh chụp/kiểm tra trực quan.
+6. **Ảnh/video và bằng chứng demo:** đã đọc và chấp nhận đủ bốn ảnh
+   thật: phạm vi/dự báo, hai ảnh mặc định, một ảnh gộp bảng/cảnh báo
+   ca tồn 0. Đáp ứng mặc định 21/21, ca tồn 0 là 19 / 18 / 19 trên
+   nhu cầu 21, cảnh báo và chi phí đọc được. JSON mặc định đã kiểm
+   tra khớp request/kết quả container, giữ phạm vi validation và từ
+   chối tự chọn. **Chốt mục này ngày 30/11/2026**; xem
+   [biên bản và file bằng chứng](week11_walkthrough.md#biên-bản-nghiệm-thu-ngày-30112026).
+
+**Checklist tuần 11 đã hoàn tất trong phạm vi demo cục bộ bằng Docker.**
+FastAPI riêng là mục tùy chọn hiện chưa cần. Bộ tự chọn/dự phòng có
+hiệu quả vẫn là giới hạn chưa đạt của sản phẩm; không thay kết luận
+nghiên cứu đã khóa. Bàn giao sang tuần 12 để hoàn thiện báo cáo/slide,
+trình bày đúng số đo và giới hạn. Các phần ghi nhận bên dưới giữ mốc
+lịch sử kiểm tra, không thay cho trạng thái chốt hiện tại này.
 
 Với mỗi mục có code: kiểm tra cục bộ → gửi lệnh → sinh viên gửi output
 và xác nhận → commit tiếng Anh → mới làm mục tiếp theo. Mục 1 là tài liệu

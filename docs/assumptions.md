@@ -2198,3 +2198,31 @@ trạng thái kiểm tra ở [tài liệu tuần 5](week5_simulation.md).
   đã xem live UI. Chưa chuyển sang tuần 12 chỉ vì file tiến độ có x.
 
 [Hướng dẫn chụp và tên file cần gửi](week11_walkthrough.md).
+
+## 72. Nghiệm thu ảnh/JSON và chốt tuần 11 (30/11/2026)
+
+- [Bằng chứng thật] Sinh viên tự thao tác demo, lưu bốn PNG và JSON
+  ca mặc định, yêu cầu agent kiểm tra/chốt commit. Agent đã xem các
+  ảnh và đọc JSON; đây không phải kiểm tra trực tiếp browser bởi agent.
+- [Ca mặc định] Ảnh xác nhận đúng WI_1 / FOODS_2_148 / d_1633, tồn 5,
+  đang về 4; lượng đặt 0 / 0 / 15, hàng phân vị về d_1636. Ba cách
+  cùng đáp ứng 21/21, chi phí 0,318663 / 0,284888 / 0,599145 USD theo
+  giả định mô phỏng; không suy rộng hiệu quả từ một SKU/kỳ minh họa.
+- [Ca tồn 0] Một ảnh gộp đủ bảng/cảnh báo, lượng đặt 7 / 7 / 20,
+  đáp ứng 19 / 18 / 19 trên nhu cầu 21. Cả ba chưa đạt 95%, mức đáp
+  ứng khác nhau; giữ hai cảnh báo. Không cần chụp lại hoặc quay video.
+- [JSON đã kiểm tra] Request/kỳ mô phỏng/bundle/lượng đặt/đáp ứng/chi
+  phí khớp biên bản container. Giữ phạm vi validation và trạng thái
+  xem xét thủ công, `selected_policy=null`. Cờ chưa chấm test chỉ mô
+  tả lần demo; không mô tả toàn bộ lịch sử test của dự án. Lưu file gốc
+  và SHA-256 trong biên bản mới, không sửa bản ghi container trước đó.
+- [Chốt tuần] Đủ checklist tuần 11 trong phạm vi Docker Linux cục bộ,
+  README và bộ ảnh/JSON đã đọc. FastAPI riêng là tùy chọn chưa cần;
+  chưa có máy vật lý thứ hai/hosting. Tự chọn/dự phòng có hiệu quả vẫn
+  chưa đạt, không đánh dấu hoàn tất toàn bộ tiêu chí sản phẩm.
+- [Kiểm tra lần chốt] Chỉ bổ sung tài liệu/bằng chứng; kiểm tra JSON,
+  checksum và `git diff --check` đạt. Không đổi code, chạy lại huấn
+  luyện/kiểm thử toàn bộ hoặc chấm test tồn kho mới. Bàn giao báo
+  cáo/slide tuần 12 với kết quả và giới hạn đã được giữ nguyên.
+
+[Biên bản và các ảnh/JSON](week11_walkthrough.md#biên-bản-nghiệm-thu-ngày-30112026).

@@ -1,0 +1,109 @@
+{
+  "reviewed_on_local": "2026-11-30",
+  "timezone": "Asia/Saigon",
+  "status": "PASSED",
+  "scope": "week11_validation_demo_walkthrough",
+  "evidence": {
+    "01_scope_forecast.png": {
+      "bytes": 624629,
+      "sha256": "cccf28060383667b539a727f49c75106f7bdd5856e7e173c281e540e5ab742fd"
+    },
+    "02a_default_orders.png": {
+      "bytes": 458173,
+      "sha256": "47dc827ace0aa56ada7380c3f5b6aa4cf97b92bd6509bef8876e186a5bb95e6e"
+    },
+    "02b_default_table.png": {
+      "bytes": 430130,
+      "sha256": "ee06172898a193cf03dca4cb44e48ff46ec7508bb8aef33c5414c2a20f4c3744"
+    },
+    "03_below_target.png": {
+      "bytes": 450704,
+      "sha256": "a9c702a4c2e18f529758a23b13975d3cf6cdbef339b3f8ca01d1a8bdc5b3818d"
+    },
+    "inventory_plan_default.json": {
+      "bytes": 7297,
+      "sha256": "6ad693fbace19c95c9f4d7981bbe8f913891df3c5a9bafd38fe852ae4abd8d72"
+    }
+  },
+  "review_method": "Assistant visually inspected student screenshots and checked the supplied default JSON against the accepted container runtime record.",
+  "runtime_reference": {
+    "path": "reports/demo/week11_docker/student_runtime_confirmation.json",
+    "sha256": "75b2b836e66fb3d5fcb16751ab6b2a2404f4ea2d19d3559805f80cefb6e82153",
+    "hash_method": "sha256_after_crlf_to_lf"
+  },
+  "default_json_check": {
+    "status": "PASSED",
+    "request": {
+      "series_id": "FOODS_2_148_WI_1_evaluation",
+      "origin_day": 1633,
+      "on_hand": 5,
+      "pending_orders": {
+        "1635": 4
+      },
+      "order_cover_days": 7,
+      "quantile": 0.95,
+      "simulation_days": 28
+    },
+    "bundle_id": "9c94cca2343a4e209d031079f5c34766",
+    "policy_order": [
+      "fixed",
+      "historical",
+      "quantile"
+    ],
+    "initial_order_units": [
+      0,
+      0,
+      15
+    ],
+    "fulfilled_units": [
+      21,
+      21,
+      21
+    ],
+    "decision_and_future_costs_usd": [
+      0.31866301369863015,
+      0.2848876712328767,
+      0.599145205479452
+    ],
+    "quantile_arrival_day": 1636,
+    "scope": "validation_demo",
+    "selection_status": "manual_review_required",
+    "selected_policy": null,
+    "test_evaluated_this_demo": false
+  },
+  "zero_stock_screenshot_review": {
+    "file": "03_below_target.png",
+    "table_readable_with_all_columns": true,
+    "initial_order_units_displayed": [
+      7,
+      7,
+      20
+    ],
+    "demand_units_displayed": [
+      21,
+      21,
+      21
+    ],
+    "fulfilled_units_displayed": [
+      19,
+      18,
+      19
+    ],
+    "matches_runtime_reference_fulfilled_units": true,
+    "all_policies_below_95_percent": true,
+    "below_target_warning_visible": true,
+    "different_service_warning_visible": true
+  },
+  "week11_required_checklist_complete": true,
+  "fastapi": "Optional separate API not needed for the accepted local demo.",
+  "acceptance_scope": "Local Docker Linux environment, student-operated UI, four reviewed screenshots and one inspected default JSON.",
+  "limitations": {
+    "automatic_policy_selection_validated": false,
+    "second_physical_machine_tested": false,
+    "hosting_deployed": false,
+    "agent_live_browser_review": false,
+    "zero_stock_json_supplied": false,
+    "code_changed_in_this_closeout": false,
+    "new_training_or_inventory_test_evaluation": false
+  }
+}

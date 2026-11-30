@@ -288,7 +288,9 @@ xem được báo cáo. Mục 4 commit `7d78fa3`. Mục 5 đã tổng hợp và
 
 Demo và Docker đã được sinh viên xác nhận chạy cục bộ, tải JSON;
 Docker commit `f974c6f`. README tổng hợp cài/chạy/tái tạo ở trên.
-Ảnh/video thực tế còn chờ sinh viên chụp theo
-[hướng dẫn ba ảnh bằng chứng](docs/week11_walkthrough.md). Chưa tự
-đánh dấu đã có ảnh/video hoặc toàn bộ sản phẩm đã đạt mọi tiêu chí;
-tính năng tự chọn/dự phòng có hiệu quả vẫn chưa nghiệm thu.
+**Đã chốt checklist tuần 11 ngày 30/11/2026** trong phạm vi demo cục
+bộ bằng Docker: bốn ảnh thật đã được đọc và JSON mặc định đã đối chiếu
+khớp kết quả container. Xem [biên bản và bằng chứng](docs/week11_walkthrough.md#biên-bản-nghiệm-thu-ngày-30112026).
+FastAPI riêng là mục tùy chọn hiện chưa cần. Tính năng tự chọn/dự
+phòng có hiệu quả vẫn chưa nghiệm thu; báo cáo/slide tuần 12 cần giữ
+rõ giới hạn này cùng các kết luận nghiên cứu đã khóa.
