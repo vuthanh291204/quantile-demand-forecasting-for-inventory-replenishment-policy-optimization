@@ -181,8 +181,8 @@ def load_validation_source(client, experiment_id, run_id, split):
     archived = json.loads(paths["effective_config.json"].read_text(encoding="utf-8"))
     if archived["split"] != asdict(split):
         raise ValueError("Split/calendar settings changed since the forecast run")
-    if tuple(archived["quantiles"]["quantiles"]) != QUANTILES:
-        raise ValueError("This scorer requires q05, q50, q90 and q95")
+    if not set(QUANTILES).issubset(archived["quantiles"]["quantiles"]):
+        raise ValueError("This scorer requires at least q05, q50, q90 and q95")
     ids = pd.read_csv(paths["snapshot/subset_ids.csv"])["id"]
     if ids.isna().any() or ids.duplicated().any():
         raise ValueError("Archived series IDs must be unique and non-missing")

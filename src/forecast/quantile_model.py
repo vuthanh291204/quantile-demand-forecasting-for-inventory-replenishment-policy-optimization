@@ -1,4 +1,4 @@
-"""Train four direct quantile models and forecast the first validation window.
+"""Train configured direct quantile models and forecast the first validation window.
 
 Run: python -m src.forecast.quantile_model
 This command does not score validation labels, select hyperparameters or use test.
@@ -189,8 +189,15 @@ def run_first_window(long, split, cfg, feature_cfg, tracking_cfg, output_root):
 
 
 def main():
-    argparse.ArgumentParser(description=__doc__).parse_args()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--quantiles", nargs="+", type=float,
+        help="Override configured quantiles for this run (for example: 0.05 0.10 0.50 0.90 0.95)",
+    )
+    args = parser.parse_args()
     cfg = load_quantile_config()
+    if args.quantiles is not None:
+        cfg = replace(cfg, quantiles=tuple(args.quantiles))
     tracking = replace(load_tracking_config(), experiment_name=cfg.experiment_name)
     run_first_window(
         pd.read_parquet(LONG_PATH), load_config(), cfg, load_feature_config(),
