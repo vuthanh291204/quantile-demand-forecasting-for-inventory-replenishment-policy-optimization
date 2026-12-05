@@ -60,7 +60,7 @@ Hạn chế của tập con:
 - Một chuỗi coi là đang bán từ ngày có doanh số lớn hơn 0 đầu tiên. Các ngày trước đó không tính là "nhu cầu bằng 0".
 - Cơ sở [Đã kiểm chứng, notebook 02]:
   - Trong 499.718 dòng "đang bán", không có dòng nào thiếu giá.
-  - Trong 76.759 dòng "chưa bán", 76.125 dòng thiếu gi  á (chỉ 634 dòng đã có giá). Vậy thiếu giá nghĩa là sản phẩm chưa được bán.
+  - Trong 76.759 dòng "chưa bán", 76.125 dòng thiếu giá (chỉ 634 dòng đã có giá). Vậy thiếu giá nghĩa là sản phẩm chưa được bán.
   - Giá xuất hiện sớm hơn lần bán đầu tiên từ 0 đến 6 ngày (trung bình 2,1 ngày); giá ghi theo tuần nên khoảng này là bình thường.
   - WI_1 thiếu giá nhiều hơn (22,2%, so với 9,2% ở CA_3 và 8,2% ở TX_2), khớp với tỉ lệ ngày chưa bán của cửa hàng này (22,4%).
 - Hệ quả: tỉ lệ ngày bán 0 ở mục 4 chỉ tính từ lần bán đầu tiên.

@@ -59,12 +59,22 @@ def aggregate_windows(scores, ids, n_windows):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--selection-run-id", required=True)
+    parser.add_argument(
+        "--split",
+        choices=("valid", "test"),
+        default="valid",
+        help=(
+            "Evaluation period. The test split is final and can be run only "
+            "once after validation selection."
+        ),
+    )
     args = parser.parse_args()
 
     split = load_config()
     feature_cfg = load_feature_config()
+    split_name = args.split
     windows = make_windows(
-        *split.ranges["valid"],
+        *split.ranges[split_name],
         split.horizon,
     )
 
@@ -77,8 +87,27 @@ def main():
         source.info.status != "FINISHED"
         or source.info.experiment_id != experiment_id
         or "best_iteration" not in source.data.metrics
+        or source.data.tags.get("stage") != "validation_round_selection"
+        or source.data.tags.get("test_evaluated") != "false"
     ):
-        raise ValueError("Need a completed selection run")
+        raise ValueError(
+            "Need a completed validation-only LightGBM selection run"
+        )
+
+    if split_name == "test":
+        previous_test_runs = client.search_runs(
+            experiment_ids=[experiment_id],
+            filter_string=(
+                "tags.stage = 'lightgbm_point_test_backtest' "
+                "and attributes.status = 'FINISHED'"
+            ),
+            max_results=1,
+        )
+        if previous_test_runs:
+            raise ValueError(
+                "The LightGBM point-model test result is already finished. "
+                "Do not rerun or tune against the test split."
+            )
 
     archived = {
         name: client.download_artifacts(
@@ -110,24 +139,30 @@ def main():
     closed = closed_days(load_day_dates(), split)
 
     baseline_dir = REPO_ROOT / "reports" / "baselines"
-    baseline_path = baseline_dir / "per_series_valid.csv"
+    baseline_path = baseline_dir / f"per_series_{split_name}.csv"
     info_path = baseline_dir / "run_info.json"
 
     info = json.loads(info_path.read_text(encoding="utf-8"))
+    first_day, last_day = split.ranges[split_name]
+    closed_count = int(closed.loc[first_day:last_day].sum())
 
     if (
         info["horizon_days"] != split.horizon
         or info["n_series"] != len(wide)
-        or info["splits"]["valid"]["days"]
-        != list(split.ranges["valid"])
-        or info["splits"]["valid"]["windows"] != len(windows)
+        or info["splits"][split_name]["days"]
+        != list(split.ranges[split_name])
+        or info["splits"][split_name]["windows"] != len(windows)
+        or info["splits"][split_name]["closed_days_excluded"]
+        != closed_count
     ):
-        raise ValueError("Baseline evaluation settings differ")
+        raise ValueError(
+            f"Baseline {split_name} evaluation settings differ"
+        )
 
     baselines = pd.read_csv(baseline_path)
 
     if (
-        not baselines["split"].eq("valid").all()
+        not baselines["split"].eq(split_name).all()
         or not np.isfinite(
             baselines[METRICS].to_numpy()
         ).all()
@@ -135,7 +170,6 @@ def main():
         raise ValueError("Invalid baseline results")
 
     results = {}
-
     for name, part in baselines.groupby("method"):
         if (
             part["id"].duplicated().any()
@@ -150,23 +184,29 @@ def main():
     window_parts = []
     forecast_parts = []
     method = f"lightgbm_{params['n_estimators']}_refit"
+    stage = (
+        "validation_baseline_comparison"
+        if split_name == "valid"
+        else "lightgbm_point_test_backtest"
+    )
 
     with mlflow.start_run(
         experiment_id=experiment_id,
-        run_name="lightgbm-vs-baselines-valid",
+        run_name=f"lightgbm-vs-baselines-{split_name}",
         tags={
-            "stage": "validation_baseline_comparison",
+            "stage": stage,
             "selection_run_id": args.selection_run_id,
             "refit_policy": "expanding_window",
             "model_trained": "true",
-            "test_evaluated": "false",
+            "test_evaluated": str(split_name == "test").lower(),
         },
     ) as run:
         mlflow.log_params(params)
         mlflow.log_params({
-            "evaluation_split": "valid",
+            "evaluation_split": split_name,
             "horizon_days": split.horizon,
             "n_windows": len(windows),
+            "closed_days_excluded": closed_count,
         })
 
         for number, (first, last) in enumerate(
@@ -246,13 +286,13 @@ def main():
         output_dir.mkdir(parents=True, exist_ok=True)
 
         outputs = [
-            ("per_window_valid.csv", window_scores),
+            (f"per_window_{split_name}.csv", window_scores),
             (
-                "per_series_valid.csv",
+                f"per_series_{split_name}.csv",
                 per_series.rename_axis("id").reset_index(),
             ),
             (
-                "comparison_valid.csv",
+                f"comparison_{split_name}.csv",
                 comparison.rename_axis("method").reset_index(),
             ),
         ]
@@ -264,12 +304,15 @@ def main():
                 str(path), artifact_path="results"
             )
 
-        forecast_path = (
-            REPO_ROOT
-            / "data"
-            / "processed"
-            / "lightgbm_valid_all_windows.csv"
-        )
+        if split_name == "valid":
+            forecast_path = (
+                REPO_ROOT
+                / "data"
+                / "processed"
+                / "lightgbm_valid_all_windows.csv"
+            )
+        else:
+            forecast_path = output_dir / "forecasts_test.csv"
         forecasts_all.to_csv(forecast_path, index=False)
         mlflow.log_artifact(
             str(forecast_path),
@@ -298,8 +341,10 @@ def main():
 
         run_id = run.info.run_id
 
+    print("Evaluation split:", split_name)
     print("Windows:", len(windows))
     print("Forecast rows:", len(forecasts_all))
+    print("Closed days excluded from scoring:", closed_count)
     print("Methods:", len(comparison))
     print(comparison.round(6).to_string())
     print("Run ID:", run_id)
