@@ -1,0 +1,23 @@
+# Separate cumulative-demand forecast configuration for the q80 inventory trial.
+# q80 is evaluated beside the existing q50, q90 and q95 levels.
+[policy]
+lead_time_days = 3
+order_cover_days = 7
+quantile = 0.80
+
+[forecast]
+quantiles = [0.50, 0.80, 0.90, 0.95]
+origin_stride = 28
+
+[model]
+objective = "quantile"
+n_estimators = 500
+learning_rate = 0.05
+num_leaves = 31
+min_child_samples = 50
+random_state = 29
+n_jobs = 4
+verbosity = -1
+
+[mlflow]
+experiment_name = "q80-cumulative-demand-inventory-trial"

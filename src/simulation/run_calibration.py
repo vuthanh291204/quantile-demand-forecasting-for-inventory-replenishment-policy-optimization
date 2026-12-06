@@ -151,10 +151,43 @@ def summarize_selection(selected):
             "max_attained_fill_spread": float(gaps.max()) if len(gaps) else None}
 
 
-def run_calibration(config_path=DEFAULT_CONFIG):
+def summarize_quantile_levels(candidates, selected, target):
+    """Compare each quantile level after selecting its scale/cover on validation."""
+    quantile_candidates = candidates.loc[candidates["policy"].eq("quantile")].copy()
+    levels = sorted(quantile_candidates["quantile"].dropna().unique())
+    quantile_candidates["policy"] = quantile_candidates["quantile"].map(
+        lambda value: f"quantile_q{int(round(value * 100))}"
+    )
+    by_level = choose_candidates(quantile_candidates, target)
+    baselines = selected.loc[selected["policy"].isin(("fixed", "historical"))]
+    comparison = pd.concat((baselines, by_level), ignore_index=True)
+    status = comparison.pivot(index="id", columns="policy", values="status")
+    expected_policies = ["fixed", "historical", *[
+        f"quantile_q{int(round(value * 100))}" for value in levels
+    ]]
+    common_ids = status.index[status.reindex(columns=expected_policies).eq("selected").all(axis=1)]
+    rows = []
+    for policy, block in comparison.groupby("policy", sort=True):
+        common = block.loc[block["id"].isin(common_ids)]
+        demand = int(common["total_demand"].sum()) if len(common) else 0
+        rows.append({
+            "policy": policy,
+            "n_series": len(block),
+            "n_selected": int(block["status"].eq("selected").sum()),
+            "n_no_feasible": int(block["status"].eq("no_feasible_candidate").sum()),
+            "n_no_demand": int(block["status"].eq("no_demand").sum()),
+            "common_feasible_series": len(common_ids),
+            "common_macro_fill": float(common["unit_fill_rate"].mean()) if len(common) else None,
+            "common_pooled_fill": (float(common["total_fulfilled"].sum() / demand) if demand else None),
+            "common_total_cost": float(common["total_cost"].sum()) if len(common) else None,
+        })
+    return by_level, pd.DataFrame(rows)
+
+
+def run_calibration(config_path=DEFAULT_CONFIG, forecast_config_path=QUANTILE_CONFIG):
     cfg = load_calibration_config(config_path)
     split, feature_cfg = load_config(), load_feature_config()
-    forecast_cfg = load_quantile_config(QUANTILE_CONFIG)
+    forecast_cfg = load_quantile_config(forecast_config_path)
     costs, service = load_inventory_cost_config(), load_service_config()
     if not set(cfg.quantiles).issubset(forecast_cfg.quantiles):
         raise ValueError("All policy quantiles must be among the trained model levels")
@@ -166,7 +199,13 @@ def run_calibration(config_path=DEFAULT_CONFIG):
     data = prepare_calibration_data(long, split)
     protocol = {
         "calibration": asdict(cfg), "split": asdict(split), "costs": asdict(costs),
-        "service": asdict(service), "input_sha256": sha256_file(LONG_PATH),
+        "service": asdict(service), "forecast": asdict(forecast_cfg),
+        "calibration_config": str(Path(config_path)),
+        "forecast_config": str(Path(forecast_config_path)),
+        "selection_scope": "full_validation_development_screen_not_independent_holdout",
+        "quantile_level_rule": "per_level minimum cost meeting primary target over scale and cover grid",
+        "quantile_level_common_cohort": "selected at target by fixed, historical, and every configured quantile level",
+        "input_sha256": sha256_file(LONG_PATH),
         "selection_rule": "minimum cost feasible; ties lower fill, fewer orders, candidate id",
         "initial_orders": {}, "test_evaluated": False,
         "initial_rule": "ceil(train_mean_daily*(L+cover)+initial_k*train_std_L)",
@@ -192,6 +231,9 @@ def run_calibration(config_path=DEFAULT_CONFIG):
         selected = choose_candidates(candidates, service.primary_target)
         if len(selected) != len(data["ids"]) * 3:
             raise RuntimeError("Every series must retain all three policy results")
+        selected_by_quantile, quantile_summary = summarize_quantile_levels(
+            candidates, selected, service.primary_target,
+        )
         print("[4/4] Replaying selected traces with the original simulator and metrics", flush=True)
         ledgers, verified = replay_selected(
             selected, data, split, cfg, levels, actions, initial, costs, service.primary_target, forecasts,
@@ -199,6 +241,8 @@ def run_calibration(config_path=DEFAULT_CONFIG):
         diagnostics = cumulative_validation_diagnostics(forecasts, data, split, cfg.quantiles)
         candidates.to_csv(output / "candidates_valid.csv", index=False)
         selected.to_csv(output / "selected_valid.csv", index=False)
+        selected_by_quantile.to_csv(output / "selected_by_quantile_valid.csv", index=False)
+        quantile_summary.to_csv(output / "quantile_level_summary.csv", index=False)
         records.to_csv(output / "candidate_grid.csv", index=False)
         ledgers.to_parquet(output / "selected_daily.parquet", index=False)
         diagnostics.to_csv(output / "cumulative_forecast_diagnostics.csv", index=False)
@@ -206,6 +250,9 @@ def run_calibration(config_path=DEFAULT_CONFIG):
         info = {"status": "complete", "run_id": run.info.run_id, **summary,
                 "n_series": len(data["ids"]), "validation_days": split.valid_end - split.train_end,
                 "candidate_configurations": len(records), "candidate_series_runs": len(candidates),
+                "quantile_level_common_feasible_series": int(
+                    quantile_summary["common_feasible_series"].iloc[0]
+                ),
                 "canonical_traces_verified": verified, "primary_target": service.primary_target,
                 "forecast_run_id": cache_info["forecast_run_id"], "forecast_cache_key": cache_info["cache_key"],
                 "forecast_rows": len(forecasts), "test_evaluated": False}
@@ -217,14 +264,16 @@ def run_calibration(config_path=DEFAULT_CONFIG):
         mlflow.log_metrics({"series": len(data["ids"]), "candidate_series_runs": len(candidates),
                             "canonical_traces_verified": verified,
                             "common_feasible_series": summary["common_feasible_series"]})
-        for name in ("candidates_valid.csv", "selected_valid.csv", "candidate_grid.csv",
+        for name in ("candidates_valid.csv", "selected_valid.csv", "selected_by_quantile_valid.csv",
+                     "quantile_level_summary.csv", "candidate_grid.csv",
                      "selected_daily.parquet", "cumulative_forecast_diagnostics.csv"):
             mlflow.log_artifact(str(output / name))
         for name in ("src/simulation/run_calibration.py", "src/simulation/calibration.py",
                      "src/simulation/inventory.py", "src/simulation/metrics.py",
-                     "configs/inventory_calibration.toml", "configs/inventory_costs.toml",
-                     "configs/inventory_service.toml", "configs/inventory_quantile.toml"):
+                     "configs/inventory_costs.toml", "configs/inventory_service.toml"):
             mlflow.log_artifact(str(REPO_ROOT / name), artifact_path="snapshot")
+        for selected_config in (config_path, forecast_config_path):
+            mlflow.log_artifact(str(selected_config), artifact_path="snapshot/configs")
         run_id = run.info.run_id
     print(f"Run ID: {run_id}; status: {client.get_run(run_id).info.status}")
     print(f"Validation: {len(data['ids'])} series x {split.valid_end - split.train_end} days; target={service.primary_target:.2%}")
@@ -232,6 +281,17 @@ def run_calibration(config_path=DEFAULT_CONFIG):
     for family, values in summary["policies"].items():
         print(f"{family}: selected={values['n_selected']}, no feasible={values['n_no_feasible']}, "
               f"no demand={values['n_no_demand']}")
+    print("Per-level comparison on the same feasible SKU cohort:")
+    for row in quantile_summary.to_dict("records"):
+        macro = row["common_macro_fill"]
+        pooled = row["common_pooled_fill"]
+        total_cost = row["common_total_cost"]
+        macro_text = f"{macro:.4%}" if pd.notna(macro) else "n/a"
+        pooled_text = f"{pooled:.4%}" if pd.notna(pooled) else "n/a"
+        cost_text = f"{total_cost:.6f}" if pd.notna(total_cost) else "n/a"
+        print(f"{row['policy']}: selected={row['n_selected']}/{row['n_series']}; "
+              f"macro_fill={macro_text}, pooled_fill={pooled_text}, "
+              f"total_cost={cost_text}, common_skus={row['common_feasible_series']}")
     print(f"Canonical traces verified: {verified}; common feasible series: {summary['common_feasible_series']}")
     print("Comparison uses the same target; achieved fill rates may differ. Test evaluated: false")
     print(f"Output directory: {output}")
@@ -241,8 +301,9 @@ def run_calibration(config_path=DEFAULT_CONFIG):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
+    parser.add_argument("--forecast-config", type=Path, default=QUANTILE_CONFIG)
     args = parser.parse_args()
-    run_calibration(args.config)
+    run_calibration(args.config, args.forecast_config)
 
 
 if __name__ == "__main__":

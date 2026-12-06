@@ -1,0 +1,18 @@
+# Predeclared q80 inventory validation screen. Existing configurations/results remain intact.
+[experiment]
+lead_time_days = 3
+model_refit_days = 28
+
+[initialization]
+history_days = 56
+cover_days = 7
+safety_multiplier = 2.0
+
+[grid]
+# Keep the existing historical/fixed candidate grids unchanged.
+history_days = [28, 56, 112]
+safety_multipliers = [0.0, 1.0, 2.0, 4.0]
+order_cover_days = [1, 3, 7]
+# Compare q80 with existing q50/q90/q95 under the same scales and cover days.
+quantiles = [0.50, 0.80, 0.90, 0.95]
+forecast_scales = [0.50, 1.0, 1.5, 2.0]
