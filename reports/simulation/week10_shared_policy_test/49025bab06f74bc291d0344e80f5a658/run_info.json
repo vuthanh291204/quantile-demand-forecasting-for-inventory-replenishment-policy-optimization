@@ -1,0 +1,37 @@
+{
+  "run_id": "49025bab06f74bc291d0344e80f5a658",
+  "status": "FINISHED",
+  "stage": "sealed_week10_shared_policy_test",
+  "preflight_run_id": "49025bab06f74bc291d0344e80f5a658",
+  "git_commit": "2411526dc221b9c55e474281c83bdc840d0b1216",
+  "test_labels_loaded": true,
+  "test_label_load_started": true,
+  "test_evaluated": true,
+  "ready_for_test": true,
+  "selection_uses_test_results": false,
+  "test_window": [
+    1774,
+    1941
+  ],
+  "n_frozen_strategies": 6,
+  "n_frozen_paths": 1782,
+  "seal_sha256": "d23dcd593c63550a0a1000fcfc9770c3041777d7a7a77326566a0e99379c3b90",
+  "n_model_fits": 30,
+  "forecast_rows": 99792,
+  "n_series": 297,
+  "n_strategy_results": 1782,
+  "n_daily_rows": 299376,
+  "artifact_sha256": {
+    "daily_inventory.parquet": "5d0897ecbf92105ebea6205cdfe3ad4f5796a1c5b0fef84c8a95bff8298d6f2e",
+    "execution_seal.json": "d23dcd593c63550a0a1000fcfc9770c3041777d7a7a77326566a0e99379c3b90",
+    "forecast_manifest.json": "aa09dfd416d4c4b58a14b1f3b12cb71d3dc220b595eed5c3167e8e5d1c97c7fe",
+    "group_summary.csv": "aa61b8c3c686b805f8f955fe21a9334eb49e332782813c5ad82dfe61e68097dd",
+    "paired_bootstrap.csv": "1d37aa7a920be8de0acf05979089b4377e68d8b26bee9ab1ff9c2baeaf0986c1",
+    "path_outcomes_raw.csv": "0a9fdbf5c79d3f1c9ce887a557eb01e85a8c608a7a2f0e8480273386417b24e3",
+    "report.md": "e605d931bc115e5dd590bc8abc168641cf91bf35f9b0801da61680a61fde46d9",
+    "sku_results.csv": "58af33c484598865269d185b3baa0f643f1533b514d5bf1a43424d5bd3a9b356",
+    "strategy_summary.csv": "1576b54a21c44dfdbbf80b4811a2998450dac9dcdf5c68bc04e08aed7b03cfd3",
+    "forecast_fit/forecasts.parquet": "f376af4921a42703bce487a1368511e31afff2ec57e4d32a970bbee88bfc101e",
+    "forecast_fit/forecast_manifest.json": "aa09dfd416d4c4b58a14b1f3b12cb71d3dc220b595eed5c3167e8e5d1c97c7fe"
+  }
+}

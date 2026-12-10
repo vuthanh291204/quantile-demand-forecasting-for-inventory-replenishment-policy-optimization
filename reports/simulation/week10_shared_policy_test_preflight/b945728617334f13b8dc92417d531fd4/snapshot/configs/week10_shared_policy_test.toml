@@ -1,0 +1,37 @@
+# Frozen Week 10 policy candidates for one retrospective test evaluation.
+[sources]
+group_validation_run = "b09c77f436e94cdea1922cca24d2c145"
+frontier_validation_run = "81ab26892e4f4a198bed5eccd97f66f3"
+group_validation_config = "configs/inventory_group_service_validation.toml"
+forecast_config = "configs/inventory_group_service_validation_forecast.toml"
+feature_config = "configs/features.toml"
+split_config = "configs/split.toml"
+cost_config = "configs/inventory_costs.toml"
+
+[test]
+first_day = 1774
+last_day = 1941
+known_calendar_end = 1962
+lead_time_days = 3
+history_days = 56
+order_cover_days = 7
+forecast_scale = 1.0
+annual_holding_rate = 0.20
+fixed_order_cost_usd = 0.0
+target_fill_rate = 0.95
+refit_days = 28
+bootstrap_replicates = 10000
+bootstrap_seed = 29
+
+[reference]
+quantile = 0.42
+historical_safety_multiplier = 0.45
+
+[global]
+quantile = 0.50
+historical_safety_multiplier = 0.75
+
+[group]
+groups = ["low", "middle", "high"]
+quantiles = [0.70, 0.60, 0.40]
+historical_safety_multipliers = [0.75, 0.75, 0.50]
