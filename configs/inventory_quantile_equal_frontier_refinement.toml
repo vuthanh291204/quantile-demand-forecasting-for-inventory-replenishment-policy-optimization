@@ -1,0 +1,39 @@
+# New validation-only refinement around 95% pooled fill.
+# Each policy family has one shared scalar parameter across all SKUs.
+[experiment]
+lead_time_days = 3
+model_refit_days = 28
+
+[initialization]
+history_days = 56
+cover_days = 7
+safety_multiplier = 2.0
+
+[grid]
+history_days = [56]
+safety_multipliers = [0.0, 0.30, 0.35, 0.40, 0.45, 0.50]
+order_cover_days = [7]
+quantiles = [0.40, 0.41, 0.42, 0.43, 0.44, 0.45, 0.46, 0.47]
+forecast_scales = [1.0]
+
+[policy]
+lead_time_days = 3
+order_cover_days = 7
+quantile = 0.45
+
+[forecast]
+quantiles = [0.40, 0.41, 0.42, 0.43, 0.44, 0.45, 0.46, 0.47]
+origin_stride = 28
+
+[model]
+objective = "quantile"
+n_estimators = 500
+learning_rate = 0.05
+num_leaves = 31
+min_child_samples = 50
+random_state = 29
+n_jobs = 4
+verbosity = -1
+
+[mlflow]
+experiment_name = "week10-equal-flexibility-near95"

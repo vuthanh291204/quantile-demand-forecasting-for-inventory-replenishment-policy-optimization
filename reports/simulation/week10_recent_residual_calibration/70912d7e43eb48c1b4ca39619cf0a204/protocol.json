@@ -1,0 +1,52 @@
+{
+  "run_id": "70912d7e43eb48c1b4ca39619cf0a204",
+  "status": "complete",
+  "experiment": "rolling_empirical_quantile_of_matured_10_day_forecast_residuals",
+  "source_calibration_run_id": "e0793fa8350542bf97b95f09d884205c",
+  "selection_source_run_ids": [
+    "aeab8235151447f997ac1ccfc5247558",
+    "e0793fa8350542bf97b95f09d884205c"
+  ],
+  "source_run_was_validation_only": true,
+  "source_forecast_cache_key": "706f19443b39f19d862ea37fac5e7f149a80309d891edb50ee2a13db775b2ccc",
+  "segments_run_id": "94fc4902f68846639ae6daf34c1573bb",
+  "quantile_by_group": {
+    "low": 0.75,
+    "middle": 0.6,
+    "high": 0.6
+  },
+  "recent_window_days": [
+    28,
+    56,
+    84
+  ],
+  "minimum_residuals": 50,
+  "residual_rule": "actual 10-day demand minus same-q forecast; empirical q quantile with method=higher; clipped below at zero",
+  "causal_rule": "prior origins u with u+10 <= current origin t and u >= t-N+1",
+  "forecast_period_days": 10,
+  "reorder_point_period_days": 3,
+  "split": {
+    "train_end": 1605,
+    "valid_end": 1773
+  },
+  "validation_skus": 297,
+  "validation_days": 168,
+  "forecast_origins_scored_per_sku": 158,
+  "test_evaluated": false,
+  "selected_on_validation": "uncorrected",
+  "selection_constraints": {
+    "overall_pooled_fill_min": 0.96,
+    "overall_macro_fill_min": 0.96,
+    "group_pooled_fill_min": 0.95,
+    "group_macro_fill_min": 0.95
+  },
+  "input_day_filter": "d_1 through d_1773 only",
+  "source_protocol_selection_scope": "full_validation_development_screen_not_independent_holdout",
+  "cost_assumptions": {
+    "annual_holding_rate": 0.2,
+    "days_per_year": 365,
+    "fixed_order_cost_usd": 0.0,
+    "unit_value_proxy": "M5 sell_price at train_end"
+  },
+  "created_at_utc": "2026-12-06T15:21:19.896720+00:00"
+}

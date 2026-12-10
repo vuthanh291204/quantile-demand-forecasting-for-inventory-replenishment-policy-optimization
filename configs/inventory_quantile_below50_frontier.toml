@@ -1,0 +1,40 @@
+# Validation-only shared-q frontier extension below q50.
+# Keep the complete historical safety sweep so both frontiers are evaluated
+# in the same run, on the same validation cohort and under the same simulator.
+[experiment]
+lead_time_days = 3
+model_refit_days = 28
+
+[initialization]
+history_days = 56
+cover_days = 7
+safety_multiplier = 2.0
+
+[grid]
+history_days = [56]
+safety_multipliers = [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0]
+order_cover_days = [7]
+quantiles = [0.25, 0.30, 0.35, 0.40, 0.45, 0.48, 0.50]
+forecast_scales = [1.0]
+
+[policy]
+lead_time_days = 3
+order_cover_days = 7
+quantile = 0.50
+
+[forecast]
+quantiles = [0.25, 0.30, 0.35, 0.40, 0.45, 0.48, 0.50]
+origin_stride = 28
+
+[model]
+objective = "quantile"
+n_estimators = 500
+learning_rate = 0.05
+num_leaves = 31
+min_child_samples = 50
+random_state = 29
+n_jobs = 4
+verbosity = -1
+
+[mlflow]
+experiment_name = "week10-shared-q-below50-frontier"

@@ -1,0 +1,38 @@
+# Coarse lower-q validation sweep using the same horizons as the q80-q99 run.
+[experiment]
+lead_time_days = 3
+model_refit_days = 28
+
+[initialization]
+history_days = 56
+cover_days = 7
+safety_multiplier = 2.0
+
+[grid]
+history_days = [56]
+safety_multipliers = [0.0]
+order_cover_days = [7]
+quantiles = [0.50, 0.60, 0.70, 0.75, 0.79]
+forecast_scales = [1.0]
+
+[policy]
+lead_time_days = 3
+order_cover_days = 7
+quantile = 0.75
+
+[forecast]
+quantiles = [0.50, 0.60, 0.70, 0.75, 0.79]
+origin_stride = 28
+
+[model]
+objective = "quantile"
+n_estimators = 500
+learning_rate = 0.05
+num_leaves = 31
+min_child_samples = 50
+random_state = 29
+n_jobs = 4
+verbosity = -1
+
+[mlflow]
+experiment_name = "week10-global-group-q-low-range"

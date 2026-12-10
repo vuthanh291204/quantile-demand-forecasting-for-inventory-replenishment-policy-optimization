@@ -1,0 +1,104 @@
+{
+  "calibration": {
+    "lead_time_days": 3,
+    "model_refit_days": 28,
+    "initial_history_days": 56,
+    "initial_cover_days": 7,
+    "initial_safety_multiplier": 2.0,
+    "history_days": [
+      56
+    ],
+    "safety_multipliers": [
+      0.0,
+      0.5,
+      1.0,
+      1.5,
+      2.0,
+      2.5,
+      3.0,
+      3.5,
+      4.0,
+      4.5,
+      5.0,
+      5.5,
+      6.0,
+      6.5,
+      7.0,
+      7.5,
+      8.0
+    ],
+    "order_cover_days": [
+      7
+    ],
+    "quantiles": [
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.48,
+      0.5
+    ],
+    "forecast_scales": [
+      1.0
+    ]
+  },
+  "split": {
+    "first_day": 1,
+    "train_end": 1605,
+    "valid_end": 1773,
+    "last_day": 1941,
+    "horizon": 28,
+    "closed_month": 12,
+    "closed_day": 25
+  },
+  "costs": {
+    "holding": {
+      "annual_holding_rate": 0.2,
+      "days_per_year": 365
+    },
+    "fixed_order_cost": 0.0
+  },
+  "service": {
+    "metric": "unit_fill_rate",
+    "primary_target": 0.95,
+    "sensitivity_targets": [
+      0.9,
+      0.95,
+      0.98
+    ]
+  },
+  "forecast": {
+    "quantiles": [
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.48,
+      0.5
+    ],
+    "origin_stride": 28,
+    "model_params": {
+      "objective": "quantile",
+      "n_estimators": 500,
+      "learning_rate": 0.05,
+      "num_leaves": 31,
+      "min_child_samples": 50,
+      "random_state": 29,
+      "n_jobs": 4,
+      "verbosity": -1
+    },
+    "experiment_name": "week10-shared-q-below50-frontier"
+  },
+  "calibration_config": "configs\\inventory_quantile_below50_frontier.toml",
+  "forecast_config": "configs\\inventory_quantile_below50_forecast.toml",
+  "selection_scope": "full_validation_development_screen_not_independent_holdout",
+  "quantile_level_rule": "per_level minimum cost meeting primary target over scale and cover grid",
+  "quantile_level_common_cohort": "selected at target by fixed, historical, and every configured quantile level",
+  "input_sha256": "3324375dc69ef1594b6818adc18131190a84c9b493ce7ae531955c9536c571f3",
+  "selection_rule": "minimum cost feasible; ties lower fill, fewer orders, candidate id",
+  "initial_orders": {},
+  "test_evaluated": false,
+  "initial_rule": "ceil(train_mean_daily*(L+cover)+initial_k*train_std_L)"
+}

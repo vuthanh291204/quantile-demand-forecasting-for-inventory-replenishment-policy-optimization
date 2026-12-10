@@ -1,0 +1,56 @@
+{
+  "gate": "quantile_min_observed_cost_at_or_above_target <= historical_min_observed_cost_at_or_above_target",
+  "comparison_method": "observed",
+  "status": "PASS",
+  "interpolated_gate_status": "PASS",
+  "observed_min_cost_gate_status": "PASS",
+  "target_metric": "pooled_unit_fill_rate",
+  "target_fill_rate": 0.95,
+  "cost_at_target_method": "linear interpolation on each observed non-dominated cost/fill frontier",
+  "quantile_cost_at_target_usd": 972.0331527305933,
+  "historical_cost_at_target_usd": 986.9947411399716,
+  "quantile_macro_fill_at_target": 0.9150238571399,
+  "historical_macro_fill_at_target": 0.9319778480445917,
+  "quantile_bracket": {
+    "lower_candidate_id": "quantile_013",
+    "upper_candidate_id": "quantile_014",
+    "lower_fill_rate": 0.9456558231583412,
+    "upper_fill_rate": 0.9500291555492729,
+    "lower_cost_usd": 954.9641808219179,
+    "upper_cost_usd": 972.1477095890411,
+    "interpolation_weight": 0.9933333333333139
+  },
+  "historical_bracket": {
+    "lower_candidate_id": "historical_009",
+    "upper_candidate_id": "historical_010",
+    "lower_fill_rate": 0.9488894386231512,
+    "upper_fill_rate": 0.9532274309543584,
+    "lower_cost_usd": 984.0671287671233,
+    "upper_cost_usd": 995.5027506849316,
+    "interpolation_weight": 0.25600814663950633
+  },
+  "observed_min_cost_at_or_above_target": {
+    "historical": {
+      "candidate_id": "historical_010",
+      "pooled_fill_rate": 0.9532274309543584,
+      "macro_fill_rate": 0.9333285328222649,
+      "total_cost_usd": 995.5027506849316,
+      "mean_cost_usd": 3.351861113417278,
+      "quantile": null,
+      "safety_multiplier": 0.45
+    },
+    "quantile": {
+      "candidate_id": "quantile_014",
+      "pooled_fill_rate": 0.9500291555492729,
+      "macro_fill_rate": 0.9150683129990193,
+      "total_cost_usd": 972.1477095890411,
+      "mean_cost_usd": 3.273224611410913,
+      "quantile": 0.42,
+      "safety_multiplier": null
+    }
+  },
+  "n_skus": 297,
+  "source_calibration_run_id": "81ab26892e4f4a198bed5eccd97f66f3",
+  "test_evaluated": false,
+  "config_selection_split": "validation"
+}

@@ -1,0 +1,53 @@
+{
+  "gate": "quantile_cost_at_target <= historical_cost_at_target",
+  "status": "NOT_EVALUABLE",
+  "target_metric": "pooled_unit_fill_rate",
+  "target_fill_rate": 0.95,
+  "cost_at_target_method": "linear interpolation on each observed non-dominated cost/fill frontier",
+  "quantile_cost_at_target_usd": null,
+  "historical_cost_at_target_usd": 984.9346157048533,
+  "quantile_macro_fill_at_target": null,
+  "historical_macro_fill_at_target": 0.9291532317135747,
+  "quantile_bracket": {
+    "lower_candidate_id": null,
+    "upper_candidate_id": "quantile_034",
+    "lower_fill_rate": null,
+    "upper_fill_rate": 0.9824271553018925,
+    "lower_cost_usd": null,
+    "upper_cost_usd": 1379.488493150685,
+    "interpolation_weight": null
+  },
+  "historical_bracket": {
+    "lower_candidate_id": "historical_017",
+    "upper_candidate_id": "historical_018",
+    "lower_fill_rate": 0.9292050253564929,
+    "upper_fill_rate": 0.9547205484777269,
+    "lower_cost_usd": 900.3536876712329,
+    "upper_cost_usd": 1004.1348493150685,
+    "interpolation_weight": 0.8149930747922424
+  },
+  "observed_min_cost_at_or_above_target": {
+    "historical": {
+      "candidate_id": "historical_018",
+      "pooled_fill_rate": 0.9547205484777269,
+      "macro_fill_rate": 0.9347712682829363,
+      "total_cost_usd": 1004.1348493150685,
+      "mean_cost_usd": 3.3809254185692543,
+      "quantile": null,
+      "safety_multiplier": 0.5
+    },
+    "quantile": {
+      "candidate_id": "quantile_034",
+      "pooled_fill_rate": 0.9824271553018925,
+      "macro_fill_rate": 0.971182675448399,
+      "total_cost_usd": 1379.488493150685,
+      "mean_cost_usd": 4.644742401180757,
+      "quantile": 0.8,
+      "safety_multiplier": null
+    }
+  },
+  "n_skus": 297,
+  "source_calibration_run_id": "aeab8235151447f997ac1ccfc5247558",
+  "test_evaluated": false,
+  "config_selection_split": "validation"
+}

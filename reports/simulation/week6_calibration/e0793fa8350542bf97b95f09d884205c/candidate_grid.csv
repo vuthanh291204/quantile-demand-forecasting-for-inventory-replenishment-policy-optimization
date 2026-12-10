@@ -1,0 +1,8 @@
+candidate_id,policy,history_days,safety_multiplier,order_cover_days,quantile,forecast_scale
+fixed_000,fixed,56.0,0.0,7,,
+historical_001,historical,56.0,0.0,7,,
+quantile_002,quantile,,,7,0.5,1.0
+quantile_003,quantile,,,7,0.6,1.0
+quantile_004,quantile,,,7,0.7,1.0
+quantile_005,quantile,,,7,0.75,1.0
+quantile_006,quantile,,,7,0.79,1.0

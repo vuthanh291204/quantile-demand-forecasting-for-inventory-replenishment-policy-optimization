@@ -1,0 +1,3 @@
+scope,policy,status,candidate_id,quantile,safety_multiplier,n_skus,total_demand,total_fulfilled,macro_fill,total_cost_usd,n_orders,pooled_fill
+global,historical,selected,historical_016,,0.75,297,113186,109451,0.9466699961516784,1071.4465095890412,5056,0.9670012192320605
+global,quantile,selected,quantile_028,0.5,,297,113186,108701,0.9349464338593104,1059.503501369863,4687,0.9603749580336791

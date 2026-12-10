@@ -1,0 +1,21 @@
+# Validation-only experiment: rolling residual correction for the 10-day S forecast.
+[experiment]
+source_calibration_run_id = "e0793fa8350542bf97b95f09d884205c"
+selection_source_run_ids = [
+  "aeab8235151447f997ac1ccfc5247558",
+  "e0793fa8350542bf97b95f09d884205c",
+]
+segments_run_id = "94fc4902f68846639ae6daf34c1573bb"
+recent_window_days = [28, 56, 84]
+minimum_residuals = 50
+
+[experiment.quantile_by_group]
+low = 0.75
+middle = 0.60
+high = 0.60
+
+[selection]
+overall_pooled_fill_min = 0.96
+overall_macro_fill_min = 0.96
+group_pooled_fill_min = 0.95
+group_macro_fill_min = 0.95

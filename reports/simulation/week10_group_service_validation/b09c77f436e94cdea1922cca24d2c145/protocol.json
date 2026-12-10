@@ -1,0 +1,167 @@
+{
+  "source_calibration_run_id": "b09c77f436e94cdea1922cca24d2c145",
+  "source_forecast_run_id": "a62e9073067a4f78b0f6ea9000d3e9ab",
+  "selection_split": "validation_only",
+  "test_evaluated": false,
+  "primary_metric": "pooled_unit_fill_rate",
+  "secondary_metrics": [
+    "macro_unit_fill_rate",
+    "per_group_pooled_fill_rate",
+    "per_group_macro_fill_rate"
+  ],
+  "group_definition": "volume_group from frozen subset_ids.csv, assigned using train-only volume",
+  "tie_break": "minimum total holding cost; then lower fill above floor; then lower parameter; then candidate_id",
+  "selected_global": [
+    {
+      "scope": "global",
+      "policy": "historical",
+      "group": null,
+      "candidate_id": "historical_016",
+      "status": "selected",
+      "parameter": 0.75,
+      "pooled_fill": 0.9670012192320605,
+      "macro_fill": 0.9466699961516784,
+      "total_cost_usd": 1071.4465095890412,
+      "n_orders": 5056
+    },
+    {
+      "scope": "global",
+      "policy": "quantile",
+      "group": null,
+      "candidate_id": "quantile_028",
+      "status": "selected",
+      "parameter": 0.5,
+      "pooled_fill": 0.9603749580336791,
+      "macro_fill": 0.9349464338593104,
+      "total_cost_usd": 1059.503501369863,
+      "n_orders": 4687
+    }
+  ],
+  "selected_by_group": [
+    {
+      "scope": "group",
+      "policy": "historical",
+      "group": "low",
+      "candidate_id": "historical_016",
+      "status": "selected",
+      "parameter": 0.75,
+      "pooled_fill": 0.9555214723926381,
+      "macro_fill": 0.9435066446499316,
+      "total_cost_usd": 176.0972493150685,
+      "n_orders": 1481
+    },
+    {
+      "scope": "group",
+      "policy": "historical",
+      "group": "middle",
+      "candidate_id": "historical_016",
+      "status": "selected",
+      "parameter": 0.75,
+      "pooled_fill": 0.960620777027027,
+      "macro_fill": 0.9528255265357399,
+      "total_cost_usd": 257.5602684931507,
+      "n_orders": 1774
+    },
+    {
+      "scope": "group",
+      "policy": "historical",
+      "group": "high",
+      "candidate_id": "historical_015",
+      "status": "selected",
+      "parameter": 0.5,
+      "pooled_fill": 0.9569996991367539,
+      "macro_fill": 0.932842153721238,
+      "total_cost_usd": 601.4394465753425,
+      "n_orders": 1772
+    },
+    {
+      "scope": "group",
+      "policy": "quantile",
+      "group": "low",
+      "candidate_id": "quantile_032",
+      "status": "selected",
+      "parameter": 0.7,
+      "pooled_fill": 0.9599948875255624,
+      "macro_fill": 0.9558983792504683,
+      "total_cost_usd": 188.4204383561644,
+      "n_orders": 1269
+    },
+    {
+      "scope": "group",
+      "policy": "quantile",
+      "group": "middle",
+      "candidate_id": "quantile_030",
+      "status": "selected",
+      "parameter": 0.6,
+      "pooled_fill": 0.9558699324324325,
+      "macro_fill": 0.955914373455396,
+      "total_cost_usd": 261.2884876712329,
+      "n_orders": 1567
+    },
+    {
+      "scope": "group",
+      "policy": "quantile",
+      "group": "high",
+      "candidate_id": "quantile_026",
+      "status": "selected",
+      "parameter": 0.4,
+      "pooled_fill": 0.957092272443241,
+      "macro_fill": 0.930180085756939,
+      "total_cost_usd": 607.875298630137,
+      "n_orders": 1718
+    }
+  ],
+  "policy_summaries": [
+    {
+      "scope": "global",
+      "policy": "historical",
+      "status": "selected",
+      "service_floor": 0.955,
+      "n_skus": 297,
+      "total_demand": 113186,
+      "pooled_fill": 0.9670012192320605,
+      "macro_fill": 0.9466699961516784,
+      "total_cost_usd": 1071.4465095890412,
+      "n_orders": 5056
+    },
+    {
+      "scope": "group",
+      "policy": "historical",
+      "status": "selected",
+      "service_floor": 0.955,
+      "n_skus": 297,
+      "total_demand": 113186,
+      "pooled_fill": 0.9575035781810471,
+      "macro_fill": 0.9431954510707878,
+      "total_cost_usd": 1035.0969643835617,
+      "n_orders": 5027
+    },
+    {
+      "scope": "global",
+      "policy": "quantile",
+      "status": "selected",
+      "service_floor": 0.955,
+      "n_skus": 297,
+      "total_demand": 113186,
+      "pooled_fill": 0.9603749580336791,
+      "macro_fill": 0.9349464338593104,
+      "total_cost_usd": 1059.5035013698632,
+      "n_orders": 4687
+    },
+    {
+      "scope": "group",
+      "policy": "quantile",
+      "status": "selected",
+      "service_floor": 0.955,
+      "n_skus": 297,
+      "total_demand": 113186,
+      "pooled_fill": 0.9570883324792819,
+      "macro_fill": 0.9475078141109581,
+      "total_cost_usd": 1057.5842246575344,
+      "n_orders": 4554
+    }
+  ],
+  "service_floor": 0.955,
+  "global_selection_constraint": "overall pooled fill >= 95.5%",
+  "group_selection_constraint": "pooled fill >= 95.5% independently in low, middle, and high groups"
+}
