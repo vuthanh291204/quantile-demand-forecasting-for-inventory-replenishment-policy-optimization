@@ -1,0 +1,8 @@
+# Separate retrospective comparison; do not tune these settings on test.
+[baseline]
+history_days = 56
+quantile_method = "linear"
+
+[sources]
+validation_run_id = "6677b9628294457fb1a3df04056875d1"
+test_run_id = "6bb24de09d644f58bbaa63ab0a608ad2"

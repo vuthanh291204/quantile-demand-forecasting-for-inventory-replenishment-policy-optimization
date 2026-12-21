@@ -1,0 +1,35 @@
+{
+  "settings": {
+    "baseline": {
+      "history_days": 56,
+      "quantile_method": "linear"
+    },
+    "sources": {
+      "validation_run_id": "6677b9628294457fb1a3df04056875d1",
+      "test_run_id": "6bb24de09d644f58bbaa63ab0a608ad2"
+    }
+  },
+  "split": {
+    "first_day": 1,
+    "train_end": 1605,
+    "valid_end": 1773,
+    "last_day": 1941,
+    "horizon": 28,
+    "closed_month": 12,
+    "closed_day": 25
+  },
+  "quantiles": [
+    0.05,
+    0.5,
+    0.9,
+    0.95
+  ],
+  "history_window": "56 calendar days ending at origin; exclude closed days; keep zeros",
+  "forecast_update": "once per 28-day block; same quantiles at every horizon",
+  "aggregation": "mean windows within SKU then equal-weight mean/median across SKUs",
+  "primary_variant": "clipped; no rearrangement",
+  "mean_pinball_weights": "equal weight over q05,q50,q90,q95",
+  "volume_groups": "train-only mean since first sale; sort by mean/id; three equal groups",
+  "test_status": "previously viewed; additional retrospective comparison",
+  "parameter_search": false
+}

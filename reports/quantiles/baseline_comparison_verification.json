@@ -1,0 +1,51 @@
+{
+  "reviewed_on_local": "2026-12-22",
+  "status": "PASSED",
+  "scope": "daily_quantile_baseline_additional_retrospective_comparison",
+  "reference_run_id": "8463e48a1e1c43db8b8f4199b5998283",
+  "student_confirmation": "pending",
+  "source_files_sha256_verified": 19,
+  "output_artifacts_sha256_verified": 12,
+  "original_train_volume_groups_match": true,
+  "archived_lightgbm_summary_reproduced": {
+    "splits": ["valid", "test"],
+    "variants": ["raw", "clipped"],
+    "columns": ["mean", "median", "n_series_defined"],
+    "relative_tolerance": 1e-10,
+    "absolute_tolerance": 1e-12
+  },
+  "new_tests": {
+    "file": "tests/test_quantile_baseline_comparison.py",
+    "cases": 12,
+    "covered_by_full_suite": true,
+    "checks": [
+      "hand_computed_linear_quantiles_and_pinball",
+      "zeros_preserved_and_closed_days_excluded",
+      "fixed_recent_window_not_expanding_history",
+      "future_values_do_not_change_current_forecast",
+      "missing_or_invalid_past_rejected",
+      "zero_baseline_relative_change_stays_null",
+      "source_forecast_keys_and_cutoffs_checked",
+      "archived_summary_mismatch_rejected",
+      "new_uuid_outputs_reproduce_deterministic_csvs",
+      "previous_sources_and_runs_remain_unchanged",
+      "no_mlflow_run_created",
+      "failed_run_retains_failure_metadata"
+    ]
+  },
+  "full_suite": {
+    "command": "python -m pytest -q -p no:cacheprovider",
+    "passed": 846,
+    "warnings": 1,
+    "elapsed_seconds": 209.86,
+    "warning": "Existing MLflow/SQLAlchemy noload deprecation warning",
+    "cache_note": "Optional pytest cache disabled because its existing directory is not writable; no tests skipped"
+  },
+  "ruff": {
+    "command": "python -m ruff check src/evaluation/compare_quantile_baseline.py tests/test_quantile_baseline_comparison.py",
+    "status": "PASSED"
+  },
+  "training_performed_by_comparison": false,
+  "inventory_test_performed_by_comparison": false,
+  "historical_results_modified": false
+}

@@ -2226,3 +2226,40 @@ trạng thái kiểm tra ở [tài liệu tuần 5](week5_simulation.md).
   cáo/slide tuần 12 với kết quả và giới hạn đã được giữ nguyên.
 
 [Biên bản và các ảnh/JSON](week11_walkthrough.md#biên-bản-nghiệm-thu-ngày-30112026).
+
+## 73. Đối chứng bổ sung cho dự báo phân vị từng ngày (22/12/2026)
+
+- [Phạm vi theo yêu cầu sinh viên] Chỉ thêm baseline/báo cáo đối chiếu
+  dự báo ngày tuần 4; không thay mô hình, demo hoặc thí nghiệm tồn kho.
+- [Quy tắc chốt trước chạy] Phân vị thực nghiệm q05/q50/q90/q95 từ 56
+  ngày lịch kết thúc tại mốc, nội suy linear, giữ ngày bán 0 và loại
+  ngày đóng cửa. Giữ bốn giá trị suốt 28 ngày, cập nhật khi sang mốc
+  tiếp theo; không tìm cửa sổ tốt nhất theo test.
+- [Nguồn] Giữ dự báo LightGBM validation `6677b9628294457fb1a3df04056875d1`
+  và test `6bb24de09d644f58bbaa63ab0a608ad2`. Cùng 297 SKU/cửa sổ/scorer,
+  gộp trung bình cửa sổ trong SKU rồi trung bình đều qua SKU. Nhóm mức
+  bán chỉ từ train. Test đã xem: đối chiếu hồi cứu, không holdout mới.
+- [Kết quả cục bộ, chờ sinh viên] Run `8463e48a1e1c43db8b8f4199b5998283`
+  FINISHED; pinball trung bình bốn mức LightGBM thấp hơn baseline
+  4,9564% validation và 5,6807% test. Test q05 kém hơn 4,1045%, còn
+  q50/q90/q95 tốt hơn; không nhận mọi phân vị đều cải thiện. Khoảng
+  LightGBM rộng hơn, vẫn có crossing. Chưa kiểm định ý nghĩa thống kê.
+- [Tách biệt kết quả] Không fit, không tạo MLflow run; nguồn giữ nguyên
+  checksum, điểm LightGBM tính lại khớp summary gốc. CSV/report/protocol
+  và metadata lưu UUID riêng. Không thay báo cáo tuần 4 đã chốt hoặc
+  diễn giải pinball thành mức đáp ứng hàng/tiết kiệm chi phí.
+- [Trình tự] Kiểm tra cục bộ và gửi lệnh sinh viên chạy/xem; chờ output
+  và xác nhận trước khi commit tiếng Anh, chưa sang đầu mục khác.
+- [Kiểm tra cục bộ] 12 ca mới nằm trong toàn bộ 846 tests đạt (209,86
+  giây), một cảnh báo MLflow/SQLAlchemy cũ; Ruff đạt. Kiểm tra lại
+  19 checksum nguồn/12 artifact đầu ra và nhóm train khớp tuần 4.
+  Cache pytest tùy chọn bị tắt do quyền thư mục, không bỏ test.
+
+[Giao thức/lệnh chạy](daily_quantile_baseline.md),
+[kết quả đối chiếu](../reports/daily_quantile_baseline_results.md).
+
+- [Yêu cầu commit trực tiếp ngày 22/12/2026] Sau trao đổi kết quả,
+  sinh viên yêu cầu "commit đi bạn". Chốt phần đã kiểm tra cục bộ
+  để commit tiếng Anh theo yêu cầu mới; chưa nhận output sinh viên
+  chạy lại hoặc xác nhận đã xem report. Giữ nguyên bản ghi chạy và
+  kiểm tra ban đầu, không đổi chúng thành xác nhận sinh viên.

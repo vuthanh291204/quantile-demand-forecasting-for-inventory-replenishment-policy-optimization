@@ -156,6 +156,8 @@ và [bằng chứng container](reports/demo/week11_docker/student_runtime_confir
 
 ## Tài liệu chi tiết
 
+- [Đối chứng bổ sung cho dự báo ngày: phân vị thực nghiệm 56 ngày](docs/daily_quantile_baseline.md)
+  và [kết quả đối chiếu với baseline](reports/daily_quantile_baseline_results.md).
 - [Giả định và quyết định](docs/assumptions.md).
 - [Tiến độ kỹ thuật tuần 6](docs/week6_costs_and_policies.md).
 - [Báo cáo chi phí sơ bộ tuần 6](reports/week6_inventory_costs.md).
