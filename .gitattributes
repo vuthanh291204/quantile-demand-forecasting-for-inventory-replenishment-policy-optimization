@@ -24,5 +24,7 @@ reports/simulation/week10_freeze/** -text whitespace=cr-at-eol
 reports/simulation/week10_reproduction/** -text whitespace=cr-at-eol
 reports/simulation/week10_test_preflight/** -text whitespace=cr-at-eol
 reports/simulation/week10_test/** -text whitespace=cr-at-eol
+# Keep common-window forecast results and source snapshots byte-identical.
+reports/quantiles/common_window_validation/** -text whitespace=cr-at-eol
 # Preserve the original demo evidence and its SHA-256 across checkouts.
 reports/demo/week11_walkthrough/** -text whitespace=cr-at-eol

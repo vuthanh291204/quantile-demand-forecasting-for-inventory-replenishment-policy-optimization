@@ -1,0 +1,43 @@
+{
+  "reviewed_on_local": "2026-12-22",
+  "status": "PASSED",
+  "scope": "student rerun of the fixed common-window daily quantile validation experiment",
+  "reference_run_id": "fb9c314c9fd94e3f84d47b959b8faeb5",
+  "student_run_id": "be5cd61034aa471e9d4e498361681630",
+  "user_confirmation": "ổn rồi, phần này đáng đưa vào báo cáo chứ",
+  "student_output": "common_window_validation_student_output.txt",
+  "student_output_sha256": "082fa18d8ffb4dbfd77e36883d9708ac1e4c3f026cba769302421a12d004a17a",
+  "original_attachment_sha256": "e34aba108a90422e1cf751ef4d07e30dafbf63a886a73ec18df446da3aa0042f",
+  "text_normalization": "Text line endings normalized and trailing space on final shell prompt removed; command output and numbers unchanged",
+  "source_files_match_reference": 22,
+  "student_output_artifacts_verified": 32,
+  "byte_identical_artifacts": 30,
+  "different_artifacts": {
+    "model_manifest.csv": "Checkpoint paths contain the new run ID; all 24 model hashes match the reference",
+    "report.md": "Only elapsed runtime differs"
+  },
+  "checkpoints_reproduced": 24,
+  "student_checkpoint_files_verified": 24,
+  "student_mlflow_model_copies_verified": 24,
+  "validation_forecasts_and_score_tables_reproduced": true,
+  "n_series": 297,
+  "n_forecasts": 49896,
+  "n_model_fits": 24,
+  "experiment_elapsed_seconds": 62.18583619999117,
+  "test_labels_loaded": false,
+  "test_evaluated": false,
+  "new_tests": {
+    "passed": 11,
+    "warnings": 1,
+    "elapsed_seconds": 9.03
+  },
+  "full_suite": {
+    "passed": 857,
+    "warnings": 1,
+    "elapsed_seconds": 65.78,
+    "warning": "Existing MLflow/SQLAlchemy noload deprecation warning"
+  },
+  "report_view_separately_confirmed": false,
+  "historical_run_records_edited": false,
+  "demo_or_inventory_pipeline_updated": false
+}

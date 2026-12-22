@@ -1,0 +1,99 @@
+{
+  "settings": {
+    "window": {
+      "calendar_days": 1000,
+      "anchor_last_day": 1941
+    },
+    "sources": {
+      "validation_run_id": "6677b9628294457fb1a3df04056875d1",
+      "effective_config": "mlruns/artifacts/6677b9628294457fb1a3df04056875d1/artifacts/effective_config.json"
+    },
+    "tracking": {
+      "experiment_name": "daily-quantiles-common-window-1000-validation"
+    }
+  },
+  "source_config": {
+    "quantiles": {
+      "quantiles": [
+        0.05,
+        0.5,
+        0.9,
+        0.95
+      ],
+      "origin_stride": 28,
+      "model_params": {
+        "objective": "quantile",
+        "n_estimators": 500,
+        "learning_rate": 0.05,
+        "num_leaves": 31,
+        "min_child_samples": 50,
+        "random_state": 29,
+        "n_jobs": 4,
+        "verbosity": -1
+      },
+      "experiment_name": "week4-quantile-forecasting"
+    },
+    "split": {
+      "first_day": 1,
+      "train_end": 1605,
+      "valid_end": 1773,
+      "last_day": 1941,
+      "horizon": 28,
+      "closed_month": 12,
+      "closed_day": 25
+    },
+    "features": {
+      "lags": [
+        7,
+        14,
+        28
+      ],
+      "rolling_windows": [
+        7,
+        28
+      ],
+      "closed_month": 12,
+      "closed_day": 25
+    }
+  },
+  "common_first_day": 942,
+  "common_last_calendar_day": 1941,
+  "training_window": "expanding from common first day",
+  "warmup": "all lag/rolling history inside common window; retain leading zeros",
+  "comparison_methods": [
+    "empirical_56d",
+    "lightgbm_saved",
+    "lightgbm_common_window"
+  ],
+  "evaluation_split": "valid only; fixed source validation windows",
+  "aggregation": "mean windows within SKU then equal-weight SKU",
+  "model_features": [
+    "origin_sales",
+    "origin_sales_lag_7",
+    "origin_sales_lag_14",
+    "origin_sales_lag_28",
+    "origin_sales_roll_mean_7",
+    "origin_sales_roll_mean_28",
+    "origin_sell_price",
+    "item_id",
+    "dept_id",
+    "store_id",
+    "state_id",
+    "event_name_1",
+    "event_type_1",
+    "event_name_2",
+    "event_type_2",
+    "day_of_week",
+    "month",
+    "day_of_month",
+    "year",
+    "snap",
+    "has_event",
+    "is_closed",
+    "horizon"
+  ],
+  "baseline": "56 calendar days, linear empirical quantiles; unchanged rule",
+  "groups": "train-only groups from original full history; descriptive only",
+  "postprocessing": "clip negatives; no quantile rearrangement",
+  "test_labels_loaded": false
+}

@@ -1,0 +1,80 @@
+(.venv) PS D:\Documents\quantile-demand-forecasting-for-inventory-replenishment-policy-optimization>             ^C
+(.venv) PS D:\Documents\quantile-demand-forecasting-for-inventory-replenishment-policy-optimization> python -m src.evaluation.run_common_window_quantiles
+Validation 1/6: cutoff d_1605; common train 182952 rows; 616 labels/SKU; source 387856 rows
+Training q05: alpha=0.05; rows=182952
+Training q50: alpha=0.5; rows=182952
+Training q90: alpha=0.9; rows=182952
+Training q95: alpha=0.95; rows=182952
+Validation 2/6: cutoff d_1633; common train 191268 rows; 644 labels/SKU; source 396172 rows
+Training q05: alpha=0.05; rows=191268
+Training q50: alpha=0.5; rows=191268
+Training q90: alpha=0.9; rows=191268
+Training q95: alpha=0.95; rows=191268
+Validation 3/6: cutoff d_1661; common train 199584 rows; 672 labels/SKU; source 404488 rows
+Training q05: alpha=0.05; rows=199584
+Training q50: alpha=0.5; rows=199584
+Training q90: alpha=0.9; rows=199584
+Training q95: alpha=0.95; rows=199584
+Validation 4/6: cutoff d_1689; common train 207900 rows; 700 labels/SKU; source 412804 rows
+Training q05: alpha=0.05; rows=207900
+Training q50: alpha=0.5; rows=207900
+Training q90: alpha=0.9; rows=207900
+Training q95: alpha=0.95; rows=207900
+Validation 5/6: cutoff d_1717; common train 216216 rows; 728 labels/SKU; source 421120 rows
+Training q05: alpha=0.05; rows=216216
+Training q50: alpha=0.5; rows=216216
+Training q90: alpha=0.9; rows=216216
+Training q95: alpha=0.95; rows=216216
+Validation 6/6: cutoff d_1745; common train 224532 rows; 756 labels/SKU; source 429436 rows
+Training q05: alpha=0.05; rows=224532
+Training q50: alpha=0.5; rows=224532
+Training q90: alpha=0.9; rows=224532
+Training q95: alpha=0.95; rows=224532
+                       metric  reference_value  common_value  difference  relative_change_pct      reference
+                crossing_rate         0.047539      0.057439    0.009901            20.826307 lightgbm_saved
+          interval90_coverage         0.948693      0.945366   -0.003327            -0.350684 lightgbm_saved
+interval90_mean_width_ordered         6.048985      5.901876   -0.147109            -2.431954 lightgbm_saved
+            pinball_mean_four         0.392214      0.388573   -0.003640            -0.928189 lightgbm_saved
+                  pinball_q05         0.113422      0.113422    0.000000             0.000000 lightgbm_saved
+                  pinball_q50         0.704293      0.694915   -0.009378            -1.331531 lightgbm_saved
+                  pinball_q90         0.455200      0.448691   -0.006508            -1.429811 lightgbm_saved
+                  pinball_q95         0.295940      0.297264    0.001324             0.447536 lightgbm_saved
+                crossing_rate         0.000000      0.057439    0.057439                  NaN  empirical_56d
+          interval90_coverage         0.936227      0.945366    0.009139             0.976153  empirical_56d
+interval90_mean_width_ordered         5.111813      5.901876    0.790064            15.455651  empirical_56d
+            pinball_mean_four         0.412667      0.388573   -0.024094            -5.838622  empirical_56d
+                  pinball_q05         0.115688      0.113422   -0.002266            -1.958474  empirical_56d
+                  pinball_q50         0.755632      0.694915   -0.060717            -8.035268  empirical_56d
+                  pinball_q90         0.461175      0.448691   -0.012484            -2.707012  empirical_56d
+                  pinball_q95         0.318174      0.297264   -0.020909            -6.571713  empirical_56d
+Status: FINISHED; model fits: 24; test evaluated: False
+Report: D:\Documents\quantile-demand-forecasting-for-inventory-replenishment-policy-optimization\reports\quantiles\common_window_validation\be5cd61034aa471e9d4e498361681630\report.md
+(.venv) PS D:\Documents\quantile-demand-forecasting-for-inventory-replenishment-policy-optimization> python -m pytest tests/test_common_window_quantiles.py -q -p no:cacheprovider
+...........                                                                          [100%]
+==================================== warnings summary =====================================
+tests/test_common_window_quantiles.py::test_validation_runner_fits_separately_and_never_loads_test_labels
+  D:\Documents\quantile-demand-forecasting-for-inventory-replenishment-policy-optimization\.venv\Lib\site-packages\mlflow\store\tracking\sqlalchemy_store.py:327: SADeprecationWarning: The ``noload`` loader strategy is deprecated and will be removed in a future release.  This option produces incorrect results by returning ``None`` for related items. (deprecated since: 2.1)
+    sqlalchemy.orm.configure_mappers()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+11 passed, 1 warning in 9.03s
+(.venv) PS D:\Documents\quantile-demand-forecasting-for-inventory-replenishment-policy-optimization> python -m pytest -q -p no:cacheprovider
+.................................................................................... [  9%]
+.................................................................................... [ 19%]
+.................................................................................... [ 29%]
+.................................................................................... [ 39%]
+.................................................................................... [ 49%]
+.................................................................................... [ 58%]
+.................................................................................... [ 68%]
+.................................................................................... [ 78%]
+.................................................................................... [ 88%]
+.................................................................................... [ 98%]
+.................                                                                    [100%]
+==================================== warnings summary =====================================
+tests/test_common_window_quantiles.py::test_validation_runner_fits_separately_and_never_loads_test_labels
+  D:\Documents\quantile-demand-forecasting-for-inventory-replenishment-policy-optimization\.venv\Lib\site-packages\mlflow\store\tracking\sqlalchemy_store.py:327: SADeprecationWarning: The ``noload`` loader strategy is deprecated and will be removed in a future release.  This option produces incorrect results by returning ``None`` for related items. (deprecated since: 2.1)
+    sqlalchemy.orm.configure_mappers()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+857 passed, 1 warning in 65.78s (0:01:05)
+(.venv) PS D:\Documents\quantile-demand-forecasting-for-inventory-replenishment-policy-optimization>

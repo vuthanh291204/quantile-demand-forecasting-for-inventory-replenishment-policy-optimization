@@ -1,0 +1,7 @@
+window,origin_day,history_first_day,history_last_day,history_open_days,forecast_first_day,forecast_last_day,excluded_evaluation_days
+1,1605,1550,1605,56,1606,1633,0
+2,1633,1578,1633,56,1634,1661,0
+3,1661,1606,1661,56,1662,1689,0
+4,1689,1634,1689,56,1690,1717,0
+5,1717,1662,1717,56,1718,1745,0
+6,1745,1690,1745,56,1746,1773,0

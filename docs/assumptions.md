@@ -2263,3 +2263,43 @@ trạng thái kiểm tra ở [tài liệu tuần 5](week5_simulation.md).
   để commit tiếng Anh theo yêu cầu mới; chưa nhận output sinh viên
   chạy lại hoặc xác nhận đã xem report. Giữ nguyên bản ghi chạy và
   kiểm tra ban đầu, không đổi chúng thành xác nhận sinh viên.
+
+## 74. Validation dự báo ngày với lịch sử chung 1.000 ngày
+
+- [Phạm vi] Theo yêu cầu sinh viên, thử riêng cửa sổ d_942–d_1941,
+  chỉ huấn luyện/chấm validation d_1606–d_1773; không nạp doanh số/giá
+  test, không thay dữ liệu, mô hình, demo hoặc kết quả tồn kho gốc.
+- [Hoạt động trước cửa sổ] Ngày bán dương đầu tiên muộn nhất d_937.
+  Trước d_942 chỉ dùng để xác nhận SKU đã bắt đầu bán. Giữ ngày bán 0
+  trong cửa sổ và toàn bộ warm-up của đặc trưng nằm trong cửa sổ.
+- [Kiểm soát thí nghiệm] Giữ 23 đặc trưng, q05/q50/q90/q95, 500 cây,
+  seed 29, bốn luồng và lịch fit/stride 28 theo cấu hình hiệu lực nguồn.
+  Mọi SKU có cùng số origin/nhãn ở mỗi mốc; nhóm train chỉ để mô tả,
+  giữ theo bản gốc. Không tuning hoặc đổi nhãn sau xem kết quả.
+- [Kết quả cục bộ] Run `fb9c314c9fd94e3f84d47b959b8faeb5` FINISHED,
+  24 lần fit/297 SKU/49.896 dự báo validation. Pinball trung bình bốn
+  mức 0,388573, so gốc 0,392214 và baseline 56 ngày 0,412667: giảm
+  0,9282% và 5,8386%. q50/q90 cải thiện, q95 kém nhẹ, q05 bằng nhau;
+  crossing và số SKU coverage dưới 90% tăng. Chưa cải thiện toàn diện.
+- [Lịch sử dùng] Train danh nghĩa đầu có 664 ngày lịch, nhưng sau
+  warm-up/căn khối nhãn, mỗi SKU có 22 origin/616 nhãn, tổng 182.952
+  dòng. Đầu vào sớm nhất dùng d_961, nhãn bắt đầu d_990; không nói mọi
+  ngày danh nghĩa đều trở thành nhãn. Train mở rộng từ d_942 qua sáu mốc.
+- [Kiểm tra] 11 tests mới đạt; toàn repo 857 passed, một cảnh báo cũ
+  (114,81 giây); Ruff đạt. 22 nguồn/32 artifact/24 checkpoint và bản
+  sao MLflow khớp checksum; summary gốc raw/clipped tái tạo đúng.
+- [Giới hạn và trình tự] Validation phát triển đã xem, chưa kiểm định
+  ý nghĩa thống kê; cắt lịch sử và cân bằng số mẫu diễn ra đồng thời.
+  Không sửa giới hạn chọn tập con cũ. Chờ sinh viên chạy/xem/xác nhận
+  trước commit tiếng Anh; chưa tích hợp bản thử vào sản phẩm.
+
+[Giao thức và lệnh chạy](common_window_quantile_validation.md),
+[kết quả](../reports/common_window_quantile_validation_results.md).
+
+- [Sinh viên xác nhận output] Run `be5cd61034aa471e9d4e498361681630`
+  FINISHED, 22 nguồn khớp; 30/32 artifact giống byte bản tham chiếu,
+  hai khác biệt do đường dẫn run và thời gian báo cáo. 24 mô hình
+  giống hash, dự báo và bảng điểm tái tạo đúng. 11 tests mới/857 tests
+  toàn repo đạt (9,03/65,78 giây), một cảnh báo cũ. Chốt đầu mục để
+  commit tiếng Anh theo quy trình. Chưa có xác nhận riêng đã mở report;
+  không suy ra kiểm chứng độc lập hoặc hiệu quả đặt hàng từ lần chạy lại.

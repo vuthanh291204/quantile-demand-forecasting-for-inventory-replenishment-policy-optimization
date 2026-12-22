@@ -1,0 +1,11 @@
+# Fixed validation ablation: equal active-history window, no parameter search.
+[window]
+calendar_days = 1000
+anchor_last_day = 1941
+
+[sources]
+validation_run_id = "6677b9628294457fb1a3df04056875d1"
+effective_config = "mlruns/artifacts/6677b9628294457fb1a3df04056875d1/artifacts/effective_config.json"
+
+[tracking]
+experiment_name = "daily-quantiles-common-window-1000-validation"

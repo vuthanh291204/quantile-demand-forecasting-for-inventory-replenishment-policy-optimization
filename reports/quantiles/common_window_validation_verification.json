@@ -1,0 +1,63 @@
+{
+  "status": "PASSED",
+  "scope": "common active-history window daily quantile validation experiment",
+  "reference_run_id": "fb9c314c9fd94e3f84d47b959b8faeb5",
+  "source_validation_run_id": "6677b9628294457fb1a3df04056875d1",
+  "student_confirmation": "pending",
+  "source_files_sha256_verified": 22,
+  "output_artifacts_sha256_verified": 32,
+  "checkpoint_files_sha256_verified": 24,
+  "mlflow_model_copies_sha256_verified": 24,
+  "original_training_volume_groups_match": true,
+  "archived_raw_and_clipped_lightgbm_summary_reproduced": true,
+  "source_environment_versions_match": ["python", "lightgbm", "numpy", "pandas"],
+  "common_first_day": 942,
+  "latest_first_positive_sale_day": 937,
+  "first_fit": {
+    "cutoff": 1605,
+    "nominal_history_days": 664,
+    "earliest_used_feature_day": 961,
+    "training_origin_first": 989,
+    "training_label_first": 990,
+    "origins_per_sku": 22,
+    "labels_per_sku": 616,
+    "total_train_rows": 182952,
+    "original_train_rows": 387856
+  },
+  "validation_observations": 49896,
+  "model_fits": 24,
+  "test_labels_loaded": false,
+  "test_evaluated": false,
+  "parameter_search": false,
+  "comparison_image_visually_reviewed": true,
+  "comparison_image": "common_window_validation/fb9c314c9fd94e3f84d47b959b8faeb5/comparison.png",
+  "new_tests": {
+    "file": "tests/test_common_window_quantiles.py",
+    "passed": 11,
+    "elapsed_seconds": 29.43,
+    "checks": [
+      "leading_zero_sales_days_preserved_for_known_active_skus",
+      "same_origin_and_horizon_counts_per_sku",
+      "pre_window_values_only_used_for_activity_audit",
+      "lag_and_rolling_features_match_original_at_same_eligible_origins",
+      "closed_days_excluded_from_origin_mean",
+      "future_sales_and_prices_leave_current_features_unchanged",
+      "training_labels_do_not_enter_earlier_origin_features",
+      "incomplete_or_ineligible_cohorts_rejected",
+      "validation_reader_excludes_poisoned_test_sales_prices",
+      "new_models_and_outputs_do_not_modify_original_inputs",
+      "output_and_model_checksums_match_manifests"
+    ]
+  },
+  "full_suite": {
+    "command": "python -m pytest -q -p no:cacheprovider",
+    "passed": 857,
+    "warnings": 1,
+    "elapsed_seconds": 114.81,
+    "warning": "Existing MLflow/SQLAlchemy noload deprecation warning"
+  },
+  "ruff": "PASSED",
+  "historical_model_or_forecast_replaced": false,
+  "demo_changed": false,
+  "inventory_pipeline_changed": false
+}
