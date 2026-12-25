@@ -54,6 +54,10 @@ Trên 6 đợt validation, LightGBM dự báo theo mức bán gần đây đạt
 
 Pinball loss trung bình của bốn phân vị giảm từ **0,3886** xuống **0,3857**. Các cấu hình này mới được đánh giá ở bước dự báo. Xem [phương pháp, bảng so sánh và giới hạn khi dùng cho đặt hàng](reports/daily_validation_results.md).
 
+[Danh sách đặc trưng theo đầu ra](docs/daily_forecast_inputs.md) giải thích 13 cột của dự báo điểm, 23 cột của Q05 và Q50, cùng 36 cột của Q90 và Q95.
+
+Trong [thử nghiệm trọng số E5–E7](reports/weighted_quantile_validation_results.md), E5 giảm thêm 0,089% pinball loss và tốt hơn ở 3 trong 6 đợt. E7 có lợi ở nhóm bán thấp nhưng làm tăng sai số toàn tập.
+
 ### Dự báo phân vị từng ngày trên cách chia gốc
 
 So với baseline phân vị thực nghiệm 56 ngày, LightGBM có pinball loss trung bình bốn mức q05/q50/q90/q95 thấp hơn trên cả hai tập:
