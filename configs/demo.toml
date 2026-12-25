@@ -1,4 +1,22 @@
-# Local, offline week 8 demo. References are pinned, never 'latest'.
-[sources]
-planning_config = "configs/inventory_planning.toml"
-comparison = "reports/simulation/week8_comparison/daceb4362aa04535ac455b88df36a966"
+# Inventory settings are frozen before the displayed 84-day period.
+[demo]
+series_id = "FOODS_1_190_CA_3_evaluation"
+on_hand = 9
+pending_units = 4
+origins = [1689, 1717, 1745]
+calibration_floor = 0.955
+
+[files]
+point = "reports/daily_validation/f2a4b6cabb564abda5ebfee262e953cb/rates.parquet"
+e5 = "reports/quantiles/weighted_validation/60927012ef3c48868659e0a59d0e3e0d/E5.parquet"
+inputs = "reports/simulation/daily_policies/720b52d9631245bdb4e84d9838e06f90/components.parquet"
+validation = "reports/simulation/daily_policies/720b52d9631245bdb4e84d9838e06f90/later_comparison.csv"
+gru = "reports/demo/forecast_bundles/9c94cca2343a4e209d031079f5c34766/gru_quantile.parquet"
+
+[sha256]
+point = "f77b9761eff7be82a049b42145365fe2585c5a1006e04c78ada6875165a3671a"
+e5 = "e5b097f92322cbef68f7c05676273e368d40df25dbd804854e59741f27ab3173"
+inputs = "0984190b83ea6a8904e286fe78e5906b06baec7a2443e3bdd303effdf9b865e9"
+validation = "f46f18b1e208eead7277c87c2fdad8ac9d0849b88ec03a16a5a16ff4367f2f4f"
+gru = "b9112715209760bd129d1b8318f910d42bdf1eaac908e526374bce44a0db4f2a"
+history = "3324375dc69ef1594b6818adc18131190a84c9b493ce7ae531955c9536c571f3"

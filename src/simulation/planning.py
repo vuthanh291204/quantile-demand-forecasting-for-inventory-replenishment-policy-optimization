@@ -195,7 +195,7 @@ class PlanningReplay:
 
 
 def simulate_plan(planner, observations, *, on_hand, pending_orders=(), simulation_days,
-                  unit_value, cost_config, target_fill_rate):
+                  unit_value, cost_config, target_fill_rate, policies=POLICIES):
     """Place the origin order once; replay t+1..end with common starting state.
 
     Daily metrics cover t+1..end. The order fee for t is shown separately and
@@ -217,7 +217,7 @@ def simulate_plan(planner, observations, *, on_hand, pending_orders=(), simulati
     closed = [planner.is_closed(day) for day in future["day"]]
     demand = [0 if shut else value for value, shut in zip(sales, closed, strict=True)]
     ledgers, decisions, summaries, pipelines = [], [], [], {}
-    for policy in POLICIES:
+    for policy in policies:
         initial = planner.recommend(policy, on_hand=on_hand, pending_orders=pending)
         decisions.append(initial)
         pipeline = dict(pending)

@@ -8,8 +8,9 @@ from plotly.subplots import make_subplots
 def _style(figure, *, height):
     figure.update_layout(template="plotly_white", height=height, margin={"l": 10, "r": 15, "t": 15, "b": 10},
                          font={"family": "Arial", "color": "#17243b"},
-                         legend={"orientation": "h", "y": 1.14, "x": 0}, hovermode="x unified")
-    figure.update_xaxes(showgrid=False, title_text="Ngày")
+                         legend={"orientation": "h", "y": 1.04, "yanchor": "bottom", "x": 0},
+                         hovermode="x unified")
+    figure.update_xaxes(showgrid=False, tickformat="%d/%m", hoverformat="%d/%m/%Y")
     return figure
 
 
@@ -28,8 +29,15 @@ def forecast_chart(frame):
         figure.add_trace(go.Scatter(x=frame.date, y=frame[name], name=name,
                                    mode="lines", line={"color": color, "width": width}))
     crossing = (np.diff(frame[["q05", "q50", "q90", "q95"]].to_numpy(), axis=1) < 0).any(axis=1)
+    if "block_rate" in frame:
+        figure.add_trace(go.Scatter(x=frame.date, y=frame.block_rate, name="Dự báo điểm",
+                                    mode="lines+markers", line={"color": "#b45309", "width": 2.5},
+                                    marker={"size": 5}))
+        figure.add_vline(x=frame.date.iloc[2], line_dash="dot", line_color="#64748b")
+        figure.add_vline(x=frame.date.iloc[9], line_dash="dot", line_color="#64748b")
+    figure.update_traces(hovertemplate="%{fullData.name} · %{y:.2f}<extra></extra>", selector={"showlegend": None})
     figure.update_yaxes(title_text="Nhu cầu dự báo (đv/ngày)", rangemode="tozero")
-    return _style(figure, height=300), int(crossing.sum())
+    return _style(figure, height=340), int(crossing.sum())
 
 
 def replay_chart(daily):

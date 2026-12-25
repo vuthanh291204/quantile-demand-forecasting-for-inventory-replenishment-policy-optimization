@@ -1,4 +1,4 @@
-"""Real prepared-source integration and UI regressions for the week 8 demo."""
+"""Real prepared-source integration and UI regressions for the P3a demo."""
 
 import json
 from dataclasses import replace
@@ -12,18 +12,16 @@ from streamlit.testing.v1 import AppTest
 from app.charts import forecast_chart
 from app.service import (
     evaluate_request,
-    load_comparison,
     load_sources,
     pending_from_editor,
     plan_payload,
-    review_replay,
     source_fingerprint,
     summary_table,
 )
 from src.data.split import REPO_ROOT
 
 DAY_ONE = "2011-01-29"
-DEFAULT_ID = "FOODS_2_148_WI_1_evaluation"
+DEFAULT_ID = "FOODS_1_190_CA_3_evaluation"
 
 
 @pytest.fixture(scope="module")
@@ -32,34 +30,50 @@ def sources():
 
 
 def request(sources, **changes):
-    values = {"series_id": DEFAULT_ID, "origin_day": 1633, "on_hand": 5, "pending_orders": {1635: 4},
-              "order_cover_days": 7, "quantile": .95, "simulation_days": 28}
+    values = {"series_id": DEFAULT_ID, "origin_day": 1689, "on_hand": 9, "pending_orders": {1691: 4},
+              "simulation_days": 28}
     return evaluate_request(sources, **(values | changes))
 
 
 def make_app():
-    return AppTest.from_file(REPO_ROOT / "app" / "streamlit_app.py", default_timeout=30).run()
+    return AppTest.from_file(REPO_ROOT / "app" / "streamlit_app.py", default_timeout=60).run()
 
 
-def submit(a):
-    a.button[0].click().run()
+def open_tab(a, index):
+    a.session_state["view"] = a.tabs[index].label
+    a.run()
     assert not a.exception
-    return a
 
 
-def test_prepared_request_reproduces_confirmed_planning(sources):
+def test_prepared_request_reproduces_orders_and_replay(sources):
     result = request(sources)
-    assert [d["order_quantity"] for d in result["initial"]] == [0, 0, 15]
-    assert result["initial"][2]["arrival_day"] == 1636
-    assert [s["total_demand"] for s in result["replay"].summaries] == [21] * 3
+    decisions = result["initial"]
+    assert [d["policy"] for d in decisions] == ["P3a", "P1", "H"]
+    assert [d["k"] for d in decisions] == [.11, .17, .46]
+    assert [d["reorder_point"] for d in decisions] == [13, 12, 16]
+    assert [d["order_quantity"] for d in decisions] == [26, 0, 32]
+    assert decisions[0]["arrival_day"] == 1692
+    assert decisions[0]["safety_stock"] == pytest.approx(1.12585263)
+    assert decisions[1]["risk"] == decisions[2]["risk"]
+    assert decisions[0]["lead_demand"] == decisions[1]["lead_demand"]
+    assert [s["total_demand"] for s in result["replay"].summaries] == [107] * 3
+    assert [s["total_fulfilled"] for s in result["replay"].summaries] == [105, 105, 107]
     assert [s["decision_and_future_total_cost"] for s in result["replay"].summaries] == pytest.approx(
-        [.31866301369863015, .2848876712328767, .599145205479452])
+        [.235200, .223923, .300175], abs=1.e-6)
     assert len(result["replay"].daily) == 84
+
+
+def test_e5_only_affects_primary_decision(sources):
+    inputs = sources.inputs.copy()
+    inputs.loc[(DEFAULT_ID, 1689), "e5_spread"] = 0.
+    decisions = request(replace(sources, inputs=inputs))["initial"]
+    assert decisions[0]["order_quantity"] == 0
+    assert decisions[1:] == request(sources)["initial"][1:]
 
 
 def test_future_labels_never_change_initial_order(sources):
     altered = sources.history.copy()
-    altered.loc[altered.d.str.slice(2).astype(int).gt(1633), "sales"] = 0
+    altered.loc[altered.d.str.slice(2).astype(int).gt(1689), "sales"] = 0
     result = request(replace(sources, history=altered))
     assert result["initial"] == request(sources)["initial"]
     assert all(s["status"] == "no_demand" for s in result["replay"].summaries)
@@ -74,7 +88,7 @@ def test_no_test_labels_or_eda_groups_enter_sources(sources):
 
 
 @pytest.mark.parametrize("changes", [{"origin_day": 1634}, {"origin_day": 1774},
-                                    {"order_cover_days": 2}, {"quantile": .8},
+                                    {"series_id": "absent"}, {"pending_orders": {1688: 4}},
                                     {"on_hand": -1}, {"on_hand": 1.5},
                                     {"origin_day": 1745, "simulation_days": 29}])
 def test_backend_rejects_out_of_scope_requests(sources, changes):
@@ -83,25 +97,25 @@ def test_backend_rejects_out_of_scope_requests(sources, changes):
 
 
 def test_editor_aggregates_and_preserves_orders_beyond_replay(sources):
-    origin_date = sources.calendar_date(1633)
-    frame = pd.DataFrame({"arrival_date": [sources.calendar_date(1635), sources.calendar_date(1635),
-                                          sources.calendar_date(1700), None],
+    origin_date = sources.calendar_date(1689)
+    frame = pd.DataFrame({"arrival_date": [sources.calendar_date(1691), sources.calendar_date(1691),
+                                          sources.calendar_date(1750), None],
                           "quantity": [2., 3., 7., np.nan]})
-    pending = pending_from_editor(frame, origin_day=1633, day_one=DAY_ONE)
-    assert pending == {1635: 5, 1700: 7}
+    pending = pending_from_editor(frame, origin_day=1689, day_one=DAY_ONE)
+    assert pending == {1691: 5, 1750: 7}
     assert origin_date < frame.arrival_date[0]
     result = request(sources, pending_orders=pending)
-    assert all(p[1700] == 7 for p in result["replay"].pending_orders.values())
+    assert all(p[1750] == 7 for p in result["replay"].pending_orders.values())
 
 
-@pytest.mark.parametrize("arrival,quantity", [(date(2015, 7, 20), -1), (date(2015, 7, 20), 1.5),
-                                             (None, 2), (date(2015, 7, 20), None),
+@pytest.mark.parametrize("arrival,quantity", [(date(2015, 9, 20), -1), (date(2015, 9, 20), 1.5),
+                                             (None, 2), (date(2015, 9, 20), None),
                                              ("2015-07-20", 2), (date(2011, 1, 29), 2),
-                                             (date(2015, 7, 20), True)])
+                                             (date(2015, 9, 20), True)])
 def test_editor_rejects_invalid_or_partial_rows(arrival, quantity):
     frame = pd.DataFrame({"arrival_date": [arrival], "quantity": [quantity]})
     with pytest.raises(ValueError):
-        pending_from_editor(frame, origin_day=1633, day_one=DAY_ONE)
+        pending_from_editor(frame, origin_day=1689, day_one=DAY_ONE)
 
 
 def test_forecast_crossing_is_visible_and_values_are_preserved():
@@ -115,61 +129,65 @@ def test_forecast_crossing_is_visible_and_values_are_preserved():
     pd.testing.assert_frame_equal(before, daily)
 
 
-def test_saved_comparison_retains_confirmed_cohort():
-    _, costs, _ = load_comparison()
-    exact = costs.loc[costs.population.eq("exact")]
-    assert exact.n_series.tolist() == [264] * 3
-    assert exact.macro_unit_fill_rate.tolist() == pytest.approx([.9778336315442793] * 3)
+def test_saved_comparison_and_validation_boundary(sources):
+    assert sources.origins == [1689, 1717, 1745]
+    assert sources.comparison.method.tolist() == ["P3a", "P1", "H"]
+    assert sources.comparison.meets_95.tolist() == [True, False, True]
+    assert sources.comparison.lost_units.tolist() == [2783, 2994, 2697]
+    assert sources.comparison.early_floor.eq(.955).all()
+    assert any(p.endswith("components.parquet") for p, _, _ in source_fingerprint())
+    assert request(sources, origin_day=1745, pending_orders={})["replay"].daily.day.max() == 1773
 
 
-def test_fingerprint_covers_prepared_sources():
-    fingerprint = source_fingerprint()
-    assert any(path.endswith("cumulative.parquet") for path, _, _ in fingerprint)
-    assert any(path.endswith("subset_long.parquet") for path, _, _ in fingerprint)
-
-
-def test_default_ui_and_policy_switch_keep_submitted_input():
+def test_default_ui_and_policy_switch_preserve_primary():
     a = make_app()
     assert not a.exception
-    assert not a.metric
-    submit(a)
-    assert [m.value for m in a.metric] == ["0", "0", "15"]
-    a.radio(key="result_policy").set_value("quantile").run()
+    assert [m.value for m in a.metric] == ["26 đơn vị", "13", "13", "39"]
+    a.toggle(key="gru").set_value(True).run()
+    assert a.metric[0].value == "26 đơn vị"
+    open_tab(a, 1)
+    assert len(a.get("download_button")) == 2
+    assert a.session_state["result_policy"] == "P3a"
+    a.button_group(key="result_policy").set_value("P1").run()
     assert not a.exception
-    assert a.session_state["demo_result"]["request"]["on_hand"] == 5
-    a.radio(key="display_model").set_value("gru_quantile").run()
-    assert [m.value for m in a.metric] == ["0", "0", "15"]
-    assert a.session_state["demo_result"]["initial"][2]["forecast_model"] == "lightgbm_quantile"
+    assert a.metric[0].value == "26 đơn vị"
+    assert a.session_state["result_policy"] == "P1"
+    open_tab(a, 2)
+    table = next(e.value for e in a.dataframe if "Đạt 95%" in e.value)
+    assert table["Đạt 95%"].tolist() == ["Đạt", "Chưa đạt", "Đạt"]
+    assert len(a.get("download_button")) == 1
 
 
-def test_origin_and_store_changes_clear_previous_results():
-    a = submit(make_app())
-    a.selectbox(key="origin").set_value(1661).run()
-    assert not a.exception and not a.metric
-    submit(a)
-    a.selectbox(key="store").set_value("CA_3").run()
-    assert not a.exception and not a.metric
+def test_inputs_recompute_immediately():
+    a = make_app()
+    a.number_input(key="stock").set_value(60).run()
+    assert a.metric[0].value == "0 đơn vị"
+    a.selectbox(key="origin").set_value(1717).run()
+    a.selectbox(key="store").set_value("TX_2").run()
+    assert not a.exception and not a.error
+    assert a.metric[1].value == "64"
+    assert a.selectbox(key="series_TX_2").value.endswith("TX_2_evaluation")
 
 
 def test_invalid_editor_input_clears_old_result():
-    a = submit(make_app())
-    a.session_state["pending_FOODS_2_148_WI_1_evaluation_1633"] = {
+    a = make_app()
+    a.session_state[f"pending_{DEFAULT_ID}_1689"] = {
         "edited_rows": {0: {"quantity": 1.5}}, "added_rows": [], "deleted_rows": []}
-    submit(a)
+    a.run()
     assert a.error and "số nguyên" in a.error[0].value
     assert not a.metric
 
 
 def test_no_demand_and_unmet_target_ui_are_explicit():
     a = make_app()
-    a.selectbox(key="series_WI_1").set_value("FOODS_1_105_WI_1_evaluation").run()
-    submit(a)
+    a.selectbox(key="store").set_value("TX_2").run()
+    a.selectbox(key="series_TX_2").set_value("FOODS_2_177_TX_2_evaluation").run()
+    open_tab(a, 1)
     assert any("không xác định" in element.value for element in a.info)
     a.selectbox(key="store").set_value("CA_3").run()
-    a.selectbox(key="series_CA_3").set_value("FOODS_3_090_CA_3_evaluation").run()
+    a.selectbox(key="series_CA_3").set_value("FOODS_1_106_CA_3_evaluation").run()
     a.number_input(key="stock").set_value(0)
-    a.slider(key="simulation_days").set_value(1)
-    submit(a)
+    a.slider(key="simulation_days").set_value(1).run()
     assert any("chưa đạt mục tiêu" in element.value for element in a.warning)
 
 
@@ -182,59 +200,19 @@ def test_missing_source_shows_error_instead_of_training(monkeypatch):
     monkeypatch.setattr(app.service, "source_fingerprint", missing)
     a = make_app()
     assert not a.exception
-    assert "không tự huấn luyện" in a.error[0].value
+    assert "Không nạp được" in a.error[0].value
     assert not a.button
 
 
-@pytest.mark.parametrize("demand,fulfilled,status,comparison", [
-    (10, [10, 10, 10], "target_met", "same_fulfilled_units"),
-    (100, [95, 98, 99], "target_met", "different_fulfilled_units"),
-    (100, [20, 30, 40], "below_target", "different_fulfilled_units"),
-    (0, [0, 0, 0], "no_demand", "no_demand"),
-])
-def test_review_never_promotes_replay_cost_or_target_to_selection(sources, demand, fulfilled, status, comparison):
+def test_download_keeps_preset_even_if_alternative_costs_less(sources):
     result = request(sources)
-    summaries = [{**row, "total_demand": demand, "total_fulfilled": units, "status": status,
-                  "decision_and_future_total_cost": cost}
-                 for row, units, cost in zip(result["replay"].summaries, fulfilled, [10., 5., 1.], strict=True)]
-    replay = replace(result["replay"], summaries=summaries)
-    review = review_replay(replay)
-    assert review["selection_status"] == "manual_review_required"
-    assert review["selected_policy"] is None
-    assert review["reason"] == "automatic_selection_not_validated"
-    assert review["service_comparison"] == comparison
-    assert set(review["policy_status"].values()) == {status}
-    # An arbitrarily cheap alternative must not become an automatic fallback.
-    for row in summaries:
-        row["decision_and_future_total_cost"] = 0.
-    assert review_replay(replay) == review
-
-
-@pytest.mark.parametrize("series_id", [DEFAULT_ID, "FOODS_1_105_WI_1_evaluation"])
-def test_download_keeps_manual_review_scope_and_submitted_input(sources, series_id):
-    result = request(sources, series_id=series_id)
     payload = json.loads(json.dumps(plan_payload(result, sources), allow_nan=False))
-    assert payload["request"]["series_id"] == series_id
-    assert payload["request"]["on_hand"] == 5
+    assert payload["request"]["series_id"] == DEFAULT_ID
     assert payload["scope"] == "validation_demo"
     assert payload["test_evaluated"] is False
-    assert payload["decision_support"]["selected_policy"] is None
-    assert payload["decision_support"]["selection_status"] == "manual_review_required"
+    assert payload["summaries"][1]["decision_and_future_total_cost"] < (
+        payload["summaries"][0]["decision_and_future_total_cost"])
+    assert payload["selection_basis"] == "preset_before_replay"
+    assert payload["primary_policy"] == "P3a"
+    assert payload["comparison_policies"] == ["P1", "H"]
     assert payload["initial_decisions"] == result["initial"]
-
-
-def test_successful_replay_ui_still_requires_manual_review():
-    a = submit(make_app())
-    assert any("Cần xem xét thủ công" in e.value for e in a.info)
-    assert any("đúng cùng lượng đáp ứng" in e.value for e in a.info)
-    table = next(e.value for e in a.dataframe if "Trạng thái" in e.value.columns)
-    assert set(table["Trạng thái"]) == {"Đạt trong mô phỏng"}
-    assert a.session_state["demo_result"]["review"]["selected_policy"] is None
-
-
-def test_different_service_ui_does_not_present_cost_as_savings():
-    a = make_app()
-    a.number_input(key="stock").set_value(0)
-    submit(a)
-    assert any("Mức đáp ứng thực tế khác nhau" in e.value for e in a.warning)
-    assert a.session_state["demo_result"]["review"]["selected_policy"] is None

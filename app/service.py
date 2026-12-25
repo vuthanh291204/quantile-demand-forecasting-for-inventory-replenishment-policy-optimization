@@ -1,22 +1,20 @@
-"""Offline demo boundary: verified inputs, explicit requests, validation replay.
-
-No training, MLflow access, policy search or writes to archived results.
-"""
-
+"""Verified local inputs for point forecasts, E5 bands and daily (s,S) decisions."""
 from __future__ import annotations
 
 import math
 import tomllib
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 from datetime import date, datetime, timedelta
+from hashlib import sha256
 from numbers import Real
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
-from src.data.split import LONG_PATH, REPO_ROOT
-from src.forecast.demo_artifacts import FILES, ForecastBundle, load_bundle, sha256
-from src.simulation.comparison_report import verify_saved_run
+from app.planner import LABELS, PRIMARY, DailyPlanner
+from src.data.split import DEFAULT_CONFIG as SPLIT_CONFIG
+from src.data.split import LONG_PATH, REPO_ROOT, SplitConfig, load_config
 from src.simulation.holding_cost import m5_price_at_origin
 from src.simulation.inventory import _integer
 from src.simulation.metrics import (
@@ -26,17 +24,12 @@ from src.simulation.metrics import (
     load_inventory_cost_config,
     load_service_config,
 )
-from src.simulation.planning import (
-    InventoryPlanner,
-    PlanningConfig,
-    normalize_pending,
-    simulate_plan,
-)
+from src.simulation.planning import normalize_pending, simulate_plan
 
-DEFAULT_CONFIG = REPO_ROOT / "configs" / "demo.toml"
-METADATA = REPO_ROOT / "configs" / "subset_ids.csv"
-LABELS = {"fixed": "Ngưỡng cố định", "historical": "Thống kê lịch sử", "quantile": "Theo phân vị tổng"}
-STATUS = {"target_met": "Đạt trong mô phỏng", "below_target": "Chưa đạt mục tiêu", "no_demand": "Không có nhu cầu"}
+DEFAULT_CONFIG = REPO_ROOT / "configs/demo.toml"
+METADATA = REPO_ROOT / "configs/subset_ids.csv"
+STATUS = {"target_met": "Đạt 95%", "below_target": "Dưới 95%", "no_demand": "Không có nhu cầu"}
+QUANTILES = ["q05", "q50", "q90", "q95"]
 
 
 def read_settings(path=DEFAULT_CONFIG):
@@ -45,51 +38,91 @@ def read_settings(path=DEFAULT_CONFIG):
 
 
 def source_fingerprint(config_path=DEFAULT_CONFIG):
-    """Invalidate Streamlit's cache on source changes, including missing files."""
     settings = read_settings(config_path)
-    planning_path = REPO_ROOT / settings["sources"]["planning_config"]
-    planning = read_settings(planning_path)
-    bundle_dir = REPO_ROOT / planning["source"]["bundle"]
-    paths = [Path(config_path), planning_path, LONG_PATH, METADATA,
-             DEFAULT_COST_CONFIG, DEFAULT_SERVICE_CONFIG,
-             bundle_dir / "manifest.json", *[bundle_dir / name for name in FILES]]
+    paths = [Path(config_path), LONG_PATH, METADATA, SPLIT_CONFIG, DEFAULT_COST_CONFIG,
+             DEFAULT_SERVICE_CONFIG, *[REPO_ROOT / f for f in settings["files"].values()]]
     return tuple((str(p.resolve()), p.stat().st_size, p.stat().st_mtime_ns) for p in paths)
 
 
 @dataclass(frozen=True)
 class DemoSources:
-    bundle: ForecastBundle
+    forecast: pd.DataFrame
+    inputs: pd.DataFrame
     history: pd.DataFrame
     metadata: pd.DataFrame
-    policy: PlanningConfig
+    comparison: pd.DataFrame
     defaults: dict
     cost: InventoryCostConfig
     target: float
+    split: SplitConfig
+    day_one: date
+    multipliers: dict
+    provenance: dict
+
+    @property
+    def origins(self):
+        return self.defaults["origins"]
 
     def calendar_date(self, day):
-        return date.fromisoformat(self.bundle.manifest["day_one"]) + timedelta(days=int(day) - 1)
+        return self.day_one + timedelta(days=int(day) - 1)
+
+    def daily(self, series_id, origin):
+        return self.forecast.loc[(series_id, origin)].reset_index()
 
 
 def load_sources(config_path=DEFAULT_CONFIG):
     settings = read_settings(config_path)
-    planning = read_settings(REPO_ROOT / settings["sources"]["planning_config"])
-    bundle = load_bundle(REPO_ROOT / planning["source"]["bundle"])
-    if sha256(LONG_PATH) != bundle.manifest["input_sha256"]:
-        raise ValueError("Dữ liệu M5 không khớp checksum của gói dự báo đã xác nhận.")
-    # EDA demand groups use full-period outcomes: only identity columns are read.
+    files = {name: REPO_ROOT / f for name, f in settings["files"].items()}
+    for name, path in {**files, "history": LONG_PATH}.items():
+        if sha256(path.read_bytes()).hexdigest() != settings["sha256"][name]:
+            raise ValueError(f"Dữ liệu không khớp bản đã xác nhận ({path.name}).")
+    defaults = settings["demo"]
+    split = load_config()
+    origins = defaults["origins"]
+    if origins != [1689, 1717, 1745] or split.valid_end != 1773 or split.train_end != 1605:
+        raise ValueError("Mốc dự báo không khớp giai đoạn đã hiệu chỉnh.")
+    comparison = pd.read_csv(files["validation"])
+    comparison = comparison.loc[comparison.early_floor.eq(defaults["calibration_floor"])]
+    comparison = comparison.set_index("method").loc[list(LABELS)].reset_index()
+    multipliers = comparison.set_index("method").k.to_dict()
+    if multipliers != {"P3a": .11, "P1": .17, "H": .46}:
+        raise ValueError("Hệ số k khác cấu hình đã khóa.")
     metadata = pd.read_csv(METADATA, usecols=["id", "item_id", "store_id"])
-    if metadata.id.duplicated().any() or set(metadata.id) != set(bundle.manifest["ids"]):
-        raise ValueError("Danh sách sản phẩm không khớp gói dự báo.")
-    history = pd.read_parquet(LONG_PATH, columns=["id", "d", "date", "sales", "sell_price"])
-    days = history.d.str.slice(2).astype(int)
-    # No test labels enter the app's planning or replay layer.
-    history = history.loc[days.le(bundle.manifest["split"]["valid_end"])].copy()
-    # Parquet stores microseconds; planner appends nanosecond calendar dates.
-    # Use one unit at the app boundary without changing any date or sales value.
-    history["date"] = history["date"].astype("datetime64[ns]")
-    return DemoSources(bundle, history, metadata, PlanningConfig(**planning["policy"]),
-                       {**planning["request"], "pending_orders": planning.get("pending_orders", [])},
-                       load_inventory_cost_config(), load_service_config().primary_target)
+    ids = sorted(metadata.id)
+    if len(ids) != 297 or metadata.id.duplicated().any() or defaults["series_id"] not in ids:
+        raise ValueError("Danh sách sản phẩm không khớp.")
+    history = pd.read_parquet(LONG_PATH, columns=["id", "d", "date", "sales", "sell_price"],
+                              filters=[("d", "in", [f"d_{d}" for d in range(split.train_end, split.valid_end + 1)])])
+    history["day"] = history.d.str.slice(2).astype(int)
+    history = history.sort_values(["id", "day"]).reset_index(drop=True)
+    day_one = history.date.iloc[0].date() - timedelta(days=split.train_end - 1)
+    inputs = pd.read_parquet(files["inputs"])
+    inputs = inputs.loc[inputs.origin_day.ge(origins[0])].set_index(["id", "origin_day"]).sort_index()
+    expected = pd.MultiIndex.from_product([ids, range(origins[0], split.valid_end + 1)])
+    if not inputs.index.equals(expected) or (inputs.model_cutoff > inputs.index.get_level_values(1)).any():
+        raise ValueError("Thiếu dữ liệu quyết định hằng ngày.")
+    e5 = pd.read_parquet(files["e5"], filters=[("origin_day", "in", origins)])
+    e5[QUANTILES] = np.maximum(0., np.sort(e5[QUANTILES].to_numpy(), axis=1))
+    point = pd.read_parquet(files["point"], columns=["id", "day", "block_rate"])
+    gru = pd.read_parquet(files["gru"], columns=["id", "day", *QUANTILES])
+    daily = e5[["id", "origin_day", "day", "date", "horizon", *QUANTILES]].merge(
+        point, on=["id", "day"], validate="one_to_one").merge(
+        gru, on=["id", "day"], suffixes=("", "_gru"), validate="one_to_one")
+    daily = daily.set_index(["id", "origin_day", "horizon"]).sort_index()
+    if (not daily.index.equals(pd.MultiIndex.from_product([ids, origins, range(1, 29)]))
+            or not np.isfinite(daily[["block_rate", *QUANTILES]].to_numpy()).all()):
+        raise ValueError("Thiếu dự báo ngày.")
+    # The decision components must reproduce the chart at every selectable date.
+    pivot = daily.block_rate.to_numpy().reshape(-1, 28)
+    spread = (daily.q95 - daily.q50).to_numpy().reshape(-1, 28)
+    shown = inputs.loc[pd.MultiIndex.from_product([ids, origins])]
+    checks = np.column_stack([pivot[:, :3].sum(axis=1), pivot[:, 3:10].sum(axis=1),
+                              np.linalg.norm(spread[:, :3], axis=1)])
+    if not np.allclose(shown[["point_lead", "point_cover", "e5_spread"]], checks, atol=1e-10, rtol=0):
+        raise ValueError("Dữ liệu biểu đồ không khớp ngưỡng đặt hàng.")
+    return DemoSources(daily, inputs, history, metadata, comparison, defaults,
+                       load_inventory_cost_config(), load_service_config().primary_target,
+                       split, day_one, multipliers, {k: f.parent.name for k, f in files.items() if k != "gru"})
 
 
 def _editor_units(value):
@@ -123,44 +156,23 @@ def pending_from_editor(frame, *, origin_day, day_one):
         raise ValueError("Ngày nhận hàng đang về phải sau ngày quyết định.") from error
 
 
-def evaluate_request(sources, *, series_id, origin_day, on_hand, pending_orders,
-                     order_cover_days, quantile, simulation_days):
-    """Recommend using the past first; replay separately using validation only."""
+def evaluate_request(sources, *, series_id, origin_day, on_hand, pending_orders, simulation_days):
+    """P3a is set before any future sales are used to score the three alternatives."""
+    if series_id not in sources.metadata.id.values:
+        raise ValueError("Mã sản phẩm không hợp lệ.")
     on_hand = _integer(on_hand, "Tồn cuối ngày")
-    config = replace(sources.policy, order_cover_days=order_cover_days, quantile=quantile)
-    rows = sources.history.loc[sources.history.id.eq(series_id)].copy()
-    planner = InventoryPlanner(sources.bundle, rows, series_id=series_id, origin_day=origin_day, config=config)
+    rows = sources.history.loc[sources.history.id.eq(series_id)]
+    planner = DailyPlanner(sources, series_id, origin_day, rows)
     pending = normalize_pending(pending_orders, origin_day)
-    decisions = [planner.recommend(policy, on_hand=on_hand, pending_orders=pending) for policy in LABELS]
+    decisions = [planner.recommend(p, on_hand=on_hand, pending_orders=pending) for p in LABELS]
     value = m5_price_at_origin(rows, series_id=series_id, origin_day=planner.split.train_end)
     replay = simulate_plan(planner, rows, on_hand=on_hand, pending_orders=pending,
                            simulation_days=simulation_days, unit_value=value, cost_config=sources.cost,
-                           target_fill_rate=sources.target)
-    return {"initial": decisions, "replay": replay, "unit_value": value, "review": review_replay(replay),
+                           target_fill_rate=sources.target, policies=tuple(LABELS))
+    return {"initial": decisions, "replay": replay, "unit_value": value,
             "request": {"series_id": series_id, "origin_day": origin_day, "on_hand": on_hand,
-                        "pending_orders": pending, "order_cover_days": order_cover_days,
-                        "quantile": quantile, "simulation_days": simulation_days}}
-
-
-def review_replay(replay):
-    """Describe observed service without turning hindsight into a selector.
-
-    Automatic selection has not passed the project's validation gates. Even
-    equal service or a successful replay cannot authorize one of these plans.
-    This refusal concerns automatic selection, not calculation of the three
-    illustrative order quantities.
-    """
-    summaries = replay.summaries
-    if all(row["total_demand"] == 0 for row in summaries):
-        comparison = "no_demand"
-    elif len({(row["total_demand"], row["total_fulfilled"]) for row in summaries}) == 1:
-        comparison = "same_fulfilled_units"
-    else:
-        comparison = "different_fulfilled_units"
-    return {"selection_status": "manual_review_required", "selected_policy": None,
-            "reason": "automatic_selection_not_validated", "basis": "validation_replay_only",
-            "service_comparison": comparison,
-            "policy_status": {row["policy"]: row["status"] for row in summaries}}
+                        "pending_orders": pending, "order_cover_days": planner.config.order_cover_days,
+                        "lead_time_days": planner.config.lead_time_days, "simulation_days": simulation_days}}
 
 
 def summary_table(result):
@@ -176,17 +188,10 @@ def summary_table(result):
 
 
 def plan_payload(result, sources):
-    """Export the submitted plan and its limitations together."""
     replay = result["replay"]
     return {"request": result["request"], "initial_decisions": result["initial"],
             "summaries": replay.summaries, "pending_after_replay": replay.pending_orders,
-            "bundle_id": sources.bundle.manifest["bundle_id"], "scope": "validation_demo",
-            "decision_support": result["review"], "test_evaluated": False}
-
-
-def load_comparison(config_path=DEFAULT_CONFIG):
-    directory = REPO_ROOT / read_settings(config_path)["sources"]["comparison"]
-    verify_saved_run(directory)
-    costs = pd.read_csv(directory / "comparison_costs.csv")
-    coverage = pd.read_csv(directory / "coverage.csv")
-    return directory, costs, coverage
+            "sources": sources.provenance, "scope": "validation_demo", "test_evaluated": False,
+            "primary_policy": PRIMARY, "comparison_policies": ["P1", "H"],
+            "selection_basis": "preset_before_replay", "multipliers": sources.multipliers,
+            "calibration_floor": sources.defaults["calibration_floor"], "target": sources.target}

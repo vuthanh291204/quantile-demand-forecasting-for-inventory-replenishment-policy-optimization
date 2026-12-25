@@ -1,26 +1,14 @@
 # Dự báo nhu cầu theo khoảng và hỗ trợ đặt hàng tồn kho
 
-Dự án dự báo doanh số bán lẻ và mô phỏng các phương án bổ sung hàng trên dữ liệu **M5 Forecasting – Accuracy**. Các phân vị dự báo giúp thể hiện mức bất định của doanh số; mô phỏng tồn kho giúp so sánh chi phí và mức đáp ứng nhu cầu trước khi lựa chọn phương án đặt hàng.
-
-Dự án gồm hai phần:
-
-- **Dự báo doanh số từng ngày:** LightGBM dự báo q05, q50, q90, q95 cho 28 ngày tiếp theo. Các thí nghiệm đối chiếu gồm baseline thống kê, baseline phân vị lịch sử và GRU/PyTorch.
-- **Hỗ trợ quyết định đặt hàng:** tính lượng đặt từ trạng thái kho và so sánh ba chính sách trong mô phỏng. Người dùng xem xét kết quả để lựa chọn phương án.
+Dự án dùng dữ liệu **M5 Forecasting – Accuracy** để dự báo doanh số từng ngày và đề xuất lượng hàng cần đặt. LightGBM ước lượng nhu cầu trong 28 ngày tới và bốn phân vị Q05, Q50, Q90, Q95. Chính sách (s, S) dùng dự báo của 10 ngày đầu để tính ngưỡng đặt và lượng bổ sung.
 
 ## Demo
 
-Ứng dụng Streamlit hỗ trợ:
+Ứng dụng Streamlit hiển thị **P3a** làm phương án chính. P3a dùng dự báo điểm để ước lượng nhu cầu và khoảng cách Q95 − Q50 của E5 để tính dự phòng. Hai phương án tham chiếu là **P1** (cùng dự báo điểm, dự phòng từ lịch sử) và **H** (thống kê lịch sử 56 ngày).
 
-- Chọn sản phẩm–cửa hàng và ngày lập kế hoạch trong dữ liệu mẫu.
-- Xem dự báo từng ngày cùng khoảng q05–q95.
-- Nhập tồn kho và các đơn hàng đang về.
-- Tính lượng đặt, ngày nhận hàng và giải thích quyết định.
-- Xem diễn biến tồn kho, lượng thiếu, chi phí và mức đáp ứng theo lượng.
-- So sánh ba phương án và tải kết quả dưới dạng JSON.
+Chọn cửa hàng, sản phẩm, ngày chốt, tồn cuối ngày và đơn đang về. Ứng dụng cập nhật lượng đặt, ngày nhận và các thành phần của ngưỡng. Ba thẻ cho phép xem dự báo 28 ngày, mô phỏng kho từ 1 đến 28 ngày và đối chiếu kết quả toàn tập. Có thể tải nhật ký CSV và kết quả JSON. Việc chuyển biểu đồ sang GRU hoặc xem nhật ký của P1 và H giữ nguyên đề xuất P3a.
 
-![Bảng so sánh các phương án đặt hàng trong demo](reports/demo/week11_walkthrough/02b_default_table.png)
-
-Demo sử dụng dự báo đã lưu và mô phỏng trên giai đoạn validation. Ứng dụng hiển thị các phương án để người dùng xem xét; chưa tự chọn chính sách đặt hàng.
+Xem [tổng hợp cải tiến và cách hiệu chỉnh hệ số dự phòng](reports/p3a_improvements.md) và [ca dùng thử](#ca-dùng-thử).
 
 ## Dữ liệu và phương pháp
 
@@ -30,21 +18,22 @@ Tập dữ liệu gồm **297 chuỗi sản phẩm–cửa hàng** thuộc nhóm
 |---|---|
 | Baseline dự báo điểm | Naive, seasonal naive, trung bình trượt, trung bình theo thứ, Croston SBA, ETS |
 | Dự báo điểm bằng học máy | LightGBM |
-| Dự báo phân vị từng ngày | LightGBM; GRU/PyTorch để đối chiếu |
+| Dự báo phân vị từng ngày | LightGBM E5, GRU/PyTorch để đối chiếu |
 | Baseline phân vị | Phân vị thực nghiệm của doanh số 56 ngày gần nhất |
-| Dự báo phục vụ đặt hàng | LightGBM học trực tiếp phân vị tổng nhu cầu |
-| Chính sách đặt hàng | Ngưỡng cố định, thống kê lịch sử, phân vị tổng nhu cầu |
+| Dự báo phục vụ đặt hàng | Dự báo điểm cho ngày 1–3 và 4–10, độ phân tán từ E5 cho ngày 1–3 |
+| Chính sách đặt hàng | P3a, P1 và H cùng áp dụng (s, S) |
 | Theo dõi thí nghiệm | MLflow, cấu hình TOML, CSV và metadata truy vết |
 
-Các thí nghiệm mới sử dụng **1.000 ngày chung từ d_942 đến d_1941**. Phần huấn luyện ban đầu bắt đầu từ d_942. Các kết quả đã công bố trước đó và demo dùng cách chia gốc trong bảng dưới đây.
+Cấu hình hiện tại sử dụng **1.000 ngày chung từ d_942 đến d_1941**. Cả 297 chuỗi đều đã có giao dịch trước d_942.
 
 | Tập | Khoảng ngày | Vai trò |
 |---|---|---|
-| Train | d_1–d_1605 | Huấn luyện ban đầu |
-| Validation | d_1606–d_1773 | Đánh giá phát triển và chọn cấu hình |
-| Test | d_1774–d_1941 | Đánh giá cấu hình đã cố định |
+| Train | d_942–d_1605 | 664 ngày huấn luyện ban đầu |
+| Validation đầu | d_1606–d_1689 | Hiệu chỉnh k của từng phương án đặt hàng |
+| Validation sau | d_1690–d_1773 | Mô phỏng sau khi khóa k |
+| Test | d_1774–d_1941 | Chưa đánh giá cấu hình P3a |
 
-Validation và test đều gồm sáu cửa sổ 28 ngày. Tại mỗi mốc dự báo, mô hình chỉ sử dụng quan sát đã xảy ra. Phân vị tổng nhu cầu phục vụ đặt hàng được học riêng; không cộng các phân vị từng ngày thành phân vị của tổng.
+Dự báo ngày được đánh giá qua sáu đợt validation liên tiếp, mỗi đợt 28 ngày. Lịch sử huấn luyện mở rộng sau mỗi đợt. Mô phỏng cập nhật đầu vào mỗi ngày theo dữ liệu đã quan sát.
 
 ## Kết quả thực nghiệm
 
@@ -52,7 +41,7 @@ Validation và test đều gồm sáu cửa sổ 28 ngày. Tại mỗi mốc d�
 
 Trên 6 đợt validation, LightGBM dự báo theo mức bán gần đây đạt RMSSE **0,6901**, so với **0,7024** của ETS. Dự báo thấp hơn tổng lượng bán thực tế **7,53%**. Hiệu chỉnh từ những đợt đã kết thúc đưa sai lệch tổng về **+0,78%** với RMSSE **0,6942**.
 
-Pinball loss trung bình của bốn phân vị giảm từ **0,3886** xuống **0,3857**. Các cấu hình này mới được đánh giá ở bước dự báo. Xem [phương pháp, bảng so sánh và giới hạn khi dùng cho đặt hàng](reports/daily_validation_results.md).
+Pinball loss trung bình của bốn phân vị giảm từ **0,3886** xuống **0,3857** khi kết hợp mô hình theo phân vị và sắp thứ tự. Xem [kết quả dự báo ngày](reports/daily_validation_results.md).
 
 [Danh sách đặc trưng theo đầu ra](docs/daily_forecast_inputs.md) giải thích 13 cột của dự báo điểm, 23 cột của Q05 và Q50, cùng 36 cột của Q90 và Q95.
 
@@ -73,9 +62,15 @@ Pinball loss thấp hơn là tốt hơn khi so cùng mức phân vị và cùng 
 
 ### Chi phí và mức đáp ứng trong mô phỏng
 
-Các chính sách được so sánh theo chi phí và tỷ lệ lượng hàng được đáp ứng. Kết quả thay đổi theo nhóm sản phẩm và giả định vận hành; chưa chứng minh phân vị giảm chi phí ổn định ở cùng mức đáp ứng trên toàn tập. Dự báo tốt hơn chưa tự động dẫn đến phương án đặt hàng tốt hơn.
+Sau khi hiệu chỉnh với sàn 95,5%, mục tiêu vận hành vẫn là 95%. Kết quả 84 ngày sau khi khóa k trên 297 chuỗi như sau.
 
-Xem [đánh giá 81 kịch bản](reports/week10_final_conclusions.md) và [đối chiếu hồi cứu sáu chính sách](reports/simulation/week10_shared_policy_test/49025bab06f74bc291d0344e80f5a658/report.md).
+| Phương án | k | Đáp ứng gộp | Thiếu (đơn vị) | Chi phí (USD) |
+|---|---:|---:|---:|---:|
+| **P3a** | 0,11 | 95,08% | 2.783 | **473,14** |
+| P1 | 0,17 | 94,70% | 2.994 | 474,35 |
+| H | 0,46 | 95,23% | 2.697 | 502,73 |
+
+P3a có chi phí thấp hơn H **5,89%** và thiếu thêm **86 đơn vị**. P1 chưa đạt mục tiêu. Xem [thiết kế và kết quả mô phỏng](reports/daily_policy_validation_results.md). Các [thí nghiệm chính sách trước đây](reports/week10_final_conclusions.md) dùng cấu hình khác.
 
 ## Chuẩn bị dữ liệu
 
@@ -95,7 +90,7 @@ Sau khi cài môi trường Python như hướng dẫn bên dưới, chạy lầ
 
 Giữ seed 29 và đối chiếu danh sách trong `configs/subset_ids.csv` để tái tạo đúng tập con. Chi tiết cách chọn dữ liệu ở [tài liệu giả định](docs/assumptions.md).
 
-Demo cần `data/processed/subset_long.parquet` cùng bundle dự báo và bảng so sánh có sẵn trong `reports/`. Các nguồn được ghim trong cấu hình và kiểm tra checksum khi nạp, nên cần dùng đúng phiên bản dữ liệu tương ứng. **Một bản clone chỉ chứa các tệp trong Git chưa đủ để chạy demo hoặc build image.**
+Demo cần `data/processed/subset_long.parquet` cùng năm tệp dự báo, đầu vào đặt hàng và bảng so sánh trong [cấu hình demo](configs/demo.toml). Các nguồn được ghim trong cấu hình và kiểm tra checksum khi nạp, nên cần dùng đúng phiên bản dữ liệu tương ứng. **Một bản clone chỉ chứa các tệp trong Git chưa đủ để chạy demo hoặc build image.**
 
 ## Chạy bằng Python
 
@@ -136,9 +131,9 @@ Lệnh kiểm tra demo cần trả về `status: PASSED`; health chuyển sang `
 
 ### Ca dùng thử
 
-Chọn **WI_1 / FOODS_2_148 / d_1633**, tồn kho 5, đang về 4 đơn vị tại d_1635, dự trữ thêm 7 ngày, q=0,95 và mô phỏng 28 ngày.
+Mở **CA_3 / FOODS_1_190 / d_1689** với 9 đơn vị tồn, 4 đơn vị về ngày d_1691 và mô phỏng 28 ngày. Vị thế kho bằng 13, vừa chạm ngưỡng P3a. P3a đặt **26** để nâng vị thế lên 39, P1 đặt **0** và H đặt **32**. Đổi tồn kho lên 10 để thấy P3a dừng đặt khi vị thế vượt ngưỡng.
 
-Lượng đặt ban đầu của ba phương án cố định/lịch sử/phân vị là **0 / 0 / 15**, cùng đáp ứng **21/21** đơn vị trong lần mô phỏng này. Đổi tồn kho thành 0 để xem trường hợp thiếu hàng và cảnh báo không đạt mục tiêu. Đây là ví dụ sử dụng, không đại diện hiệu quả trên toàn bộ sản phẩm.
+Ở ca mặc định, P3a và P1 cùng đáp ứng 105/107 đơn vị, H đáp ứng 107/107. Kết quả toàn tập ở thẻ riêng dùng trạng thái ban đầu chung của thí nghiệm, độc lập với đầu vào của ca mẫu.
 
 ## Kiểm thử và đối chiếu dự báo
 
@@ -188,7 +183,7 @@ tests/           Kiểm thử dữ liệu, mô hình, mô phỏng và ứng dụ
 - **Khoảng dự báo:** độ phủ không phải độ chính xác dự báo điểm hoặc tỷ lệ lượng hàng được đáp ứng. q95 không bảo đảm fill rate 95%.
 - **Kịch bản demo:** thời gian chờ 3 ngày, lưu kho 20%/năm, phí đặt 0 và mục tiêu đáp ứng 95% là giả định mô phỏng. Giá bán được dùng đại diện giá trị hàng, không phải giá vốn thực tế.
 - **Phạm vi chi phí:** gồm lưu kho và phí đặt theo cấu hình; chưa gồm mua hàng, lợi nhuận hay phạt mất bán. Kết quả không phải tiền tiết kiệm đã đạt tại kho doanh nghiệp.
-- **Lựa chọn phương án:** người dùng xem xét thủ công; quy tắc tự chọn chính sách có hiệu quả chưa được kiểm chứng. GRU chỉ đối chiếu dự báo ngày, chưa thay backend phân vị tổng dùng cho đặt hàng.
+- **Phạm vi quyết định** — P3a được chọn trước khi chạy mô phỏng. Người dùng quyết định có đặt hàng hay không. Mức đáp ứng gộp 95% không bảo đảm từng sản phẩm đạt 95%.
 
 ## Tài liệu kỹ thuật
 
