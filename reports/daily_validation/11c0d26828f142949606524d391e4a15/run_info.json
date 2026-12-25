@@ -1,0 +1,26 @@
+{
+  "status": "FINISHED",
+  "reference": "b2f564cc44ab42cba78cdfc8edebae00",
+  "rates": "f2a4b6cabb564abda5ebfee262e953cb",
+  "test_evaluated": false,
+  "rows": 49896,
+  "run_id": "11c0d26828f142949606524d391e4a15",
+  "input_sha256": {
+    "data/processed/subset_long.parquet": "3324375dc69ef1594b6818adc18131190a84c9b493ce7ae531955c9536c571f3",
+    "reports/quantiles/common_window_validation/be5cd61034aa471e9d4e498361681630/source_effective_config.json": "eb5518472268e63bef9d0a047cd68fb932ddc9f94e14a8c06aaa710df469712d",
+    "reports/quantiles/common_window_validation/be5cd61034aa471e9d4e498361681630/training_audit.csv": "63b53f0f362813c11cd60fcc1953ab8b1224a34945beaf29c177f6d3b8f1b569",
+    "reports/quantiles/common_window_validation/be5cd61034aa471e9d4e498361681630/forecasts_valid.csv": "8a1a782211ca9035387d50ab35eacaad2f5391bca5d6499ebf764c36860e4b1e",
+    "reports/quantiles/common_window_validation/be5cd61034aa471e9d4e498361681630/summary.csv": "36cbbd4587e7f1ffbc9173af0d55a10b05bb922bf13d2f963dd48a5a516b009d",
+    "reports/quantiles/common_window_validation/be5cd61034aa471e9d4e498361681630/cohort_audit.csv": "344c96e564544699b1bc1b1a574b75c553141d346c753840348a707f090149a6",
+    "reports/daily_validation/b2f564cc44ab42cba78cdfc8edebae00/points.parquet": "ced0249ace9ff2544d180b7b337112cf4a55559ccfa784ef5c8064b5bfe641de",
+    "reports/daily_validation/f2a4b6cabb564abda5ebfee262e953cb/rates.parquet": "f77b9761eff7be82a049b42145365fe2585c5a1006e04c78ada6875165a3671a",
+    "reports/daily_validation/f2a4b6cabb564abda5ebfee262e953cb/mixed.parquet": "6754086285d9d17d8a207ccaae021ea1654c6bf3e1f2222d74813240574a27ed"
+  },
+  "artifact_sha256": {
+    "daily_valid.parquet": "a1c2d02267b9cba65dbebc1816f20e3e54431da49a7398af920ef98a7c37edde",
+    "factors.csv": "acb06212fb906f53c2cc0568ea112cc639425d9503c9eedafa52c01874afb117",
+    "forecast_by_volume_group.csv": "3446c7c7d6397e20c3aecf94d5c0916d720cf4ca04d2ad643ddc2f648ec16fb4",
+    "forecast_by_window.csv": "d408e68db5df3040a05e202fa6235707c881516fb1cd5b286a14275c859ca547",
+    "forecast_summary.csv": "a5b4a485ad8216e18f20fa1f83e1a12a6310c3325009d099c9d70dd0ef9958a4"
+  }
+}

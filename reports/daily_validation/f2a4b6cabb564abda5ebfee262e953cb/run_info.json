@@ -1,0 +1,71 @@
+{
+  "status": "FINISHED",
+  "run_id": "f2a4b6cabb564abda5ebfee262e953cb",
+  "reference": "b2f564cc44ab42cba78cdfc8edebae00",
+  "first_day": 942,
+  "split": {
+    "first_day": 1,
+    "train_end": 1605,
+    "valid_end": 1773,
+    "last_day": 1941,
+    "horizon": 28,
+    "closed_month": 12,
+    "closed_day": 25
+  },
+  "lightgbm": "4.7.0",
+  "context": [
+    "store_id",
+    "dept_id",
+    "day_of_week",
+    "day_of_month",
+    "has_event",
+    "is_closed",
+    "snap",
+    "horizon"
+  ],
+  "history": [
+    "ewm_10",
+    "zero_share_56",
+    "weekday_ratio",
+    "recent_ratio",
+    "days_since_sale_112"
+  ],
+  "params": {
+    "objective": "regression",
+    "n_estimators": 100,
+    "learning_rate": 0.04,
+    "num_leaves": 9,
+    "min_child_samples": 500,
+    "random_state": 29,
+    "n_jobs": 4,
+    "verbosity": -1
+  },
+  "model_fits": 18,
+  "test_evaluated": false,
+  "input_sha256": {
+    "data\\processed\\subset_long.parquet": "3324375dc69ef1594b6818adc18131190a84c9b493ce7ae531955c9536c571f3",
+    "reports\\quantiles\\common_window_validation\\be5cd61034aa471e9d4e498361681630\\source_effective_config.json": "eb5518472268e63bef9d0a047cd68fb932ddc9f94e14a8c06aaa710df469712d",
+    "reports\\quantiles\\common_window_validation\\be5cd61034aa471e9d4e498361681630\\training_audit.csv": "63b53f0f362813c11cd60fcc1953ab8b1224a34945beaf29c177f6d3b8f1b569",
+    "reports\\quantiles\\common_window_validation\\be5cd61034aa471e9d4e498361681630\\forecasts_valid.csv": "8a1a782211ca9035387d50ab35eacaad2f5391bca5d6499ebf764c36860e4b1e",
+    "reports\\quantiles\\common_window_validation\\be5cd61034aa471e9d4e498361681630\\summary.csv": "36cbbd4587e7f1ffbc9173af0d55a10b05bb922bf13d2f963dd48a5a516b009d",
+    "reports\\quantiles\\common_window_validation\\be5cd61034aa471e9d4e498361681630\\cohort_audit.csv": "344c96e564544699b1bc1b1a574b75c553141d346c753840348a707f090149a6",
+    "reports\\daily_validation\\b2f564cc44ab42cba78cdfc8edebae00\\points.parquet": "ced0249ace9ff2544d180b7b337112cf4a55559ccfa784ef5c8064b5bfe641de",
+    "reports\\daily_validation\\b2f564cc44ab42cba78cdfc8edebae00\\quantiles.parquet": "f2856e401a307773ddbc521b7e3aefd79188364f86e5ed4988baed92037524f4",
+    "reports\\daily_validation\\b2f564cc44ab42cba78cdfc8edebae00\\audit.csv": "14a40d09a27c3907af2b614accda35a649faa1ad7b0c039322fa22c56ae41af5"
+  },
+  "artifact_sha256": {
+    "interval_by_id.csv": "d870c98b198027c9c2b24485a8e3eabd0be2389259fdc070c2c15b8e05357b22",
+    "interval_by_volume_group.csv": "e09d9c12883590b42a18a90c12f089a3616ee724d7d1284c855f46fcd62de615",
+    "interval_by_window.csv": "8610459c6963f5d3d649ded70c2f99be079b10e71e710023cec9ac15d4a3abc6",
+    "interval_scores.parquet": "ed9bc1f1b29d56fb8b05144b1862ef934ea186e7a2dbc35b837066518632c4e6",
+    "interval_summary.csv": "c065202296d1ab67206fae5c08189a8a19c8adbaf5da286fbef44e2e798a8a6d",
+    "mixed.parquet": "6754086285d9d17d8a207ccaae021ea1654c6bf3e1f2222d74813240574a27ed",
+    "models.csv": "5ad34f375eb71a154e06d06ae08add896b69fda9e2c5cd7279b3a433d28f5e4c",
+    "point_by_id.csv": "43564c075706c4ea8b6fb5275e52405bdb29cd35fa84970b1b74548681407ff2",
+    "point_by_volume_group.csv": "7c47a15e89fe846a0a80fa8faf9966d6b1b97e550ebe2291505a538b116c9743",
+    "point_by_window.csv": "ae1e9f7d8f99a3c246668fe23492f6a0952d72e6b0b0deb6f5a64cab5dd2fd27",
+    "point_scores.parquet": "d0bbac2439653377110c4c054521999ba1d131b29efbc5fabacb2ca8e1fa9b6d",
+    "point_summary.csv": "9efd141996040f47331791ab50484b15993325e8b90ceca6507ef486f7f9bd93",
+    "rates.parquet": "f77b9761eff7be82a049b42145365fe2585c5a1006e04c78ada6875165a3671a"
+  }
+}

@@ -36,7 +36,7 @@ Tập dữ liệu gồm **297 chuỗi sản phẩm–cửa hàng** thuộc nhóm
 | Chính sách đặt hàng | Ngưỡng cố định, thống kê lịch sử, phân vị tổng nhu cầu |
 | Theo dõi thí nghiệm | MLflow, cấu hình TOML, CSV và metadata truy vết |
 
-Dữ liệu được chia theo thời gian:
+Các thí nghiệm mới sử dụng **1.000 ngày chung từ d_942 đến d_1941**. Phần huấn luyện ban đầu bắt đầu từ d_942. Các kết quả đã công bố trước đó và demo dùng cách chia gốc trong bảng dưới đây.
 
 | Tập | Khoảng ngày | Vai trò |
 |---|---|---|
@@ -48,7 +48,13 @@ Validation và test đều gồm sáu cửa sổ 28 ngày. Tại mỗi mốc d�
 
 ## Kết quả thực nghiệm
 
-### Dự báo phân vị từng ngày
+### Dự báo ngày trên cửa sổ chung
+
+Trên 6 đợt validation, LightGBM dự báo theo mức bán gần đây đạt RMSSE **0,6901**, so với **0,7024** của ETS. Dự báo thấp hơn tổng lượng bán thực tế **7,53%**. Hiệu chỉnh từ những đợt đã kết thúc đưa sai lệch tổng về **+0,78%** với RMSSE **0,6942**.
+
+Pinball loss trung bình của bốn phân vị giảm từ **0,3886** xuống **0,3857**. Các cấu hình này mới được đánh giá ở bước dự báo. Xem [phương pháp, bảng so sánh và giới hạn khi dùng cho đặt hàng](reports/daily_validation_results.md).
+
+### Dự báo phân vị từng ngày trên cách chia gốc
 
 So với baseline phân vị thực nghiệm 56 ngày, LightGBM có pinball loss trung bình bốn mức q05/q50/q90/q95 thấp hơn trên cả hai tập:
 

@@ -1,0 +1,108 @@
+{
+  "status": "FINISHED",
+  "run_id": "b2f564cc44ab42cba78cdfc8edebae00",
+  "e0_run": "be5cd61034aa471e9d4e498361681630",
+  "first_day": 942,
+  "split": {
+    "first_day": 1,
+    "train_end": 1605,
+    "valid_end": 1773,
+    "last_day": 1941,
+    "horizon": 28,
+    "closed_month": 12,
+    "closed_day": 25
+  },
+  "features": {
+    "lags": [
+      7,
+      14,
+      28
+    ],
+    "rolling_windows": [
+      7,
+      28
+    ],
+    "closed_month": 12,
+    "closed_day": 25
+  },
+  "extra_features": [
+    "mean_56",
+    "mean_112",
+    "ewm_14",
+    "recent_ratio",
+    "std_56",
+    "zero_share_56",
+    "positive_mean_56",
+    "days_since_sale_112",
+    "weekday_mean",
+    "weekday_ratio",
+    "iqr_mean_56",
+    "iqr_spikes_56",
+    "iqr_origin_spike"
+  ],
+  "quantile_config": {
+    "quantiles": [
+      0.05,
+      0.5,
+      0.9,
+      0.95
+    ],
+    "origin_stride": 28,
+    "model_params": {
+      "objective": "quantile",
+      "n_estimators": 500,
+      "learning_rate": 0.05,
+      "num_leaves": 31,
+      "min_child_samples": 50,
+      "random_state": 29,
+      "n_jobs": 4,
+      "verbosity": -1
+    },
+    "experiment_name": "week4-quantile-forecasting"
+  },
+  "point_params": {
+    "n_estimators": 160,
+    "learning_rate": 0.04,
+    "num_leaves": 15,
+    "min_child_samples": 250,
+    "random_state": 29,
+    "n_jobs": 4,
+    "verbosity": -1
+  },
+  "point_methods": [
+    "direct_l2",
+    "enriched_l2",
+    "scaled_l2",
+    "scaled_poisson"
+  ],
+  "model_fits": 48,
+  "test_evaluated": false,
+  "lightgbm": "4.7.0",
+  "numpy": "2.5.4",
+  "pandas": "2.3.3",
+  "statsforecast": "2.1.1",
+  "input_sha256": {
+    "data\\processed\\subset_long.parquet": "3324375dc69ef1594b6818adc18131190a84c9b493ce7ae531955c9536c571f3",
+    "reports\\quantiles\\common_window_validation\\be5cd61034aa471e9d4e498361681630\\source_effective_config.json": "eb5518472268e63bef9d0a047cd68fb932ddc9f94e14a8c06aaa710df469712d",
+    "reports\\quantiles\\common_window_validation\\be5cd61034aa471e9d4e498361681630\\training_audit.csv": "63b53f0f362813c11cd60fcc1953ab8b1224a34945beaf29c177f6d3b8f1b569",
+    "reports\\quantiles\\common_window_validation\\be5cd61034aa471e9d4e498361681630\\forecasts_valid.csv": "8a1a782211ca9035387d50ab35eacaad2f5391bca5d6499ebf764c36860e4b1e",
+    "reports\\quantiles\\common_window_validation\\be5cd61034aa471e9d4e498361681630\\summary.csv": "36cbbd4587e7f1ffbc9173af0d55a10b05bb922bf13d2f963dd48a5a516b009d",
+    "reports\\quantiles\\common_window_validation\\be5cd61034aa471e9d4e498361681630\\cohort_audit.csv": "344c96e564544699b1bc1b1a574b75c553141d346c753840348a707f090149a6"
+  },
+  "artifact_sha256": {
+    "audit.csv": "14a40d09a27c3907af2b614accda35a649faa1ad7b0c039322fa22c56ae41af5",
+    "interval_by_id.csv": "902521cf44cbf3e16717ac831761758a30b2ac38239e5cee360a3e089a66fb33",
+    "interval_by_volume_group.csv": "94647d639d25a00867f105c64be9e7ad74e74e29b0b394315bbe3277aa7ab530",
+    "interval_by_window.csv": "9dad02f754971c4c5f6282da8fdff29e689029fa81379755bcec2eab62145ca9",
+    "interval_scores.parquet": "ad310771babeff7de949cc9daafda2ebfa99d657d9afd8319ee40d186e21c126",
+    "interval_summary.csv": "70d185dc247968275b685347042ad70767fd844eccaca618dbdcac7e191eab7a",
+    "models.csv": "15047dfe295cea47e1c383a5d08ff4d381b5ba812a7fbdfc9d1715487da56f60",
+    "points.parquet": "ced0249ace9ff2544d180b7b337112cf4a55559ccfa784ef5c8064b5bfe641de",
+    "point_by_id.csv": "01569550176a5bd7f080cd2dd649808e00b1dd32ea1fb59eb6e848b4d73d2948",
+    "point_by_volume_group.csv": "ded18d506c201e976d8858272e0a3c5c164607f57464454a4cd3edee45450b87",
+    "point_by_window.csv": "357b21d0c65568560ca153a560b940830f3870547d2639793a8b3acd2e535a62",
+    "point_scores.parquet": "f901699f623da31e9b9fd4543ffc77f5cb4f7ccbb7cf7665755dc89d1f10b2ae",
+    "point_summary.csv": "31a80d7e163dafa5bc088a1acfd2e24ba90b222807e347314e1a81d3e9a5d094",
+    "quantiles.parquet": "f2856e401a307773ddbc521b7e3aefd79188364f86e5ed4988baed92037524f4"
+  }
+}
