@@ -4,9 +4,13 @@ Dự án dùng dữ liệu **M5 Forecasting – Accuracy** để dự báo doanh
 
 ## Demo
 
-Ứng dụng Streamlit hiển thị **P3a** làm phương án chính. P3a dùng dự báo điểm để ước lượng nhu cầu và khoảng cách Q95 − Q50 của E5 để tính dự phòng. Hai phương án tham chiếu là **P1** (cùng dự báo điểm, dự phòng từ lịch sử) và **H** (thống kê lịch sử 56 ngày).
+Chọn cửa hàng, sản phẩm, ngày chốt, tồn cuối ngày và đơn đang về. Nhấn **Dự báo và đề xuất** để xem dự báo 28 ngày, lượng đặt và ngày nhận dự kiến. Khi đầu vào thay đổi, kết quả và tệp tải xuống vẫn thuộc lần chạy trước cho đến khi bạn nhấn nút lần nữa.
 
-Chọn cửa hàng, sản phẩm, ngày chốt, tồn cuối ngày và đơn đang về. Ứng dụng cập nhật lượng đặt, ngày nhận và các thành phần của ngưỡng. Ba thẻ cho phép xem dự báo 28 ngày, mô phỏng kho từ 1 đến 28 ngày và đối chiếu kết quả toàn tập. Có thể tải nhật ký CSV và kết quả JSON. Việc chuyển biểu đồ sang GRU hoặc xem nhật ký của P1 và H giữ nguyên đề xuất P3a.
+- **Dự báo điểm + phân vị** là phương án chính. LightGBM dự báo nhu cầu và dùng khoảng cách Q95 − Q50 để tính dự phòng.
+- **Dự báo điểm + dự phòng lịch sử** dùng cùng dự báo điểm và tính dự phòng từ độ lệch chuẩn lịch sử.
+- **Thống kê lịch sử** tính cả nhu cầu và dự phòng từ 56 ngày gần nhất.
+
+Ứng dụng hỗ trợ mô phỏng kho từ 1 đến 28 ngày, xem nhật ký từng phương án và tải kết quả CSV hoặc JSON. Thẻ **Đánh giá toàn tập** trình bày kết quả mô phỏng trên 297 chuỗi.
 
 Xem [tổng hợp cải tiến và cách hiệu chỉnh hệ số dự phòng](reports/p3a_improvements.md) và [ca dùng thử](#ca-dùng-thử).
 
@@ -18,10 +22,10 @@ Tập dữ liệu gồm **297 chuỗi sản phẩm–cửa hàng** thuộc nhóm
 |---|---|
 | Baseline dự báo điểm | Naive, seasonal naive, trung bình trượt, trung bình theo thứ, Croston SBA, ETS |
 | Dự báo điểm bằng học máy | LightGBM |
-| Dự báo phân vị từng ngày | LightGBM E5, GRU/PyTorch để đối chiếu |
+| Dự báo phân vị từng ngày | LightGBM với trọng số giảm theo thời gian |
 | Baseline phân vị | Phân vị thực nghiệm của doanh số 56 ngày gần nhất |
-| Dự báo phục vụ đặt hàng | Dự báo điểm cho ngày 1–3 và 4–10, độ phân tán từ E5 cho ngày 1–3 |
-| Chính sách đặt hàng | P3a, P1 và H cùng áp dụng (s, S) |
+| Dự báo phục vụ đặt hàng | Dự báo điểm cho ngày 1–3 và 4–10, độ phân tán từ Q95 − Q50 cho ngày 1–3 |
+| Chính sách đặt hàng | Ba phương án cùng áp dụng (s, S) |
 | Theo dõi thí nghiệm | MLflow, cấu hình TOML, CSV và metadata truy vết |
 
 Cấu hình hiện tại sử dụng **1.000 ngày chung từ d_942 đến d_1941**. Cả 297 chuỗi đều đã có giao dịch trước d_942.
@@ -31,7 +35,7 @@ Cấu hình hiện tại sử dụng **1.000 ngày chung từ d_942 đến d_194
 | Train | d_942–d_1605 | 664 ngày huấn luyện ban đầu |
 | Validation đầu | d_1606–d_1689 | Hiệu chỉnh k của từng phương án đặt hàng |
 | Validation sau | d_1690–d_1773 | Mô phỏng sau khi khóa k |
-| Test | d_1774–d_1941 | Chưa đánh giá cấu hình P3a |
+| Test | d_1774–d_1941 | Chưa đánh giá phương án chính |
 
 Dự báo ngày được đánh giá qua sáu đợt validation liên tiếp, mỗi đợt 28 ngày. Lịch sử huấn luyện mở rộng sau mỗi đợt. Mô phỏng cập nhật đầu vào mỗi ngày theo dữ liệu đã quan sát.
 
@@ -45,7 +49,7 @@ Pinball loss trung bình của bốn phân vị giảm từ **0,3886** xuống *
 
 [Danh sách đặc trưng theo đầu ra](docs/daily_forecast_inputs.md) giải thích 13 cột của dự báo điểm, 23 cột của Q05 và Q50, cùng 36 cột của Q90 và Q95.
 
-Trong [thử nghiệm trọng số E5–E7](reports/weighted_quantile_validation_results.md), E5 giảm thêm 0,089% pinball loss và tốt hơn ở 3 trong 6 đợt. E7 có lợi ở nhóm bán thấp nhưng làm tăng sai số toàn tập.
+[Ưu tiên dữ liệu gần đây](reports/weighted_quantile_validation_results.md) với trọng số giảm một nửa sau 365 ngày đưa pinball loss xuống **0,385331**, thấp hơn 6,62% so với phân vị lịch sử 56 ngày.
 
 ### Dự báo phân vị từng ngày trên cách chia gốc
 
@@ -66,11 +70,11 @@ Sau khi hiệu chỉnh với sàn 95,5%, mục tiêu vận hành vẫn là 95%. 
 
 | Phương án | k | Đáp ứng gộp | Thiếu (đơn vị) | Chi phí (USD) |
 |---|---:|---:|---:|---:|
-| **P3a** | 0,11 | 95,08% | 2.783 | **473,14** |
-| P1 | 0,17 | 94,70% | 2.994 | 474,35 |
-| H | 0,46 | 95,23% | 2.697 | 502,73 |
+| **Dự báo điểm + phân vị** | 0,11 | 95,08% | 2.783 | **473,14** |
+| Dự báo điểm + dự phòng lịch sử | 0,17 | 94,70% | 2.994 | 474,35 |
+| Thống kê lịch sử | 0,46 | 95,23% | 2.697 | 502,73 |
 
-P3a có chi phí thấp hơn H **5,89%** và thiếu thêm **86 đơn vị**. P1 chưa đạt mục tiêu. Xem [thiết kế và kết quả mô phỏng](reports/daily_policy_validation_results.md). Các [thí nghiệm chính sách trước đây](reports/week10_final_conclusions.md) dùng cấu hình khác.
+Phương án chính có chi phí thấp hơn thống kê lịch sử **5,89%** và thiếu thêm **86 đơn vị**. Dự báo điểm với dự phòng lịch sử chưa đạt mục tiêu. Xem [thiết kế và kết quả mô phỏng](reports/daily_policy_validation_results.md). Các [thí nghiệm chính sách trước đây](reports/week10_final_conclusions.md) dùng cấu hình khác.
 
 ## Chuẩn bị dữ liệu
 
@@ -90,7 +94,7 @@ Sau khi cài môi trường Python như hướng dẫn bên dưới, chạy lầ
 
 Giữ seed 29 và đối chiếu danh sách trong `configs/subset_ids.csv` để tái tạo đúng tập con. Chi tiết cách chọn dữ liệu ở [tài liệu giả định](docs/assumptions.md).
 
-Demo cần `data/processed/subset_long.parquet` cùng năm tệp dự báo, đầu vào đặt hàng và bảng so sánh trong [cấu hình demo](configs/demo.toml). Các nguồn được ghim trong cấu hình và kiểm tra checksum khi nạp, nên cần dùng đúng phiên bản dữ liệu tương ứng. **Một bản clone chỉ chứa các tệp trong Git chưa đủ để chạy demo hoặc build image.**
+Demo cần `data/processed/subset_long.parquet` cùng bốn tệp dự báo, đầu vào đặt hàng và bảng so sánh trong [cấu hình demo](configs/demo.toml). Các nguồn được ghim trong cấu hình và kiểm tra checksum khi nạp, nên cần dùng đúng phiên bản dữ liệu tương ứng. **Một bản clone chỉ chứa các tệp trong Git chưa đủ để chạy demo hoặc build image.**
 
 ## Chạy bằng Python
 
@@ -131,9 +135,9 @@ Lệnh kiểm tra demo cần trả về `status: PASSED`; health chuyển sang `
 
 ### Ca dùng thử
 
-Mở **CA_3 / FOODS_1_190 / d_1689** với 9 đơn vị tồn, 4 đơn vị về ngày d_1691 và mô phỏng 28 ngày. Vị thế kho bằng 13, vừa chạm ngưỡng P3a. P3a đặt **26** để nâng vị thế lên 39, P1 đặt **0** và H đặt **32**. Đổi tồn kho lên 10 để thấy P3a dừng đặt khi vị thế vượt ngưỡng.
+Mở **CA_3 / FOODS_1_190 / d_1689** với 9 đơn vị tồn, 4 đơn vị về ngày d_1691 và mô phỏng 28 ngày. Nhấn **Dự báo và đề xuất**. Vị thế kho bằng 13, vừa chạm ngưỡng đặt. Phương án chính đặt **26** để nâng vị thế lên 39, dự báo điểm với dự phòng lịch sử đặt **0** và thống kê lịch sử đặt **32**. Đổi tồn kho lên 10 rồi nhấn nút lần nữa để thấy phương án chính dừng đặt khi vị thế vượt ngưỡng.
 
-Ở ca mặc định, P3a và P1 cùng đáp ứng 105/107 đơn vị, H đáp ứng 107/107. Kết quả toàn tập ở thẻ riêng dùng trạng thái ban đầu chung của thí nghiệm, độc lập với đầu vào của ca mẫu.
+Ở ca mặc định, hai phương án dùng dự báo điểm cùng đáp ứng 105/107 đơn vị, thống kê lịch sử đáp ứng 107/107. Kết quả toàn tập ở thẻ riêng dùng trạng thái ban đầu chung của thí nghiệm, độc lập với đầu vào của ca mẫu.
 
 ## Kiểm thử và đối chiếu dự báo
 
@@ -183,7 +187,7 @@ tests/           Kiểm thử dữ liệu, mô hình, mô phỏng và ứng dụ
 - **Khoảng dự báo:** độ phủ không phải độ chính xác dự báo điểm hoặc tỷ lệ lượng hàng được đáp ứng. q95 không bảo đảm fill rate 95%.
 - **Kịch bản demo:** thời gian chờ 3 ngày, lưu kho 20%/năm, phí đặt 0 và mục tiêu đáp ứng 95% là giả định mô phỏng. Giá bán được dùng đại diện giá trị hàng, không phải giá vốn thực tế.
 - **Phạm vi chi phí:** gồm lưu kho và phí đặt theo cấu hình; chưa gồm mua hàng, lợi nhuận hay phạt mất bán. Kết quả không phải tiền tiết kiệm đã đạt tại kho doanh nghiệp.
-- **Phạm vi quyết định** — P3a được chọn trước khi chạy mô phỏng. Người dùng quyết định có đặt hàng hay không. Mức đáp ứng gộp 95% không bảo đảm từng sản phẩm đạt 95%.
+- **Phạm vi quyết định** — Dự báo điểm kết hợp phân vị được chọn trước khi chạy mô phỏng. Người dùng quyết định có đặt hàng hay không. Mức đáp ứng gộp 95% không bảo đảm từng sản phẩm đạt 95%.
 
 ## Tài liệu kỹ thuật
 

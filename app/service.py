@@ -104,10 +104,8 @@ def load_sources(config_path=DEFAULT_CONFIG):
     e5 = pd.read_parquet(files["e5"], filters=[("origin_day", "in", origins)])
     e5[QUANTILES] = np.maximum(0., np.sort(e5[QUANTILES].to_numpy(), axis=1))
     point = pd.read_parquet(files["point"], columns=["id", "day", "block_rate"])
-    gru = pd.read_parquet(files["gru"], columns=["id", "day", *QUANTILES])
     daily = e5[["id", "origin_day", "day", "date", "horizon", *QUANTILES]].merge(
-        point, on=["id", "day"], validate="one_to_one").merge(
-        gru, on=["id", "day"], suffixes=("", "_gru"), validate="one_to_one")
+        point, on=["id", "day"], validate="one_to_one")
     daily = daily.set_index(["id", "origin_day", "horizon"]).sort_index()
     if (not daily.index.equals(pd.MultiIndex.from_product([ids, origins, range(1, 29)]))
             or not np.isfinite(daily[["block_rate", *QUANTILES]].to_numpy()).all()):
@@ -122,7 +120,7 @@ def load_sources(config_path=DEFAULT_CONFIG):
         raise ValueError("Dữ liệu biểu đồ không khớp ngưỡng đặt hàng.")
     return DemoSources(daily, inputs, history, metadata, comparison, defaults,
                        load_inventory_cost_config(), load_service_config().primary_target,
-                       split, day_one, multipliers, {k: f.parent.name for k, f in files.items() if k != "gru"})
+                       split, day_one, multipliers, {("quantiles" if k == "e5" else k): f.parent.name for k, f in files.items()})
 
 
 def _editor_units(value):
@@ -189,9 +187,15 @@ def summary_table(result):
 
 def plan_payload(result, sources):
     replay = result["replay"]
-    return {"request": result["request"], "initial_decisions": result["initial"],
-            "summaries": replay.summaries, "pending_after_replay": replay.pending_orders,
+
+    def named_rows(rows):
+        return [dict(row, policy=LABELS[row["policy"]]) for row in rows]
+
+    return {"request": result["request"], "initial_decisions": named_rows(result["initial"]),
+            "summaries": named_rows(replay.summaries),
+            "pending_after_replay": {LABELS[k]: v for k, v in replay.pending_orders.items()},
             "sources": sources.provenance, "scope": "validation_demo", "test_evaluated": False,
-            "primary_policy": PRIMARY, "comparison_policies": ["P1", "H"],
-            "selection_basis": "preset_before_replay", "multipliers": sources.multipliers,
+            "primary_policy": LABELS[PRIMARY], "comparison_policies": [LABELS["P1"], LABELS["H"]],
+            "selection_basis": "preset_before_replay",
+            "multipliers": {LABELS[k]: v for k, v in sources.multipliers.items()},
             "calibration_floor": sources.defaults["calibration_floor"], "target": sources.target}

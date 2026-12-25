@@ -64,7 +64,7 @@ def controls(sources):
                        "quantity": st.column_config.NumberColumn("Số lượng", min_value=0, step=1)})
     st.caption("Thêm hoặc xóa dòng để sửa đơn. Nhập 0 nếu chưa có hàng đang về.")
     days = st.slider("Số ngày mô phỏng", 1, 28, 28, key="simulation_days")
-    st.caption("Kết quả cập nhật khi bạn đổi đầu vào. Tồn kho và đơn đang về là giả định.")
+    st.caption("Tồn kho và đơn đang về là giả định cho lần mô phỏng này.")
     return series, store, labels[series], origin, stock, pending, days
 
 
@@ -72,7 +72,7 @@ def recommendation(result):
     d = result["initial"][0]
     pos, s, target = d["inventory_position_before"], d["reorder_point"], d["order_up_to"]
     with st.container(border=True):
-        st.badge("Phương án chính · P3a", icon=":material/inventory_2:", color="blue")
+        st.badge(f"Phương án chính · {LABELS[PRIMARY]}", icon=":material/inventory_2:", color="blue")
         left, mid, right, end = st.columns(4)
         left.metric("Đề xuất đặt ngay", f'{d["order_quantity"]} đơn vị')
         mid.metric("Vị thế kho", pos, help="Tồn cuối ngày cộng tất cả đơn đang về")
@@ -89,14 +89,14 @@ def recommendation(result):
             st.markdown(f'Vị thế **{pos}** ({d["on_hand"]} tồn + {d["on_order_before"]} đang về) '
                         f'cao hơn ngưỡng **{s}**. Chưa cần đặt thêm.')
         p1, history = result["initial"][1:]
-        st.caption(f'Đặt ngay theo phương án tham chiếu · P1 (điểm + dự phòng lịch sử) '
-                   f'**{p1["order_quantity"]} đơn vị** · H (thống kê lịch sử) '
+        st.caption(f'{LABELS["P1"]} · '
+                   f'**{p1["order_quantity"]} đơn vị**   |  {LABELS["H"]} · '
                    f'**{history["order_quantity"]} đơn vị**')
         with st.expander("Cách tính ngưỡng và lượng đặt của ba phương án"):
-            st.markdown("**P3a** cộng dự báo điểm 3 ngày chờ hàng vào phần dự phòng. "
+            st.markdown("**Dự báo điểm + phân vị** dùng tổng dự báo điểm 3 ngày chờ hàng và dự phòng k × B. "
                         "Độ bất định B là căn tổng bình phương của ba chênh lệch Q95 − Q50 theo ngày. "
-                        "**P1** giữ cùng dự báo điểm, dùng độ lệch chuẩn của tổng 3 ngày trong lịch sử. "
-                        "**H** tính cả nhu cầu và dự phòng từ 56 ngày gần nhất.")
+                        "**Dự báo điểm + dự phòng lịch sử** dùng độ lệch chuẩn của tổng 3 ngày làm B. "
+                        "**Thống kê lịch sử** tính cả nhu cầu và dự phòng từ 56 ngày gần nhất.")
             st.dataframe(pd.DataFrame([{
                 "Phương án": LABELS[r["policy"]], "k": r["k"], "Nhu cầu 3 ngày": r["lead_demand"],
                 "B": r["risk"], "Dự phòng k × B": r["safety_stock"], "Bù 7 ngày": r["cover_demand"],
@@ -107,20 +107,13 @@ def recommendation(result):
 
 
 def show_forecast(sources, series, origin):
-    daily = sources.daily(series, origin)
-    gru = st.toggle("Xem GRU để đối chiếu dự báo", key="gru")
-    if gru:
-        daily = daily[["date", "day", "horizon", "q05_gru", "q50_gru", "q90_gru", "q95_gru"]]
-        daily = daily.rename(columns=lambda key: key.removesuffix("_gru"))
-        st.caption("GRU chỉ dùng để đối chiếu. Lượng đặt vẫn dùng dự báo điểm LightGBM và phân vị E5.")
-    else:
-        daily = daily[["date", "day", "horizon", "block_rate", "q05", "q50", "q90", "q95"]]
-        st.caption("LightGBM · Đường cam là dự báo điểm. Dải xanh là khoảng Q05–Q95 của E5. "
-                   "Hai vạch đứt đánh dấu hết 3 ngày chờ hàng và hết 7 ngày bù tiếp theo.")
+    daily = sources.daily(series, origin)[["date", "day", "horizon", "block_rate", "q05", "q50", "q90", "q95"]]
+    st.caption("LightGBM · Đường cam là dự báo điểm. Dải xanh là khoảng dự báo Q05–Q95. "
+               "Hai vạch đứt đánh dấu hết 3 ngày chờ hàng và hết 7 ngày bù tiếp theo.")
     chart, crossing = forecast_chart(daily)
     st.plotly_chart(chart, key="forecast_plot", alt="Dự báo doanh số 28 ngày và các phân vị")
     if crossing:
-        st.warning(f"Có {crossing} ngày đảo thứ tự phân vị trong dự báo đối chiếu.")
+        st.warning(f"Có {crossing} ngày đảo thứ tự phân vị trong dự báo.")
     st.caption("Q50 là trung vị. Q95 mô tả nhu cầu của từng ngày. Mức đáp ứng 95% được đo riêng theo số đơn vị bán được.")
     with st.expander("Bảng dự báo từng ngày"):
         st.dataframe(daily.drop(columns=["day", "horizon"]).rename(columns={
@@ -137,7 +130,7 @@ def show_replay(result, sources):
     if not replay.summaries[0]["total_demand"]:
         st.info("Không có nhu cầu trong kỳ. Tỷ lệ đáp ứng không xác định.")
     elif replay.summaries[0]["status"] == "below_target":
-        st.warning("P3a chưa đạt mục tiêu 95% trong kịch bản này.")
+        st.warning("Phương án dự báo điểm kết hợp phân vị chưa đạt mục tiêu 95% trong kịch bản này.")
     if len({r["total_fulfilled"] for r in replay.summaries}) > 1:
         st.caption("Số lượng đáp ứng khác nhau. Hãy đối chiếu cả lượng thiếu khi so chi phí.")
     policy = st.segmented_control("Xem diễn biến", list(LABELS), format_func=LABELS.get,
@@ -151,8 +144,9 @@ def show_replay(result, sources):
                    "fulfilled": "Đáp ứng", "lost_sales": "Thiếu", "order_placed": "Đặt thêm",
                    "closing_stock": "Tồn cuối", "on_order": "Đang về"}
         st.dataframe(daily[list(mapping)].rename(columns=mapping), hide_index=True, alt="Nhật ký kho")
+    ledger = replay.daily.assign(policy=replay.daily.policy.map(LABELS))
     with st.container(horizontal=True):
-        st.download_button("Nhật ký ba phương án · CSV", replay.daily.to_csv(index=False).encode("utf-8-sig"),
+        st.download_button("Nhật ký ba phương án · CSV", ledger.to_csv(index=False).encode("utf-8-sig"),
                            "inventory_daily.csv", "text/csv", on_click="ignore", icon=":material/download:")
         st.download_button("Đầu vào và kết quả · JSON",
                            json.dumps(plan_payload(result, sources), ensure_ascii=False, allow_nan=False, indent=2),
@@ -162,23 +156,30 @@ def show_replay(result, sources):
 def show_validation(sources):
     table = sources.comparison.set_index("method")
     main, baseline = table.loc[PRIMARY], table.loc["H"]
-    st.subheader("Kết quả trên 297 chuỗi · 84 ngày sau")
-    st.caption("Từ d_1690 đến d_1773 · Tất cả sản phẩm và cửa hàng. Bảng này độc lập với kịch bản đang nhập.")
-    st.dataframe(pd.DataFrame([{
-        "Phương án": LABELS[key], "k": row.k, "Đáp ứng": f"{row.pooled_fill:.2%}",
-        "Thiếu (đv)": int(row.lost_units), "Chi phí (USD)": round(row.cost_usd, 2),
+    st.subheader("Kết quả trên 297 chuỗi trong 84 ngày cuối validation")
+    st.caption("Từ d_1690 đến d_1773 · Kết quả toàn tập độc lập với kịch bản của từng sản phẩm.")
+    comparison = pd.DataFrame([{
+        "Phương án": LABELS[key], "k": row.k, "Nhu cầu (đv)": int(row.demand),
+        "Đáp ứng (đv)": int(row.fulfilled), "Thiếu (đv)": int(row.lost_units),
+        "Đáp ứng (%)": round(row.pooled_fill * 100, 2), "Chi phí (USD)": round(row.cost_usd, 2),
         "Đạt 95%": "Đạt" if row.meets_95 else "Chưa đạt",
-    } for key, row in table.iterrows()]), hide_index=True, alt="Đối chiếu giai đoạn sau khi khóa k")
-    st.markdown(f"**P3a** giảm **{number(baseline.cost_usd-main.cost_usd)} USD** "
-                f"({number(-main.cost_change_pct_vs_H)}%) so với H, "
-                f"nhưng thiếu thêm **{int(main.lost_units-baseline.lost_units)} đơn vị**. "
-                "P1 có mức đáp ứng dưới 95%.")
+    } for key, row in table.iterrows()])
+    st.dataframe(comparison, hide_index=True, alt="Đối chiếu giai đoạn sau khi khóa k",
+                 column_config={"Đáp ứng (%)": st.column_config.NumberColumn(format="%.2f")})
+    st.markdown(f"**{LABELS[PRIMARY]}** giảm **{number(baseline.cost_usd-main.cost_usd)} USD** "
+                f"({number(-main.cost_change_pct_vs_H)}%) so với thống kê lịch sử. "
+                "Cả hai đạt mục tiêu đáp ứng 95% trên toàn tập.")
+    st.markdown(f"Lượng thiếu là số đơn vị khách cần nhưng kho không đủ hàng để bán. "
+                f"Phương án chính thiếu thêm **{int(main.lost_units):,} − {int(baseline.lost_units):,} "
+                f"= {int(main.lost_units-baseline.lost_units)} đơn vị** trong cả kỳ.".replace(",", "."))
+    st.caption("Chi phí trong bảng chưa tính thiệt hại do mất bán. "
+               "Phương án dự báo điểm với dự phòng lịch sử có mức đáp ứng dưới 95%.")
     st.markdown("**Vì sao dùng k = 0,11?** Trong 84 ngày đầu (d_1606–d_1689), mỗi phương án thử "
                 "201 giá trị k từ 0 đến 2, bước 0,01. Chọn chi phí thấp nhất trong các cấu hình đáp ứng "
                 "ít nhất 95,5% tổng nhu cầu. Sau đó giữ nguyên k trong 84 ngày tiếp theo.")
     st.caption("Biên 0,5 điểm phần trăm được cộng vào mục tiêu 95% lúc hiệu chỉnh. "
                "Mục tiêu đánh giá vẫn là 95%. Đây là mô phỏng trên validation, chưa bảo đảm hiệu quả ngoài mẫu.")
-    st.download_button("Tải đối chiếu · CSV", sources.comparison.to_csv(index=False).encode("utf-8-sig"),
+    st.download_button("Tải đối chiếu · CSV", comparison.to_csv(index=False).encode("utf-8-sig"),
                        "validation.csv", "text/csv", on_click="ignore", icon=":material/download:")
 
 
@@ -192,19 +193,42 @@ except (OSError, ValueError, KeyError, TypeError) as error:
 
 with st.sidebar:
     sku, location, item, cutoff, inventory, orders, length = controls(source)
-st.caption(f"{location}   /   {item}   ·   {day_label(source, cutoff)}   ·   Chờ hàng 3 ngày   ·   Bù 7 ngày")
-try:
-    pipeline = pending_from_editor(orders, origin_day=cutoff, day_one=source.day_one.isoformat())
-    plan = evaluate_request(source, series_id=sku, origin_day=cutoff, on_hand=inventory,
-                            pending_orders=pipeline, simulation_days=length)
-except (ValueError, KeyError, TypeError) as error:
-    st.error(str(error))
+    submitted = st.button("Dự báo và đề xuất", key="submit_plan", type="primary", width="stretch")
+
+if submitted:
+    st.session_state.pop("submitted_plan", None)
+    try:
+        pipeline = pending_from_editor(orders, origin_day=cutoff, day_one=source.day_one.isoformat())
+        result = evaluate_request(source, series_id=sku, origin_day=cutoff, on_hand=inventory,
+                                  pending_orders=pipeline, simulation_days=length)
+        st.session_state.submitted_plan = (result, location, item, orders.copy())
+    except (ValueError, KeyError, TypeError) as error:
+        st.error(str(error))
+        st.stop()
+
+if "submitted_plan" not in st.session_state:
+    st.info("Chọn cửa hàng, sản phẩm và ngày quyết định ở thanh bên. "
+            "Nhập tồn kho và hàng đang về, sau đó nhấn **Dự báo và đề xuất**.")
+    st.subheader("Cách tính lượng đặt")
+    st.markdown("Ứng dụng dùng dự báo điểm và phân vị LightGBM để tính lượng cần đặt cho "
+                "**3 ngày chờ hàng** và **7 ngày bổ sung tiếp theo**. "
+                "Bạn có thể xem dự báo 28 ngày, so sánh ba phương án và tải nhật ký mô phỏng.")
     st.stop()
+
+plan, selected_store, selected_item, selected_orders = st.session_state.submitted_plan
+request = plan["request"]
+if ((sku, cutoff, inventory, length) != (request["series_id"], request["origin_day"],
+                                       request["on_hand"], request["simulation_days"])
+        or not orders.equals(selected_orders)):
+    st.warning("Bạn đã sửa đầu vào. Kết quả và tệp tải xuống vẫn thuộc lần chạy trước. "
+               "Nhấn **Dự báo và đề xuất** để cập nhật.")
+st.caption(f'{selected_store} / {selected_item} · {day_label(source, request["origin_day"])} · '
+           f'Chờ hàng 3 ngày · Bù 7 ngày · Mô phỏng {request["simulation_days"]} ngày')
 recommendation(plan)
 forecast_tab, replay_tab, validation_tab = st.tabs(
     ["Dự báo 28 ngày", "Mô phỏng kho", "Đánh giá toàn tập"], on_change="rerun", key="view")
 if forecast_tab.open:
-    show_forecast(source, sku, cutoff)
+    show_forecast(source, request["series_id"], request["origin_day"])
 if replay_tab.open:
     show_replay(plan, source)
 if validation_tab.open:

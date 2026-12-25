@@ -15,14 +15,14 @@ def check_demo():
     defaults = sources.defaults
     day = sources.origins[0]
     params = {"series_id": defaults["series_id"], "origin_day": day, "on_hand": defaults["on_hand"],
-                  "pending_orders": {day + 2: defaults["pending_units"]}, "simulation_days": 28}
+              "pending_orders": {day + 2: defaults["pending_units"]}, "simulation_days": 28}
     result = evaluate_request(sources, **params)
     payload = plan_payload(result, sources)
     json.dumps(payload, allow_nan=False)
     orders = [d["order_quantity"] for d in result["initial"]]
     filled = [s["total_fulfilled"] for s in result["replay"].summaries]
     _require([d["policy"] for d in result["initial"]] == ["P3a", "P1", "H"], "Unexpected policies")
-    _require(payload["primary_policy"] == "P3a" and orders == [26, 0, 32], "Default order changed")
+    _require(payload["primary_policy"] == "Dự báo điểm + phân vị" and orders == [26, 0, 32], "Default order changed")
     _require(filled == [105, 105, 107], "Replay changed")
     _require(sources.history.day.max() == 1773, "Demo must end at validation")
     history = sources.history.copy()
@@ -33,7 +33,7 @@ def check_demo():
     high = evaluate_request(sources, **(params | {"on_hand": 60}))
     _require(all(d["order_quantity"] == 0 for d in high["initial"]), "Unexpected order at high stock")
     return {"status": "PASSED", "scope": payload["scope"], "n_series": len(sources.metadata),
-            "primary_policy": payload["primary_policy"], "multipliers": sources.multipliers,
+            "primary_policy": payload["primary_policy"], "multipliers": payload["multipliers"],
             "default_order_units": orders, "default_fulfilled_units": filled,
             "future_labels_leave_initial_decisions_unchanged": True,
             "model_trained": False, "inventory_test_evaluated": False}

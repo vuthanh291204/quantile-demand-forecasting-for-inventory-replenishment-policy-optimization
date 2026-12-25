@@ -39,6 +39,11 @@ def make_app():
     return AppTest.from_file(REPO_ROOT / "app" / "streamlit_app.py", default_timeout=60).run()
 
 
+def submit(a):
+    a.button(key="submit_plan").click().run()
+    assert not a.exception
+
+
 def open_tab(a, index):
     a.session_state["view"] = a.tabs[index].label
     a.run()
@@ -141,10 +146,11 @@ def test_saved_comparison_and_validation_boundary(sources):
 
 def test_default_ui_and_policy_switch_preserve_primary():
     a = make_app()
-    assert not a.exception
+    assert not a.exception and not a.metric and not a.tabs
+    assert a.button(key="submit_plan").label == "Dự báo và đề xuất"
+    submit(a)
+    assert not a.toggle
     assert [m.value for m in a.metric] == ["26 đơn vị", "13", "13", "39"]
-    a.toggle(key="gru").set_value(True).run()
-    assert a.metric[0].value == "26 đơn vị"
     open_tab(a, 1)
     assert len(a.get("download_button")) == 2
     assert a.session_state["result_policy"] == "P3a"
@@ -156,24 +162,49 @@ def test_default_ui_and_policy_switch_preserve_primary():
     table = next(e.value for e in a.dataframe if "Đạt 95%" in e.value)
     assert table["Đạt 95%"].tolist() == ["Đạt", "Chưa đạt", "Đạt"]
     assert len(a.get("download_button")) == 1
+    assert table["Phương án"].tolist() == ["Dự báo điểm + phân vị", "Dự báo điểm + dự phòng lịch sử", "Thống kê lịch sử"]
+    assert table["Đáp ứng (đv)"].tolist() == [53741, 53530, 53827]
+    assert table["Thiếu (đv)"].tolist() == [2783, 2994, 2697]
 
 
-def test_inputs_recompute_immediately():
+def test_inputs_only_recompute_on_submit(monkeypatch):
+    import app.service
+
+    calls = []
+
+    def track(sources, **params):
+        calls.append(params)
+        return evaluate_request(sources, **params)
+
+    monkeypatch.setattr(app.service, "evaluate_request", track)
     a = make_app()
+    assert not calls
+    submit(a)
     a.number_input(key="stock").set_value(60).run()
+    assert a.metric[0].value == "26 đơn vị"
+    assert a.warning and "lần chạy trước" in a.warning[0].value
+    open_tab(a, 1)
+    assert len(calls) == 1
+    submit(a)
+    assert not a.warning
     assert a.metric[0].value == "0 đơn vị"
     a.selectbox(key="origin").set_value(1717).run()
     a.selectbox(key="store").set_value("TX_2").run()
     assert not a.exception and not a.error
+    assert len(calls) == 2
+    assert a.session_state["submitted_plan"][0]["request"]["series_id"] == DEFAULT_ID
+    submit(a)
+    assert len(calls) == 3 and calls[-1]["origin_day"] == 1717
     assert a.metric[1].value == "64"
     assert a.selectbox(key="series_TX_2").value.endswith("TX_2_evaluation")
 
 
 def test_invalid_editor_input_clears_old_result():
     a = make_app()
+    submit(a)
     a.session_state[f"pending_{DEFAULT_ID}_1689"] = {
         "edited_rows": {0: {"quantity": 1.5}}, "added_rows": [], "deleted_rows": []}
-    a.run()
+    submit(a)
     assert a.error and "số nguyên" in a.error[0].value
     assert not a.metric
 
@@ -182,12 +213,14 @@ def test_no_demand_and_unmet_target_ui_are_explicit():
     a = make_app()
     a.selectbox(key="store").set_value("TX_2").run()
     a.selectbox(key="series_TX_2").set_value("FOODS_2_177_TX_2_evaluation").run()
+    submit(a)
     open_tab(a, 1)
     assert any("không xác định" in element.value for element in a.info)
     a.selectbox(key="store").set_value("CA_3").run()
     a.selectbox(key="series_CA_3").set_value("FOODS_1_106_CA_3_evaluation").run()
     a.number_input(key="stock").set_value(0)
     a.slider(key="simulation_days").set_value(1).run()
+    submit(a)
     assert any("chưa đạt mục tiêu" in element.value for element in a.warning)
 
 
@@ -213,6 +246,8 @@ def test_download_keeps_preset_even_if_alternative_costs_less(sources):
     assert payload["summaries"][1]["decision_and_future_total_cost"] < (
         payload["summaries"][0]["decision_and_future_total_cost"])
     assert payload["selection_basis"] == "preset_before_replay"
-    assert payload["primary_policy"] == "P3a"
-    assert payload["comparison_policies"] == ["P1", "H"]
-    assert payload["initial_decisions"] == result["initial"]
+    assert payload["primary_policy"] == "Dự báo điểm + phân vị"
+    assert payload["comparison_policies"] == ["Dự báo điểm + dự phòng lịch sử", "Thống kê lịch sử"]
+    assert [r["order_quantity"] for r in payload["initial_decisions"]] == [26, 0, 32]
+    assert all(f'"{code}"' not in json.dumps(payload) for code in ["P3a", "P1", "H", "E5"])
+    assert not any("gru" in path for path, _, _ in source_fingerprint())

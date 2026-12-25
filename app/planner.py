@@ -9,8 +9,8 @@ from src.simulation.inventory import _integer
 from src.simulation.planning import normalize_pending
 
 PRIMARY = "P3a"
-LABELS = {"P3a": "P3a · Điểm + phân vị E5", "P1": "P1 · Điểm + dự phòng lịch sử",
-          "H": "H · Thống kê lịch sử"}
+LABELS = {PRIMARY: "Dự báo điểm + phân vị", "P1": "Dự báo điểm + dự phòng lịch sử",
+          "H": "Thống kê lịch sử"}
 
 
 @dataclass(frozen=True)
@@ -82,7 +82,7 @@ class DailyPlanner:
             "arrival_date": self.calendar_date(arrival).isoformat() if arrival else None,
             "reorder_point": threshold, "order_up_to": target, "is_closed": closed,
             "lead_demand": mean, "cover_demand": cover, "risk": risk, "safety_stock": buffer,
-            "risk_source": "E5" if policy == PRIMARY else "historical_std",
-            "demand_source": "historical" if policy == "H" else "block_rate",
+            "risk_source": "Chênh lệch Q95 − Q50" if policy == PRIMARY else "Độ lệch chuẩn lịch sử",
+            "demand_source": "Thống kê lịch sử" if policy == "H" else "Dự báo điểm LightGBM",
             "k": self.k[policy],
         }

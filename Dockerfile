@@ -25,7 +25,6 @@ COPY reports/daily_validation/f2a4b6cabb564abda5ebfee262e953cb/rates.parquet ./r
 COPY reports/quantiles/weighted_validation/60927012ef3c48868659e0a59d0e3e0d/E5.parquet ./reports/quantiles/weighted_validation/60927012ef3c48868659e0a59d0e3e0d/E5.parquet
 COPY reports/simulation/daily_policies/720b52d9631245bdb4e84d9838e06f90/components.parquet ./reports/simulation/daily_policies/720b52d9631245bdb4e84d9838e06f90/components.parquet
 COPY reports/simulation/daily_policies/720b52d9631245bdb4e84d9838e06f90/later_comparison.csv ./reports/simulation/daily_policies/720b52d9631245bdb4e84d9838e06f90/later_comparison.csv
-COPY reports/demo/forecast_bundles/9c94cca2343a4e209d031079f5c34766/gru_quantile.parquet ./reports/demo/forecast_bundles/9c94cca2343a4e209d031079f5c34766/gru_quantile.parquet
 
 USER demo
 
