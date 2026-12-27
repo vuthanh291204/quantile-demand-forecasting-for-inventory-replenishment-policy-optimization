@@ -1,0 +1,89 @@
+{
+  "split": {
+    "first_day": 1,
+    "train_end": 1605,
+    "valid_end": 1773,
+    "last_day": 1941,
+    "horizon": 28,
+    "closed_month": 12,
+    "closed_day": 25
+  },
+  "history_start": 942,
+  "k": {
+    "P3a": 0.11,
+    "P1": 0.17,
+    "H": 0.46
+  },
+  "target": 0.95,
+  "valuation_day": 1773,
+  "initial_safety": 2,
+  "lead": 3,
+  "cover": 7,
+  "history": 56,
+  "point": {
+    "objective": "regression",
+    "n_estimators": 100,
+    "learning_rate": 0.04,
+    "num_leaves": 9,
+    "min_child_samples": 500,
+    "random_state": 29,
+    "n_jobs": 4,
+    "verbosity": -1
+  },
+  "costs": {
+    "holding": {
+      "annual_holding_rate": 0.2,
+      "days_per_year": 365
+    },
+    "fixed_order_cost": 0.0
+  },
+  "quantiles": {
+    "quantiles": [
+      0.05,
+      0.5,
+      0.9,
+      0.95
+    ],
+    "origin_stride": 28,
+    "model_params": {
+      "objective": "quantile",
+      "n_estimators": 500,
+      "learning_rate": 0.05,
+      "num_leaves": 31,
+      "min_child_samples": 50,
+      "random_state": 29,
+      "n_jobs": 4,
+      "verbosity": -1
+    },
+    "experiment_name": "week4-quantile-forecasting"
+  },
+  "features": {
+    "lags": [
+      7,
+      14,
+      28
+    ],
+    "rolling_windows": [
+      7,
+      28
+    ],
+    "closed_month": 12,
+    "closed_day": 25
+  },
+  "half_life": 365,
+  "retrospective": true,
+  "test_previously_seen_in_other_experiments": true,
+  "input_sha256": {
+    "data/processed/subset_long.parquet": "3324375dc69ef1594b6818adc18131190a84c9b493ce7ae531955c9536c571f3",
+    "reports/quantiles/common_window_validation/be5cd61034aa471e9d4e498361681630/source_effective_config.json": "eb5518472268e63bef9d0a047cd68fb932ddc9f94e14a8c06aaa710df469712d",
+    "reports/quantiles/common_window_validation/be5cd61034aa471e9d4e498361681630/training_audit.csv": "63b53f0f362813c11cd60fcc1953ab8b1224a34945beaf29c177f6d3b8f1b569",
+    "reports/quantiles/common_window_validation/be5cd61034aa471e9d4e498361681630/forecasts_valid.csv": "8a1a782211ca9035387d50ab35eacaad2f5391bca5d6499ebf764c36860e4b1e",
+    "reports/quantiles/common_window_validation/be5cd61034aa471e9d4e498361681630/summary.csv": "36cbbd4587e7f1ffbc9173af0d55a10b05bb922bf13d2f963dd48a5a516b009d",
+    "reports/quantiles/common_window_validation/be5cd61034aa471e9d4e498361681630/cohort_audit.csv": "344c96e564544699b1bc1b1a574b75c553141d346c753840348a707f090149a6",
+    "reports/simulation/daily_policies/720b52d9631245bdb4e84d9838e06f90/later_comparison.csv": "f46f18b1e208eead7277c87c2fdad8ac9d0849b88ec03a16a5a16ff4367f2f4f",
+    "data/raw/calendar.csv": "d12b5914ef03e66649adf5dd9e996e6602251c22b7a6af8f1f7e3aa12f8860f5",
+    "configs/inventory_costs.toml": "b58e69bf5ba6c8d7c17d614891262c45e2a2e7d7f99c60866fc38e1d7ebc41de",
+    "configs/split.toml": "b7b674d7c876419998a11fe70e944ad54552bf9e02cc0c3f875a05031e14b404",
+    "src/evaluation/run_daily_holdout.py": "db686648823a37113aba8bd50bd1f99655789d9f51508b1fecf04ca006187000"
+  }
+}

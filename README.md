@@ -35,11 +35,15 @@ Cấu hình hiện tại sử dụng **1.000 ngày chung từ d_942 đến d_194
 | Train | d_942–d_1605 | 664 ngày huấn luyện ban đầu |
 | Validation đầu | d_1606–d_1689 | Hiệu chỉnh k của từng phương án đặt hàng |
 | Validation sau | d_1690–d_1773 | Mô phỏng sau khi khóa k |
-| Test | d_1774–d_1941 | Chưa đánh giá phương án chính |
+| Test | d_1774–d_1941 | Đánh giá hồi cứu trên 168 ngày với hệ số dự phòng đã khóa |
 
 Dự báo ngày được đánh giá qua sáu đợt validation liên tiếp, mỗi đợt 28 ngày. Lịch sử huấn luyện mở rộng sau mỗi đợt. Mô phỏng cập nhật đầu vào mỗi ngày theo dữ liệu đã quan sát.
 
 ## Kết quả thực nghiệm
+
+### Test trên 168 ngày cuối
+
+Trên 297 chuỗi, LightGBM đạt RMSSE 0,7521 so với 0,7632 của ETS và pinball loss trung bình 0,408511 so với 0,441683 của phân vị lịch sử. Dự báo điểm kết hợp phân vị giảm 4,60% chi phí lưu kho so với thống kê lịch sử nhưng chỉ đáp ứng **94,96%**, dưới mục tiêu 95%. Chỉ thống kê lịch sử đạt mục tiêu với 95,11%. Giai đoạn này từng xuất hiện trong các thí nghiệm cũ. Xem [kết quả test, giới hạn và lệnh tái lập](reports/daily_holdout_results.md). Các kết quả validation bên dưới giữ nguyên.
 
 ### Dự báo ngày trên cửa sổ chung
 

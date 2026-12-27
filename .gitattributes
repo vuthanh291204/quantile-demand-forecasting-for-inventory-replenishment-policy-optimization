@@ -30,5 +30,7 @@ reports/quantiles/common_window_validation/** -text whitespace=cr-at-eol
 reports/quantiles/scaling_validation/** -text whitespace=cr-at-eol
 reports/quantiles/weighted_validation/** -text whitespace=cr-at-eol
 reports/daily_validation/** -text whitespace=cr-at-eol
+reports/daily_test/** -text whitespace=cr-at-eol
+reports/daily_test/**/window_*/*.txt -diff -whitespace
 # Preserve the original demo evidence and its SHA-256 across checkouts.
 reports/demo/week11_walkthrough/** -text whitespace=cr-at-eol
